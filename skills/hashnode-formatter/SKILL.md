@@ -32,6 +32,16 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
 - Body images stay as Markdown `![alt](url)` with their original alt text; remote URLs (Dev.to uploads, raw GitHub)
   render fine.
 
+## Clean the body before pasting
+
+- **Soft line breaks are dropped, not turned into spaces.** `Title\n  https://url` renders as `Titlehttps://url`, and
+  footer lines run together. Before pasting: a line that starts with a URL joins the previous one as `Title: URL`;
+  a mid-sentence wrap joins with a space; a `**Label:**` line takes its text on the same line; every other run of
+  consecutive lines becomes separate paragraphs (blank line between).
+- **Em dashes from older source posts** go too: `**Name** — text` becomes `**Name**: text`, in headings and table
+  cells `: `, in prose `, `. Reference lines read `Author, *Title*: URL`.
+- Check afterwards: no `—`, same number of code fences and images as the source.
+
 ## Editor steps (browser, author signed in)
 
 1. Home, click **Write** (opens `/draft/<id>`). Switch the editor to **Markdown** (tab next to "Rich").
@@ -39,7 +49,9 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
    textarea, select all and paste with Cmd+V. Script-set values (`value` setter + input event) often do not
    persist; paste and real typing do.
 3. Title: focus "Article title...", type. **Subheading** button, type the subtitle (max ~150 chars).
-4. Cover: set the file on the hidden file input next to "Cover".
+4. Cover: set the file on the hidden file input next to "Cover", then **wait about 10 s and confirm an
+   `img[src*="uploads/covers"]` is on the page** before opening Publish. Opening the dialog while the upload runs
+   publishes the post without a cover, silently.
 5. **Publish** (top right) opens "Draft settings". Click the **Discovery** tab with a real click (a JS click on the
    tab does nothing).
 6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
@@ -51,7 +63,8 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
 10. Verify the live page (`https://wallaceespindola.hashnode.dev/<slug>`): title, cover (`img[src*="uploads/covers"]`),
     image count, `pre` count, `link[rel=canonical]`, 5 tags, no "Originally published" text.
 
-Editing a live post: `https://hashnode.com/edit/<postId>` (the post id is in the live page HTML, `cm...` 25 chars),
+Editing a live post: the editor may open in Rich mode; switch to Markdown with a real click on the tab (JS clicks
+on Radix tabs do nothing, and refs shift when a cover is present, so `find` the tab first). `https://hashnode.com/edit/<postId>` (the post id is in the live page HTML, `cm...` 25 chars),
 change, then **Update** twice (toolbar, then dialog). Re-check the cover after edits; it can drop.
 
 ## Profile and blog settings
