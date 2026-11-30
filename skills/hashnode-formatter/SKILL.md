@@ -1,0 +1,70 @@
+---
+name: hashnode-formatter
+description: Format and post Wallace's articles on Hashnode (blog wallaceespindola.hashnode.dev, profile @wallacese) - an adapted version of an existing article with its own title, opening and closing, full body, cover banner, every image, 5 tags, subheading, SEO description and canonical URL - through the browser editor. Use when asked to "post on Hashnode", "cross-post to Hashnode", "adapt my article for Hashnode" or when article-cross-writing/-posting covers Hashnode.
+---
+
+# Hashnode (adapted republish)
+
+Blog: <https://wallaceespindola.hashnode.dev> ("Wallace Espindola | Solution Architect"; names are capped at 40
+characters). Profile: <https://hashnode.com/@wallacese>. Free plan: no bulk import (Pro only), so every post goes
+through the editor. Verified 2026-11-30 posting the Dev.to back catalog.
+
+## The post is an adapted original, never a pasted copy
+
+- **New title**, sentence case, different from every other platform's title for the same piece.
+- **New opening paragraph** (replaces the first prose paragraph) and **new closing paragraph** (goes right before
+  the `**Examples repository:**` line or the footer). Everything else stays complete: every section, code block,
+  diagram and photo with its alt text, the examples-repository line and the footer.
+- **No "Originally published on ..." line** in the body. The author does not want it.
+- **Canonical URL** in post settings points to the first-published version (normally Dev.to). It is invisible to
+  readers and keeps search ranking on the original.
+- No em dashes, no AI-assistance statement, never the employer's name.
+
+`scripts`-free recipe: `article-cross-writing` keeps the adapted body as `docs/articles/hashnode/article.md` in the
+series repo. For the back catalog, build adapted bodies from the Dev.to API (`GET /api/articles/<id>`,
+`body_markdown`; curl needs `-A Mozilla/5.0`).
+
+## Images
+
+- **Banner becomes the cover** (editor "Cover" button, hidden file input). Recommended 1600x840; the Dev.to
+  1000x420 banner also works. Upload the original PNG/JPEG, not the `media2.dev.to` resized URL (that one is WebP).
+- If the body opens with the banner image, **remove that first image line** so the banner is not shown twice.
+- Body images stay as Markdown `![alt](url)` with their original alt text; remote URLs (Dev.to uploads, raw GitHub)
+  render fine.
+
+## Editor steps (browser, author signed in)
+
+1. Home, click **Write** (opens `/draft/<id>`). Switch the editor to **Markdown** (tab next to "Rich").
+2. Body: copy the adapted Markdown to the clipboard (`pbcopy < article.md`), focus the "Start writing markdown..."
+   textarea, select all and paste with Cmd+V. Script-set values (`value` setter + input event) often do not
+   persist; paste and real typing do.
+3. Title: focus "Article title...", type. **Subheading** button, type the subtitle (max ~150 chars).
+4. Cover: set the file on the hidden file input next to "Cover".
+5. **Publish** (top right) opens "Draft settings". Click the **Discovery** tab with a real click (a JS click on the
+   tab does nothing).
+6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
+   key events: each one silently adds the first suggestion (for example `#javascript` for "java").
+7. SEO description: focus `#seo-description`, type (max 150; the counter shows characters left).
+8. Tick **Are you republishing?**, focus the `https://example.com/original-article` input, type the canonical URL.
+9. Check the settings (tags via `button[aria-label^="Remove #"]`), then click the dialog's **Publish**. The URL
+   switches to `/edit/<postId>`.
+10. Verify the live page (`https://wallaceespindola.hashnode.dev/<slug>`): title, cover (`img[src*="uploads/covers"]`),
+    image count, `pre` count, `link[rel=canonical]`, 5 tags, no "Originally published" text.
+
+Editing a live post: `https://hashnode.com/edit/<postId>` (the post id is in the live page HTML, `cm...` 25 chars),
+change, then **Update** twice (toolbar, then dialog). Re-check the cover after edits; it can drop.
+
+## Profile and blog settings
+
+- Profile `hashnode.com/settings`: name, tagline (LinkedIn headline), bio in two short paragraphs, "available for",
+  links (X, LinkedIn, GitHub, website). Never name the employer or a specific event in the bio unless asked.
+- Blog dashboard `hashnode.com/dashboards/<blogId>/general`: name (max 40), description, social links.
+
+## Feeds (for the sync skills)
+
+RSS: `https://wallaceespindola.hashnode.dev/rss.xml`. Blog home lists post slugs (`href="/<slug>"`).
+
+## Related skills
+
+`article-cross-writing`, `article-cross-review`, `article-cross-posting`, `hackernoon-formatter`, `devto-formatter`,
+`profile-articles-sync`, `site-articles-sync`, `article-image-generator`.

@@ -20,6 +20,8 @@ LIMITS = {
     "substack": ("words", 1500, 2200),
     "infoq": ("words", 1500, 4000),
     "javapro": ("chars", 15000, 25000),
+    "hashnode": ("words", 700, 5000),
+    "hackernoon": ("words", 700, 5000),
 }
 EDITORIAL = {"infoq", "javapro"}
 # The author doesn't want AI-assistance statements in article bodies (platform settings and forms cover it).
@@ -117,6 +119,10 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
             fails.append(f"InfoQ image not JPEG: {src}")
     if AI_NOTE.search(prose):
         fails.append("AI-assistance statement in the text (remove it; use the platform's AI setting or form)")
+    if re.search(r"originally published (on|at|in)\b", prose, re.IGNORECASE):
+        fails.append("'Originally published on ...' line in the body (use the canonical URL setting instead)")
+    if platform == "hackernoon" and not re.search(r"^\**TL;?DR", body, re.MULTILINE | re.IGNORECASE):
+        warns.append("HackerNoon: no TL;DR in the article (also set it in story settings)")
     if platform == "dzone":
         warns.append("DZone: author must write or fully rewrite the text before submitting")
     if platform == "linkedin" and re.search(r"^\s*\|.*\|\s*$", prose, re.MULTILINE):

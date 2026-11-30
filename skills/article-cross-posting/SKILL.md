@@ -1,6 +1,6 @@
 ---
 name: article-cross-posting
-description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ and JavaPro, and upload the talk PDF to Speaker Deck, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro or speaker deck", or to fill a platform draft from a local Markdown article.
+description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, and upload the talk PDF to Speaker Deck, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon or speaker deck", or to fill a platform draft from a local Markdown article.
 ---
 
 # Article Cross-Posting (browser editors)
@@ -9,7 +9,7 @@ description: Post or cross-post finished, reviewed articles from a series repo t
 
 Every post comes from the series repo, the one repo that holds everything (code, examples, docs, diagrams, every platform article, slides): the local `docs/articles/<platform>/article.md` with its banner and diagrams, all linking that same repo. Push that repo before the first post so its links resolve, and run `article-cross-review` first.
 
-Workflow verified 2026-10-20 posting one series to all seven platforms; updated 2026-11-11 after a second series (Dev.to, Medium, LinkedIn, Substack, DZone, Speaker Deck). Editor quirks per platform live in each platform skill under "Posting via the browser editor (verified 2026-10-20)": `article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`.
+Workflow verified 2026-10-20 posting one series to all seven platforms; updated 2026-11-11 after a second series (Dev.to, Medium, LinkedIn, Substack, DZone, Speaker Deck). Editor quirks per platform live in each platform skill under "Posting via the browser editor (verified 2026-10-20)": `article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`.
 
 ## Post only on command
 
@@ -69,11 +69,27 @@ The banner plus every diagram and the mid-article Unsplash photo, with the same 
 - **Medium:** paste `<figure><img src="raw GitHub URL"><figcaption>Photo by <a>..</a> on <a>Unsplash</a></figcaption></figure>`. Medium keeps the image but drops alt and caption: set alt text with the image toolbar, then select the image, click the caption field and paste the linked credit HTML. Medium wraps the links in its `/r/` redirect (expected). Delete the empty paragraph the paste leaves above the figure.
 - **LinkedIn:** paste `<p>IMGMARK-photo</p><p><em>credit with links</em></p>`, then replace the placeholder with the image (toolbar image button, alt text). Forward-delete the empty paragraph left between image and credit.
 - **Substack:** paste `<p><img src="raw GitHub URL" alt="..."></p><p><em>credit with links</em></p>`; Substack re-hosts the image and keeps the alt.
+- **Hashnode:** the banner goes in as the cover (not as the first body image); body images stay as Markdown with their alt text and credit line. See `hashnode-formatter`.
+- **HackerNoon:** the banner is the featured image; body images keep alt text and credit. See `hackernoon-formatter`.
 - When inserting mid-body, put the caret after the paragraph's last character (`End` key): a click can land before the final period and move it into the pasted block.
 
 Mermaid via mermaid-cli needs system Chrome: `npx -p @mermaid-js/mermaid-cli mmdc -p pptr.json -i x.mmd -o x.png` with `pptr.json` = `{"executablePath":"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","headless":"new"}`.
 
 View every rendered diagram before posting. Mermaid edges between subgraphs, or invisible links used to force rows, render as arrows floating between groups instead of connecting the boxes they mean; edges that cross subgraphs also collapse `direction LR`. The author flags these as "strange arrows". When a flow needs exact node-to-node arrows in rows (phase flows, gates, pattern maps), hand-write an SVG source instead and render it with `rsvg-convert -z 2 -b white x.svg -o x.png` (`magick x.png -quality 85 x.jpg` for JPEG platforms); keep the `.svg` next to the PNG and have `make diagrams` render it. After a redraw, update the alt text to describe the new layout and re-upload the image to every draft that embeds it.
+
+## Hashnode and HackerNoon (adapted republishes)
+
+Both get an adapted version of an already published article (normally the Dev.to one), not a copy: own title, new
+opening and closing paragraph, the rest complete with every image. Rules and editor steps live in
+`hashnode-formatter` and `hackernoon-formatter`.
+
+- **Never add an "Originally published on ..." line.** The canonical URL setting points to the original instead.
+- Banner = cover (Hashnode) or featured image (HackerNoon); drop a leading banner image from the body.
+- Paste the Markdown body from the clipboard and type the other fields; script-set values and synthetic key events
+  do not stick (synthetic Enter adds the wrong tags on Hashnode).
+- The author has authorized publishing directly on Hashnode and submitting for review on HackerNoon when he asks
+  to "post" there; every other platform still stops at a draft.
+- Verify each live page: title, cover, image and code-block counts, canonical, tags.
 
 ## Speaker Deck (talk PDF)
 
@@ -124,10 +140,11 @@ Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles t
 - [ ] Block-signature + tag-aware compare clean
 - [ ] Footer present, Speaker Deck link is `wallacese`
 - [ ] Signed in by the author himself (no credentials typed by Claude)
-- [ ] Left as a saved draft on every platform; draft URL sent to the author for review; author clicks publish
+- [ ] Left as a saved draft on every platform except Hashnode/HackerNoon when the author asked to post there; draft URL sent to the author for review; author clicks publish
+- [ ] Hashnode/HackerNoon: adapted title, opening and closing; banner as cover/featured image; canonical set; no "Originally published" line
 - [ ] Explicit user command for this platform; series repo pushed first
 - [ ] Live posts synced with `profile-articles-sync` (and `site-articles-sync` if asked)
 
 ## Related Skills
 
-`article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`, `article-review`, `article-image-generator`, `diagram-mermaid`.
+`article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`, `article-review`, `article-image-generator`, `diagram-mermaid`.

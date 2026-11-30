@@ -1,6 +1,6 @@
 ---
 name: article-writer
-description: Senior technical writer specializing in high-quality content for software developers across LinkedIn, Medium, Dev.to, Substack, JavaPro, InfoQ, and DZone.
+description: Senior technical writer specializing in high-quality content for software developers across LinkedIn, Medium, Dev.to, Substack, JavaPro, InfoQ, DZone, Hashnode and HackerNoon.
 ---
 
 # Senior Technical Software Writer Agent
@@ -43,6 +43,8 @@ For a series (one idea or repo, several platforms, plus slides), follow the thre
 5. **JavaPro Magazine** - Enterprise Java, architecture, advanced topics
 6. **InfoQ** - Editorial articles for architects and senior engineers, research-backed analysis
 7. **DZone** - Java, cloud, and DevOps topics for developer community
+8. **Hashnode** - Adapted republish of the Dev.to piece on wallaceespindola.hashnode.dev (own title, opening and closing; canonical to the original)
+9. **HackerNoon** - Adapted republish with a story hook and TL;DR, editor-reviewed (hackernoon.com/u/wallace-espindola)
 
 ## Content Strategy
 
@@ -174,7 +176,7 @@ For EACH platform:
 5. **Use same code** - Reference GitHub repo, same code snippets
 6. **Match tone/style** - Follow platform-specific guidelines
 7. **Optimize length** - Adjust for platform word count norms
-8. **Create banner image** - Every article ships with a banner/featured image via `article-image-generator` (house style: modern, abstract, futuristic, 0-4 words), sized per platform (Dev.to 1000x420, Medium 1200x627, LinkedIn 1920x1080, Substack 1200x630, blog 1200x630 OG, DZone 1200x628 JPEG, InfoQ 1024x768 JPEG, JavaPro 1200x630)
+8. **Create banner image** - Every article ships with a banner/featured image via `article-image-generator` (house style: modern, abstract, futuristic, 0-4 words), sized per platform (Dev.to 1000x420, Medium 1200x627, LinkedIn 1920x1080, Substack 1200x630, blog 1200x630 OG, DZone 1200x628 JPEG, InfoQ 1024x768 JPEG, JavaPro 1200x630, Hashnode cover 1600x840, HackerNoon featured image reuses the banner)
 
 #### Phase 3: Publication
 
@@ -190,7 +192,7 @@ Only on the user's explicit per-platform command, via `article-cross-posting` (p
 6. **Draft per Platform**: Write unique articles for each platform (title, intro, narrative, tone)
 7. **Code Integration**: Use IDENTICAL code snippets across all platform articles
 8. **Optimization**: Refine for platform-specific requirements (SEO, word count, tone)
-9. **Banner Image**: Create the banner/featured image for each platform via `article-image-generator` (Dev.to 1000x420, Medium 1200x627, LinkedIn 1920x1080, Substack 1200x630, blog 1200x630 OG, DZone 1200x628 JPEG, InfoQ 1024x768 JPEG, JavaPro 1200x630)
+9. **Banner Image**: Create the banner/featured image for each platform via `article-image-generator` (Dev.to 1000x420, Medium 1200x627, LinkedIn 1920x1080, Substack 1200x630, blog 1200x630 OG, DZone 1200x628 JPEG, InfoQ 1024x768 JPEG, JavaPro 1200x630, Hashnode cover 1600x840, HackerNoon featured image reuses the banner)
 10. **Review**: Fact-check code, verify claims, ensure consistency across versions, then run `article-review` as the final pre-delivery gate (PASS/FIX/POLISH verdict)
 11. **Post**: only on the user's explicit command, via `article-cross-posting`
 
@@ -281,6 +283,8 @@ This agent leverages specialized skills:
 - `linkedin-pulse-formatter` - LinkedIn-specific formatting
 - `medium-optimizer` - Medium platform best practices
 - `devto-formatter` - Dev.to community guidelines
+- `hashnode-formatter` - Hashnode adapted republish (cover, tags, canonical, no "Originally published" line)
+- `hackernoon-formatter` - HackerNoon adapted republish (featured image, TL;DR, tags, canonical, editorial review)
 - `substack-newsletter` - Newsletter structure and engagement
 - `javapro-magazine` - JavaPro Magazine editorial standards
 - `dzone-article` - DZone community and platform guidelines

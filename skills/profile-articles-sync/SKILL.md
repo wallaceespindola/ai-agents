@@ -1,25 +1,25 @@
 ---
 name: profile-articles-sync
-description: Pull Wallace's latest posts from Dev.to, Medium, Substack, DZone, LinkedIn Pulse and Speaker Deck and add any missing ones to the "Latest Articles, Publications and Tech-Talks" list in the GitHub profile README (~/git/wallaceespindola/README.md), then commit and push. Use when asked to "update my GitHub profile with latest articles", "sync my articles to my git page", "add my new posts/talks to my profile README".
+description: Pull Wallace's latest posts from Dev.to, Medium, Substack, DZone, LinkedIn Pulse, Hashnode, HackerNoon and Speaker Deck and add any missing ones to the "Latest Articles, Publications and Tech-Talks" list in the GitHub profile README (~/git/wallaceespindola/README.md), then commit and push. Use when asked to "update my GitHub profile with latest articles", "sync my articles to my git page", "add my new posts/talks to my profile README".
 ---
 
 # Profile Articles Sync
 
 Target: `~/git/wallaceespindola/README.md`, section `## 📝 Latest Articles, Publications and Tech-Talks`.
-Goal: every published post/deck on the six platforms appears once in that list. Never remove or rewrite existing entries.
+Goal: every published post/deck on the eight platforms appears once in that list. Never remove or rewrite existing entries.
 
 ## 1. Fetch latest from each platform
 
-Feeds work with plain `curl` for four platforms:
+Feeds work with plain `curl` for five platforms:
 
 ```bash
 # Dev.to (JSON API)
 curl -s "https://dev.to/api/articles?username=wallaceespindola&per_page=15" | python3 -c "
 import json,sys;[print(a['published_at'][:10],a['title'],a['url'],sep=' | ') for a in json.load(sys.stdin)]"
 
-# Medium + Substack (RSS)
-for f in https://medium.com/feed/@wallaceespindola https://wallaceespindola.substack.com/feed; do
-  echo "== $f"; curl -sL "$f" | python3 -c "
+# Medium + Substack + Hashnode (RSS; Hashnode needs -A Mozilla/5.0, add it to the curl below)
+for f in https://medium.com/feed/@wallaceespindola https://wallaceespindola.substack.com/feed https://wallaceespindola.hashnode.dev/rss.xml; do
+  echo "== $f"; curl -sL -A Mozilla/5.0 "$f" | python3 -c "
 import sys,xml.etree.ElementTree as E
 for i in list(E.fromstring(sys.stdin.read()).iter('item'))[:15]:
     print(i.findtext('pubDate')[:16],i.findtext('title'),i.findtext('link').split('?')[0],sep=' | ')"
@@ -37,6 +37,7 @@ DZone (Cloudflare 403 on curl) and LinkedIn (login wall) need the browser (claud
 
 - DZone: `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a[href*="/articles/"]` (skip "How to Post to DZone" / "Submission Guidelines").
 - LinkedIn: `https://www.linkedin.com/in/wallaceespindola/recent-activity/articles/`, wait ~4s, collect `a[href*="/pulse/"]`.
+- HackerNoon: `https://hackernoon.com/u/wallace-espindola`, wait ~3s, collect the story links (only stories that passed review are listed).
 
 ```js
 await new Promise(r=>setTimeout(r,4000));
@@ -67,7 +68,9 @@ Entry format, one line, matching existing entries exactly:
 - **[[<Label>] <Title>](<url>)** - <one-sentence summary>
 ```
 
-Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Speaker Deck`.
+Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Hashnode`, `HackerNoon`, `Speaker Deck`.
+
+Hashnode and HackerNoon posts are adapted versions of a Dev.to article: add them to the same topic group, right after the Dev.to entry.
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
 - Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group.

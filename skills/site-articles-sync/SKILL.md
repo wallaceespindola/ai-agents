@@ -1,6 +1,6 @@
 ---
 name: site-articles-sync
-description: Import Wallace's latest articles and talks from Dev.to, Medium, Substack, Speaker Deck, DZone and LinkedIn Pulse into the W-Tech website blog (~/git/wtech-website), verify, commit, push and deploy. Use when asked to "update my site blog with my latest articles", "sync my articles to wtechitsolutions.com", "import my new posts/talks into the W-Tech blog".
+description: Import Wallace's latest articles and talks from Dev.to, Medium, Substack, Speaker Deck, DZone, LinkedIn Pulse, Hashnode and HackerNoon into the W-Tech website blog (~/git/wtech-website), verify, commit, push and deploy. Use when asked to "update my site blog with my latest articles", "sync my articles to wtechitsolutions.com", "import my new posts/talks into the W-Tech blog".
 ---
 
 # Site Articles Sync (W-Tech blog)
@@ -25,6 +25,14 @@ cd ~/git/wtech-website && git pull && node scripts/sync-articles.mjs
   non-articles ("Coming soon", "Reader's survey", "Welcome to Code & Coffee") and three old decks
   uploaded 2024-09-23 ("Java & UML" Infnet 2016, "IT Freelance Market in Belgium" 2023, "How to find
   good java developers" 2022). Don't report or re-add them; add new unwanted items there.
+
+## 1b. Hashnode and HackerNoon (adapted republishes)
+
+Hashnode (`https://wallaceespindola.hashnode.dev/rss.xml`, curl needs `-A Mozilla/5.0`) and HackerNoon
+(`https://hackernoon.com/u/wallace-espindola`) carry adapted versions of articles that are already imported from
+Dev.to. Do not import them as separate posts: the site keeps one post per piece. Only a piece that exists on
+Hashnode or HackerNoon alone gets imported (add a source to `scripts/sync-articles.mjs` for Hashnode RSS the first
+time that happens).
 
 ## 2. DZone and LinkedIn (manual, browser)
 
