@@ -29,6 +29,7 @@ Everything in a series lives in **one GitHub repo**: all code and runnable examp
 | 7 platform articles (Dev.to, DZone, Medium, LinkedIn, Substack, InfoQ, JavaPro) | `docs/articles/<platform>/article.md` | each meets its matrix row below, matches `references/AUTHOR_STYLE.md`, and has a recorded humanizer and `ai-check` pass |
 | 7 banners (InfoQ also JPEG) | `docs/articles/<platform>/banner.png` / `banner.jpg` | one per platform, own text |
 | Diagrams, source next to rendered PNG (InfoQ also JPEG) | `docs/articles/<platform>/diagrams/`, `docs/presentations/diagrams/` | `make diagrams` renders all, every article embeds at least one |
+| One credited Unsplash photo per article, mid-article | `docs/articles/<platform>/images/<name>.jpg` | each article embeds one with alt text and its "Photo by ... on Unsplash" credit line (Phase 4b) |
 | Talk deck source | `docs/presentations/slides.md` | Marp builds without errors; starts from `slides-creator/templates/marp-theme-slides.md` (house deck style) |
 | PPTX (editable, Keynote and Google Slides compatible) | `docs/presentations/<deck>.pptx` | built by `build_pptx.py` from `slides-creator/templates`; opens in Keynote |
 | PDF (Speaker Deck upload) | `docs/presentations/<deck>.pdf` | `make slides` exports it |
@@ -87,6 +88,7 @@ Each platform skill owns its format and its "Verified platform rules" block; rea
 Every article:
 
 - Banner at the top with alt text, at least one diagram with descriptive alt text, sources next to PNGs.
+- One credited Unsplash photo in the middle of the article (Phase 4b).
 - Author line "Wallace Espindola, Solution Architect" with GitHub and LinkedIn.
 - Ends with the "Examples repository" line, then the footer:
 
@@ -118,6 +120,22 @@ Speaker Deck: https://speakerdeck.com/wallacese
 - Banners: `article-image-generator`, one design family per series recorded in `docs/articles/BANNER_DESIGN.md`, a different palette and 0-4 words per platform, each at the platform's verified size (JPEG for InfoQ; JPEG suits DZone's 100-200 KB guidance). Look at every PNG, then review all banners on one contact sheet.
 - Diagrams: `diagram-mermaid` or `diagram-plantuml`. A shared diagram has one canonical source in the repo; article copies are derived from it. InfoQ and JavaPro keep their own original diagrams. `make diagrams` renders every source; check tall flowcharts stay readable at article width.
 
+## Phase 4b: one credited Unsplash photo per article
+
+Each article gets at least one real photo in the middle, chosen to fit that platform's angle (server rack for hands-on, whiteboard for leadership, coffee and laptop for Substack), and a different photo per platform.
+
+- **Find:** `unsplash.com/s/photos/<query>?license=free`. curl and `/napi` are bot-blocked; use the browser and read the search page DOM (each `figure` has an `a[href*="/photos/"]` slug and an `a[href^="/@"]` photographer). Open the photo page and confirm it says "Unsplash License", not "Unsplash+ License" (Plus photos are paid; skip them). Skip AI-generated accounts. Take the photographer's display name from their profile page title.
+- **Download:** the `og:image` base URL from the photo page, `https://images.unsplash.com/photo-<id>?w=1400&q=75&fm=jpg&fit=max`, saved as `docs/articles/<platform>/images/<name>.jpg`. Keep it near 100-250 KB (DZone 100-200 KB: `sips -Z 1200 -s formatOptions 60`). JPEG suits InfoQ too.
+- **Place:** at the end of a section near the middle of the article, right before a `##` heading, never next to another image. Descriptive alt text, then the credit line on its own:
+
+```markdown
+![Server rack with rows of blinking green status lights in a data center](images/server-rack.jpg)
+
+*Photo by [Domaintechnik](https://unsplash.com/@fslfsl) on [Unsplash](https://unsplash.com/photos/VHmBX7FnXw0)*
+```
+
+- The Unsplash License doesn't require credit, but the author wants it on every photo, in this exact format (`check_series.py` matches it). Re-check JavaPro's 25k character limit after adding the credit.
+
 ## Phase 5: slides
 
 Owned by `slides-creator` (its "Speaker Deck, PowerPoint and Google Slides delivery" section).
@@ -142,7 +160,7 @@ Commit the drafts to the series repo (ask before pushing if the repo is new), th
 - [ ] **Voice:** `references/AUTHOR_STYLE.md` read before drafting; each draft matches it, including after the humanizer pass
 - [ ] **Drafts:** matrix requirements met, identical snippets, "Examples repository" line and footer
 - [ ] **Humanizer:** `humanizer` agent (or `humanizer`, `avoid-ai-writing`, `ai-check`) run on every draft, facts/code/links/headings/footer unchanged, final `ai-check` score recorded
-- [ ] **Images:** banner per platform at verified size, at least one diagram each with alt text, sources next to PNGs
+- [ ] **Images:** banner per platform at verified size, at least one diagram each with alt text, sources next to PNGs, one credited Unsplash photo mid-article (free license, not Unsplash+)
 - [ ] **Slides:** Marp source, PDF and PPTX exported, PPTX opens in Keynote, GOOGLE_SLIDES.md written
 - [ ] **Glossary:** `docs/glossary.md` defines every acronym used in the repo docs, articles and slides (run after the last draft lands)
 - [ ] **Hand off:** drafts committed, `article-cross-review` run, nothing posted

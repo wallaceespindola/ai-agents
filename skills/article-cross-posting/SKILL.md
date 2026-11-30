@@ -63,7 +63,15 @@ Where an editor won't take images from pasted HTML, put a placeholder paragraph 
 
 ## Every post carries every image
 
-The banner plus every diagram, with the same alt text as the local `article.md`. Mermaid via mermaid-cli needs system Chrome: `npx -p @mermaid-js/mermaid-cli mmdc -p pptr.json -i x.mmd -o x.png` with `pptr.json` = `{"executablePath":"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","headless":"new"}`.
+The banner plus every diagram and the mid-article Unsplash photo, with the same alt text as the local `article.md`. The photo's "Photo by NAME on Unsplash" credit goes with it, with both links:
+
+- **Dev.to:** upload the JPEG through `#image-upload-field`, swap `images/<name>.jpg` for the returned URL; the credit line is plain Markdown.
+- **Medium:** paste `<figure><img src="raw GitHub URL"><figcaption>Photo by <a>..</a> on <a>Unsplash</a></figcaption></figure>`. Medium keeps the image but drops alt and caption: set alt text with the image toolbar, then select the image, click the caption field and paste the linked credit HTML. Medium wraps the links in its `/r/` redirect (expected). Delete the empty paragraph the paste leaves above the figure.
+- **LinkedIn:** paste `<p>IMGMARK-photo</p><p><em>credit with links</em></p>`, then replace the placeholder with the image (toolbar image button, alt text). Forward-delete the empty paragraph left between image and credit.
+- **Substack:** paste `<p><img src="raw GitHub URL" alt="..."></p><p><em>credit with links</em></p>`; Substack re-hosts the image and keeps the alt.
+- When inserting mid-body, put the caret after the paragraph's last character (`End` key): a click can land before the final period and move it into the pasted block.
+
+Mermaid via mermaid-cli needs system Chrome: `npx -p @mermaid-js/mermaid-cli mmdc -p pptr.json -i x.mmd -o x.png` with `pptr.json` = `{"executablePath":"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","headless":"new"}`.
 
 View every rendered diagram before posting. Mermaid edges between subgraphs, or invisible links used to force rows, render as arrows floating between groups instead of connecting the boxes they mean; edges that cross subgraphs also collapse `direction LR`. The author flags these as "strange arrows". When a flow needs exact node-to-node arrows in rows (phase flows, gates, pattern maps), hand-write an SVG source instead and render it with `rsvg-convert -z 2 -b white x.svg -o x.png` (`magick x.png -quality 85 x.jpg` for JPEG platforms); keep the `.svg` next to the PNG and have `make diagrams` render it. After a redraw, update the alt text to describe the new layout and re-upload the image to every draft that embeds it.
 
@@ -109,7 +117,7 @@ Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles t
 
 - [ ] Clipboard set immediately before paste; no other agent using the browser
 - [ ] Title, subtitle/meta, tags set (and actually persisted: reload and check)
-- [ ] Banner/cover plus every diagram present, alt text matches local
+- [ ] Banner/cover plus every diagram and the Unsplash photo present, alt text matches local, photo credit with both links
 - [ ] Code blocks intact (line breaks, no splits)
 - [ ] Block-signature + tag-aware compare clean
 - [ ] Footer present, Speaker Deck link is `wallacese`

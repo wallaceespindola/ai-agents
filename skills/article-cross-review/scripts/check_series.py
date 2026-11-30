@@ -96,6 +96,13 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
     diagrams = [(alt, src) for alt, src in imgs if "diagrams/" in src]
     if not diagrams:
         fails.append("no diagram")
+    photos = [src for _, src in imgs if "images/" in src]
+    credits = re.findall(r"^\*Photo by \[[^\]]+\]\(https://unsplash\.com/@[^)]+\) on "
+                         r"\[Unsplash\]\(https://unsplash\.com/photos/[^)]+\)\*$", md, re.MULTILINE)
+    if not photos:
+        warns.append("no mid-article photo (images/, e.g. a credited Unsplash photo)")
+    elif len(credits) < len(photos):
+        fails.append(f"{len(photos)} photo(s) in images/ but {len(credits)} 'Photo by ... on Unsplash' credit line(s)")
     for alt, src in imgs:
         f = path.parent / src
         if src.startswith("http"):
