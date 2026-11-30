@@ -29,11 +29,34 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
 - Remove a leading banner image from the body when it is also the featured image.
 - Every body image keeps its original alt text.
 
-## Editor steps
+## Editor steps (verified 2026-12-01)
 
-Verify and record the exact steps here on the first submission (the editor was not yet exercised end to end):
-new story, paste Markdown (clipboard paste, not script-set values), title, featured image, TL;DR, tags, canonical
-link, then **Submit for review**. After submitting, send the author the story URL and status.
+1. `hackernoon.com/new`, "Blank Draft With Editor 3.0" > **Start Draft** (not "Import Story": that copies the source
+   unchanged). The draft opens at `app.hackernoon.com/mobile/<draftId>`.
+2. Title: focus `textarea.draft-title`, type.
+3. Body (ProseMirror): convert the Markdown to HTML and **wrap every code block as
+   `<div class="code-block" data-language="bash"><pre><code>...</code></pre></div>`** before putting it on the clipboard
+   as HTML (`hn_html.py` pattern). Plain `marked` output turns every block into JavaScript, and the per-block language
+   `<select>` ignores script changes and can't be reached by keyboard. Allowed values: bash css clike csharp go markup
+   objectivec java javascript json perl php powershell python ruby rust sql typescript yaml, or empty for none (map
+   dockerfile/ini to bash, text to none). To replace a body, select all inside the editor and paste once, then
+   count characters, images and blocks.
+4. Remote images (Dev.to uploads, raw GitHub) paste fine and keep their alt text.
+5. **Save** (toolbar), then **Story Settings**:
+   - Featured image: **Browse File** opens an uploader; set the file on its `file-input` ("Drop files here or Select
+     a file"), then click **Upload** in the preview. 1400x600 recommended, max 5 MB.
+   - Meta description (`textarea.excerpt`, max 160) and TL;DR: click, then type for real.
+   - Category: one of Web3, AI and ML, Cybersecurity, Software Engineering, Business, General Tech.
+   - Tags (max 8): set the `input.react-autosuggest__input` value with the native setter plus an input event, wait
+     for `.react-autosuggest__suggestion`, then mousedown and click the exact match.
+   - "Is this story original on HackerNoon?" **No**, then type the first-published URL into
+     `www.example.com/yourstory`. That field can't be cleared by keys or the setter: to fix a typo, click Yes and
+     then No, which empties it. Copy the URL from the source metadata, never retype it from memory.
+     HackerNoon then adds its own "Also Published Here" link at the footer; that's the platform's, not a line in the
+     body.
+6. Save, reload and verify: title, characters, image alts, code languages, TL;DR, URL, 8 tags.
+7. **Submit Story for Review!** stays disabled until the checklist passes, and the author's profile needs at least
+   one work-history entry (job title and company): the author fills that himself.
 
 ## Profile
 
