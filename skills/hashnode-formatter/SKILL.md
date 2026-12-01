@@ -1,6 +1,6 @@
 ---
 name: hashnode-formatter
-description: Format and post Wallace's articles on Hashnode (blog wallaceespindola.hashnode.dev, profile @wallacese) - an adapted version of an existing article with its own title, opening and closing, full body, cover banner, every image, 5 tags, subheading, SEO description and canonical URL - through the browser editor. Use when asked to "post on Hashnode", "cross-post to Hashnode", "adapt my article for Hashnode" or when article-cross-writing/-posting covers Hashnode.
+description: Write and post Wallace's articles on Hashnode (blog wallaceespindola.hashnode.dev, profile @wallacese). New series get an original Hashnode article (own deep-dive angle, no canonical); older back-catalog pieces get an adapted republish (own title, opening and closing, canonical URL). Covers cover banner, every image, 5 tags, subheading and SEO description, through the browser editor. Use when asked to "post on Hashnode", "cross-post to Hashnode", "adapt my article for Hashnode" or when article-cross-writing/-posting covers Hashnode.
 ---
 
 # Hashnode (adapted republish)
@@ -9,7 +9,18 @@ Blog: <https://wallaceespindola.hashnode.dev> ("Wallace Espindola | Solution Arc
 characters). Profile: <https://hashnode.com/@wallacese>. Free plan: no bulk import (Pro only), so every post goes
 through the editor. Verified 2026-11-30 posting the Dev.to back catalog.
 
-## The post is an adapted original, never a pasted copy
+## Two modes
+
+**Original (default for every new series).** `article-cross-writing` writes `docs/articles/hashnode/article.md`
+as its own article: a deep dive or build log (how it works under the hood, the dead ends, the fix), 1,500-3,000
+words, first person, own title, own banner, no paragraph shared with any other platform. Post it with **"Are you
+republishing?" unticked**: Hashnode is where it first appears, so there is no canonical URL. The same series repo,
+"Examples repository" line and footer apply.
+
+**Republish (back catalog only).** An article already live elsewhere gets the adapted version below. Never copy it
+unchanged.
+
+### Adapted republish rules
 
 - **New title**, sentence case, different from every other platform's title for the same piece.
 - **New opening paragraph** (replaces the first prose paragraph) and **new closing paragraph** (goes right before
@@ -57,11 +68,13 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
 6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
    key events: each one silently adds the first suggestion (for example `#javascript` for "java").
 7. SEO description: focus `#seo-description`, type (max 150; the counter shows characters left).
-8. Tick **Are you republishing?**, focus the `https://example.com/original-article` input, type the canonical URL.
+8. Republish mode only: tick **Are you republishing?**, focus the `https://example.com/original-article` input,
+   type the canonical URL. Original mode: leave it unticked.
 9. Check the settings (tags via `button[aria-label^="Remove #"]`), then click the dialog's **Publish**. The URL
    switches to `/edit/<postId>`.
 10. Verify the live page (`https://wallaceespindola.hashnode.dev/<slug>`): title, cover (`img[src*="uploads/covers"]`),
-    image count, `pre` count, `link[rel=canonical]`, 5 tags, no "Originally published" text.
+    image count, `pre` count, `link[rel=canonical]` (the Hashnode URL itself for originals, the source for
+    republishes), 5 tags, no "Originally published" text.
 
 Editing a live post: the editor may open in Rich mode; switch to Markdown with a real click on the tab (JS clicks
 on Radix tabs do nothing, and refs shift when a cover is present, so `find` the tab first). `https://hashnode.com/edit/<postId>` (the post id is in the live page HTML, `cm...` 25 chars),

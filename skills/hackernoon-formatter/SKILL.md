@@ -1,6 +1,6 @@
 ---
 name: hackernoon-formatter
-description: Format and submit Wallace's articles to HackerNoon (profile hackernoon.com/u/wallace-espindola) - an adapted version of an existing article with its own title, opening and closing, full body, featured image (banner), every image, TL;DR, up to 8 tags and canonical link - through the HackerNoon editor, for editorial review. Use when asked to "post on HackerNoon", "submit to HackerNoon", "adapt my article for HackerNoon" or when article-cross-writing/-posting covers HackerNoon.
+description: Write and submit Wallace's articles to HackerNoon (profile hackernoon.com/u/wallace-espindola) for editorial review. New series get an original HackerNoon story (story-driven opinion angle, marked original, no Republished badges); older back-catalog pieces get an adapted republish (own title, opening and closing, canonical link). Covers featured image, every image, TL;DR and up to 8 tags, through the HackerNoon editor. Use when asked to "post on HackerNoon", "submit to HackerNoon", "adapt my article for HackerNoon" or when article-cross-writing/-posting covers HackerNoon.
 ---
 
 # HackerNoon (adapted republish, editor-reviewed)
@@ -9,7 +9,20 @@ Profile: <https://hackernoon.com/u/wallace-espindola> (handle `wallace-espindola
 `app.hackernoon.com`. Every story goes through HackerNoon's editorial review before it is published, so "submit"
 is the last step Claude takes; the story goes live when an editor approves it.
 
-## The story is an adapted original, never a pasted copy
+## Two modes
+
+**Original (default for every new series).** `article-cross-writing` writes `docs/articles/hackernoon/article.md`
+as its own story: a scene or incident first, then the lesson and a contrarian take, 1,000-2,500 words, first
+person, own hook title, own banner (1400x600), no paragraph shared with any other platform. In story settings
+answer **Yes** to "Is this story original on HackerNoon?": no canonical link, and HackerNoon shows none of the
+Republished, Blogging, Personal Site or source-URL badges above the title. Post it on HackerNoon before (or
+instead of) any other copy of the same text, or the "original" answer is false.
+
+**Republish (back catalog only).** An article already live elsewhere gets the adapted version below, answered
+**No** plus the source URL. HackerNoon then adds the badges and an "Also Published Here" footer automatically;
+they can't be removed while the answer is No.
+
+### Adapted republish rules
 
 Same rules as `hashnode-formatter`, with a title and opening different from the Hashnode version too:
 
@@ -49,7 +62,8 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
    - Category: one of Web3, AI and ML, Cybersecurity, Software Engineering, Business, General Tech.
    - Tags (max 8): set the `input.react-autosuggest__input` value with the native setter plus an input event, wait
      for `.react-autosuggest__suggestion`, then mousedown and click the exact match.
-   - "Is this story original on HackerNoon?" **No**, then type the first-published URL into
+   - "Is this story original on HackerNoon?" Original mode: **Yes**, nothing else. Republish mode: **No**, then
+     type the first-published URL into
      `www.example.com/yourstory`. That field can't be cleared by keys or the setter: to fix a typo, click Yes and
      then No, which empties it. Copy the URL from the source metadata, never retype it from memory.
      HackerNoon then adds its own "Also Published Here" link at the footer; that's the platform's, not a line in the

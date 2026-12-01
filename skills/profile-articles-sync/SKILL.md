@@ -70,7 +70,7 @@ Entry format, one line, matching existing entries exactly:
 
 Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Hashnode`, `HackerNoon`, `Speaker Deck`.
 
-Hashnode and HackerNoon posts are adapted versions of a Dev.to article: add them to the same topic group, right after the Dev.to entry.
+Hashnode and HackerNoon originals from a series are their own entries in that series' topic group. Adapted republishes of an older Dev.to article go right after that Dev.to entry.
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
 - Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group.

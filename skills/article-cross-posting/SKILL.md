@@ -77,19 +77,24 @@ Mermaid via mermaid-cli needs system Chrome: `npx -p @mermaid-js/mermaid-cli mmd
 
 View every rendered diagram before posting. Mermaid edges between subgraphs, or invisible links used to force rows, render as arrows floating between groups instead of connecting the boxes they mean; edges that cross subgraphs also collapse `direction LR`. The author flags these as "strange arrows". When a flow needs exact node-to-node arrows in rows (phase flows, gates, pattern maps), hand-write an SVG source instead and render it with `rsvg-convert -z 2 -b white x.svg -o x.png` (`magick x.png -quality 85 x.jpg` for JPEG platforms); keep the `.svg` next to the PNG and have `make diagrams` render it. After a redraw, update the alt text to describe the new layout and re-upload the image to every draft that embeds it.
 
-## Hashnode and HackerNoon (adapted republishes)
+## Hashnode and HackerNoon
 
-Both get an adapted version of an already published article (normally the Dev.to one), not a copy: own title, new
-opening and closing paragraph, the rest complete with every image. Rules and editor steps live in
-`hashnode-formatter` and `hackernoon-formatter`.
+**New series: original articles.** `article-cross-writing` writes `docs/articles/hashnode/article.md` and
+`docs/articles/hackernoon/article.md` as originals with their own angle. Post them as originals: on Hashnode leave
+"Are you republishing?" unticked; on HackerNoon answer **Yes** to "Is this story original on HackerNoon?", so it
+gets no canonical link and no Republished/Blogging/Personal Site badges.
 
-- **Never add an "Originally published on ..." line.** The canonical URL setting points to the original instead.
+**Back catalog only: adapted republishes.** An older article that already lives elsewhere gets an adapted version
+(own title, new opening and closing, rest complete) with the canonical URL set to the original. Rules and editor
+steps for both modes live in `hashnode-formatter` and `hackernoon-formatter`.
+
+- **Never add an "Originally published on ..." line**, in either mode.
 - Banner = cover (Hashnode) or featured image (HackerNoon); drop a leading banner image from the body.
 - Paste the Markdown body from the clipboard and type the other fields; script-set values and synthetic key events
   do not stick (synthetic Enter adds the wrong tags on Hashnode).
 - The author has authorized publishing directly on Hashnode and submitting for review on HackerNoon when he asks
   to "post" there; every other platform still stops at a draft.
-- Verify each live page: title, cover, image and code-block counts, canonical, tags.
+- Verify each live page: title, cover, image and code-block counts, canonical (republish only), tags.
 
 ## Speaker Deck (talk PDF)
 
@@ -141,7 +146,7 @@ Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles t
 - [ ] Footer present, Speaker Deck link is `wallacese`
 - [ ] Signed in by the author himself (no credentials typed by Claude)
 - [ ] Left as a saved draft on every platform except Hashnode/HackerNoon when the author asked to post there; draft URL sent to the author for review; author clicks publish
-- [ ] Hashnode/HackerNoon: adapted title, opening and closing; banner as cover/featured image; canonical set; no "Originally published" line
+- [ ] Hashnode/HackerNoon: new series posted as originals (no canonical, HackerNoon original = Yes); back-catalog republishes adapted with canonical; banner as cover/featured image; no "Originally published" line
 - [ ] Explicit user command for this platform; series repo pushed first
 - [ ] Live posts synced with `profile-articles-sync` (and `site-articles-sync` if asked)
 

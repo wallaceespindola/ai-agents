@@ -164,6 +164,20 @@ def glossary_check(root: Path) -> tuple[list[str], list[str]]:
     return [], [f"acronym not in glossary: {a} (first seen in {used[a]})" for a in missing]
 
 
+def paragraphs(md: str) -> set[str]:
+    """Prose paragraphs long enough to count as copied text (code, images and the footer excluded)."""
+    prose = re.sub(r"```.*?```", "", strip_meta(md), flags=re.DOTALL)
+    out = set()
+    for p in re.split(r"\n\s*\n", prose):
+        p = " ".join(p.split())
+        words = re.sub(r"<?https?://\S+|[-*:]|\b(github|linkedin|speaker deck|email)\b", " ", p, flags=re.I)
+        if len(words.split()) < 15:  # footer link lists, short labels
+            continue
+        if len(p) >= 120 and not p.startswith(("!", "|", "**Examples repository", "Wallace Espindola")):
+            out.add(p.lower())
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path, nargs="?", default=Path.cwd(), help="series repo (default: current dir)")
@@ -176,6 +190,7 @@ def main() -> int:
         return 1
     corpus = repo_text(args.root)
     titles: dict[str, str] = {}
+    seen: dict[str, str] = {}
     bad = False
     print(f"{'platform':10} {'size':>12}  result")
     for path in articles:
@@ -186,6 +201,11 @@ def main() -> int:
         if t in titles:
             fails.append(f"title duplicates {titles[t]}")
         titles[t] = platform
+        shared = {seen[p] for p in paragraphs(md) if p in seen}
+        if shared:
+            fails.append(f"paragraphs copied from {', '.join(sorted(shared))} (every platform needs its own text)")
+        for p in paragraphs(md):
+            seen.setdefault(p, platform)
         bad |= bool(fails)
         print(f"{platform:10} {size:>12}  {'FAIL' if fails else 'PASS'}")
         for item in fails:
