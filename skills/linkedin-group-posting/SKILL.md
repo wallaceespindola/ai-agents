@@ -87,6 +87,15 @@ if (!b) 'no start button'; else {
   than about 20 groups over several sessions, so LinkedIn does not rate-limit or flag the account.
 - After `navigate`, the first `javascript_exec` can fail with "Cannot access a chrome-extension:// URL".
   Retry it once.
+- **Weekly limit:** LinkedIn caps group posts per week. When the cap is hit, the composer fills normally but Post
+  does nothing: no toast, the dialog stays open, no error. Stop the run, discard the draft (Dismiss, then Discard)
+  and resume next week. One run of about 30 groups (verified 2026-12-01) used up the week. Spread articles across
+  weeks instead of firing several in one session.
+- Before a run, check which articles already went to which groups (past session transcripts or the group feed shows
+  your own posts with "Only visible to members of ..."), so no group gets the same article twice.
+- localStorage is not usable on LinkedIn for carrying texts between navigations: embed each text in its own call.
+- If `navigate` is blocked by a "Leave site?" dialog, a composer is still open: discard it before navigating,
+  never type the next group's text into it.
 - On "no start button", the author cannot post in that group. Skip it, pick the next group from the ranked
   list and tell the author.
 
