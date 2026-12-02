@@ -60,6 +60,14 @@ Compare the editor DOM (browser console) with the local `marked` HTML (`npx mark
 
 1. **Block signature:** per block `type + text length + first 25 chars`, plus `IMG <alt>` entries; diff the two lists.
 2. **Tag-aware check:** headings vs paragraphs and image alt text. The signature alone misses a heading demoted to a paragraph (Medium does this after image inserts).
+3. **Markdown leftovers:** syntax the editor kept as literal text (`**bold**`, `## heading`, `[text](url)`, backticks, `![alt](img)`, `<!-- -->`, table pipes, list or quote markers, escaped characters, footer lines run together). Code blocks are skipped, so samples that contain `**` or `#` are not reported. Exit 1 means something to fix in the editor:
+
+   ```bash
+   python3 ~/git/ai-agents/skills/article-cross-review/scripts/md_leftovers.py <published-url>   # Dev.to, Hashnode
+   python3 ~/git/ai-agents/skills/article-cross-review/scripts/md_leftovers.py --js               # console snippet
+   ```
+
+   Sites that block scripts (Medium, LinkedIn, Substack, DZone, HackerNoon; exit 2 says so) and every unpublished draft: run the `--js` snippet in the browser console of the live page or the open editor. Run it on every platform after posting and again after any edit to a live post.
 
 Wrap console snippets in an IIFE to avoid `const` redeclaration errors on re-runs. Dev.to can be compared without the DOM: `https://dev.to/api/articles/<user>/<slug>` returns `body_markdown`.
 
@@ -71,4 +79,4 @@ Wrap console snippets in an IIFE to avoid `const` redeclaration errors on re-run
 - [ ] Manual series checks done (voice vs AUTHOR_STYLE.md and humanizer/ai-check pass recorded); DZone authorship flagged
 - [ ] `article-review` PASS for every platform
 - [ ] Report table delivered; nothing fixed without the user asking
-- [ ] After posting: block-signature and tag-aware compare clean, local file updated for any forced change
+- [ ] After posting: block-signature and tag-aware compare clean, `md_leftovers.py` (or its `--js` snippet) reports none, local file updated for any forced change

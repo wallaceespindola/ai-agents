@@ -77,7 +77,9 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
    switches to `/edit/<postId>`.
 10. Verify the live page (`https://wallaceespindola.hashnode.dev/<slug>`): title, cover (`img[src*="uploads/covers"]`),
     image count, `pre` count, `link[rel=canonical]` (the Hashnode URL itself for originals, the source for
-    republishes), 5 tags, no "Originally published" text.
+    republishes), 5 tags, no "Originally published" text, and
+    `python3 ~/git/ai-agents/skills/article-cross-review/scripts/md_leftovers.py <live-url>` reports no leftovers
+    (it also catches footer lines run together when soft line breaks were dropped).
 
 Editing a live post: the editor may open in Rich mode; switch to Markdown with a real click on the tab (JS clicks
 on Radix tabs do nothing, and refs shift when a cover is present, so `find` the tab first). `https://hashnode.com/edit/<postId>` (the post id is in the live page HTML, `cm...` 25 chars),

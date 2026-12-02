@@ -69,7 +69,9 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
      then No, which empties it. Copy the URL from the source metadata, never retype it from memory.
      HackerNoon then adds its own "Also Published Here" link at the footer; that's the platform's, not a line in the
      body.
-6. Save, reload and verify: title, characters, image alts, code languages, TL;DR, URL, 8 tags.
+6. Save, reload and verify: title, characters, image alts, code languages, TL;DR, URL, 8 tags, and no Markdown
+   leftovers: run the snippet from `article-cross-review/scripts/md_leftovers.py --js` in the editor's console
+   (pasting Markdown instead of HTML leaves literal `**`, `##` and `[text](url)` behind).
 7. **Submit Story for Review!** stays disabled until the checklist shows "7/7 ready", and the author's profile needs
    at least one work-history entry (job title and company).
 8. Submitting opens "Do you have the rights to publish this content and have you disclosed all vested interests?".

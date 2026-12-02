@@ -94,7 +94,8 @@ steps for both modes live in `hashnode-formatter` and `hackernoon-formatter`.
   do not stick (synthetic Enter adds the wrong tags on Hashnode).
 - The author has authorized publishing directly on Hashnode and submitting for review on HackerNoon when he asks
   to "post" there; every other platform still stops at a draft.
-- Verify each live page: title, cover, image and code-block counts, canonical (republish only), tags.
+- Verify each live page: title, cover, image and code-block counts, canonical (republish only), tags, and no Markdown
+  leftovers (`article-cross-review/scripts/md_leftovers.py <url>`, or its `--js` snippet where the site blocks scripts).
 
 ## Speaker Deck (talk PDF)
 
