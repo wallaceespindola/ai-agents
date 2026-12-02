@@ -150,13 +150,16 @@ def glossary_check(root: Path) -> tuple[list[str], list[str]]:
         return ["docs/glossary.md missing (every series repo keeps a glossary of all acronyms in docs/)"], []
     defined = set(re.findall(r"^\|\s*\**([A-Za-z0-9;&./-]+?)\**\s*\|", gpath.read_text(encoding="utf-8"), re.MULTILINE))
     skip = {".git", "node_modules", "target", "build", "dist", ".venv"}
+    # Defined terms with punctuation (TL;DR, B2B/B2C) would split into fake acronyms (TL, DR): blank them first.
+    compound = re.compile("|".join(re.escape(d) for d in sorted(defined, key=len, reverse=True)
+                                   if re.search(r"[;&./-]", d)) or r"(?!)")
     used: dict[str, str] = {}
     for md in root.rglob("*.md"):
         if md == gpath or skip & set(md.relative_to(root).parts):
             continue
         text = INLINE_CODE.sub("", FENCE.sub("", md.read_text(encoding="utf-8", errors="ignore")))
         text = re.sub(r"<!--.*?-->|\]\([^)]*\)|https?://\S+", "", text, flags=re.DOTALL)
-        for a in ACRONYM.findall(text):
+        for a in ACRONYM.findall(compound.sub(" ", text)):
             if a not in NOT_ACRONYMS and not re.fullmatch(r"[A-Z]?\d+", a):
                 used.setdefault(a, str(md.relative_to(root)))
     missing = sorted(a for a in used if a not in defined)

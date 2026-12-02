@@ -68,7 +68,7 @@ For code-heavy topics, generate the examples with `java-coder`, `python-coder` o
 
 ## Phase 2: outline the series
 
-Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all seven.
+Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all nine. Adding Hashnode or HackerNoon to an existing series is the same job at smaller scale: outline the two new angles against the seven existing articles, then draft, banner, diagram, photo, glossary and review only those two.
 
 ## Phase 3: per-platform drafts
 
@@ -120,7 +120,7 @@ Speaker Deck: https://speakerdeck.com/wallacese
 
 ## Phase 4: banners and diagrams
 
-- Banners: `article-image-generator`, one design family per series recorded in `docs/articles/BANNER_DESIGN.md`, a different palette and 0-4 words per platform, each at the platform's verified size (JPEG for InfoQ; JPEG suits DZone's 100-200 KB guidance). Look at every PNG, then review all banners on one contact sheet.
+- Banners: `article-image-generator` (`--platform hashnode` 1600x840 and `--platform hackernoon` 1400x600 are presets; pass `--palette` so no two platforms share a colour), one design family per series recorded in `docs/articles/BANNER_DESIGN.md`, a different palette and 0-4 words per platform, each at the platform's verified size (JPEG for InfoQ; JPEG suits DZone's 100-200 KB guidance). Look at every PNG, then review all banners on one contact sheet.
 - Diagrams: `diagram-mermaid` or `diagram-plantuml`. A shared diagram has one canonical source in the repo; article copies are derived from it. InfoQ and JavaPro keep their own original diagrams. `make diagrams` renders every source; check tall flowcharts stay readable at article width.
 
 ## Phase 4b: one credited Unsplash photo per article
@@ -159,7 +159,7 @@ Commit the drafts to the series repo (ask before pushing if the repo is new), th
 
 - [ ] **Repo:** exists, README per global layout with its own banner and no article links, Makefile, lint and link CI, spec and examples in place
 - [ ] **Research:** sources linked, drifting facts verified once for the whole series, no invented numbers
-- [ ] **Outline:** seven different titles and angles, snippet and diagram subset per platform
+- [ ] **Outline:** nine different titles and angles (seven plus Hashnode and HackerNoon), snippet and diagram subset per platform
 - [ ] **Voice:** `references/AUTHOR_STYLE.md` read before drafting; each draft matches it, including after the humanizer pass
 - [ ] **Drafts:** matrix requirements met, identical snippets, "Examples repository" line and footer
 - [ ] **Humanizer:** `humanizer` agent (or `humanizer`, `avoid-ai-writing`, `ai-check`) run on every draft, facts/code/links/headings/footer unchanged, final `ai-check` score recorded

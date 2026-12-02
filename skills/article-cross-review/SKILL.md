@@ -20,7 +20,7 @@ Per `docs/articles/<platform>/article.md` it checks: the repo URL and the "Examp
 
 WARN items need judgment: a code block not in the repo is either drift (fix the article or add the code to the repo) or a deliberate illustration (file tree, command line). Word counts include Markdown syntax, so a count a few words over is fine.
 
-Then, in the series repo: `make lint` and `make links` (CI runs both), and `make diagrams` if any source changed (check that `git status` shows no stale PNGs).
+Then, in the series repo: `make lint` and `make links` (CI runs both), and `make diagrams` if any source changed (check that `git status` shows no stale PNGs). Mermaid re-renders through headless Chrome are not byte-stable: when a PNG changes without its source changing, compare pixels (same size, only anti-aliasing differs) and `git checkout` the committed PNG, so shared copies stay byte-identical for `cmp`.
 
 ## 2. Manual series checks
 

@@ -37,7 +37,7 @@ uv run --with pillow python $G --self-test   # renders every size, asserts dimen
 
 | Option | Values |
 |--------|--------|
-| `--platform` | `devto` 1000x420, `medium` 1200x627, `linkedin` 1920x1080, `substack` 1200x630, `dzone` 1200x628, `infoq` 1024x768, `javapro` 1200x630, `blog`/`og` 1200x630, `slide` 1920x1080, `readme` 1280x400 |
+| `--platform` | `devto` 1000x420, `medium` 1200x627, `linkedin` 1920x1080, `substack` 1200x630, `dzone` 1200x628, `infoq` 1024x768, `javapro` 1200x630, `blog`/`og` 1200x630, `slide` 1920x1080, `readme` 1280x400, `hashnode` 1600x840 (cover), `hackernoon` 1400x600 (featured image) |
 | `--size` | Override, e.g. `1600x900`, when a platform's verified size differs from the table |
 | `--topic` | What the piece is about. Seeds the layout and the palette choice (defaults to `--text`) |
 | `--text` | 0 to 3 words; omit for a text-free banner |
