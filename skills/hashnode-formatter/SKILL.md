@@ -51,6 +51,9 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
   consecutive lines becomes separate paragraphs (blank line between).
 - **Em dashes from older source posts** go too: `**Name** — text` becomes `**Name**: text`, in headings and table
   cells `: `, in prose `, `. Reference lines read `Author, *Title*: URL`.
+- **Headings need a space after the `#`s.** Dev.to accepts `##Title`; Hashnode and `marked` print it literally. Turn
+  `##Title` into `## Title` (outside code fences; leave hashtag lines alone). After publishing, scan the live text for
+  leftover `##`, `**`, `](`.
 - Check afterwards: no `—`, same number of code fences and images as the source.
 
 ## Editor steps (browser, author signed in)

@@ -54,6 +54,7 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
    objectivec java javascript json perl php powershell python ruby rust sql typescript yaml, or empty for none (map
    dockerfile/ini to bash, text to none). To replace a body, select all inside the editor and paste once, then
    count characters, images and blocks.
+   Before converting, turn `##Title` into `## Title` (Dev.to accepts the first, `marked` prints it literally).
 4. Remote images (Dev.to uploads, raw GitHub) paste fine and keep their alt text.
 5. **Save** (toolbar), then **Story Settings**:
    - Featured image: **Browse File** opens an uploader; set the file on its `file-input` ("Drop files here or Select
