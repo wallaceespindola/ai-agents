@@ -73,7 +73,7 @@ if (!b) 'no start button'; else {
     [...d.querySelectorAll('button')].find(b => b.innerText.trim() === 'Post').click();
     let r = 'no confirmation';
     for (let i = 0; i < 15; i++) { await sl(700);
-      const m = document.body.innerText.match(/Post successful|submitted to the group admin for approval/i);
+      const m = document.body.innerText.match(/Post successful|submitted to the group admin for approval|weekly limit/i);
       if (m) { r = m[0]; break; } }
     to + ' -> ' + r;
   }
@@ -87,10 +87,11 @@ if (!b) 'no start button'; else {
   than about 20 groups over several sessions, so LinkedIn does not rate-limit or flag the account.
 - After `navigate`, the first `javascript_exec` can fail with "Cannot access a chrome-extension:// URL".
   Retry it once.
-- **Weekly limit:** LinkedIn caps group posts per week. When the cap is hit, the composer fills normally but Post
-  does nothing: no toast, the dialog stays open, no error. Stop the run, discard the draft (Dismiss, then Discard)
-  and resume next week. One run of about 30 groups (verified 2026-12-01) used up the week. Spread articles across
-  weeks instead of firing several in one session.
+- **Weekly limit:** LinkedIn caps group posts per week (the exact number is not published). When it is hit, the
+  composer fills normally, Post leaves the dialog open, and a red line reads "You've reached your weekly limit for
+  posting in LinkedIn Groups" for only a few seconds. Include `weekly limit` in the confirmation regex and poll right
+  after the click, or screenshot within 2 s. Stop at the first hit, discard the draft (Dismiss, then Discard) and
+  resume when the week has passed. Test with one group before preparing a long run.
 - Before a run, check which articles already went to which groups (past session transcripts or the group feed shows
   your own posts with "Only visible to members of ..."), so no group gets the same article twice.
 - localStorage is not usable on LinkedIn for carrying texts between navigations: embed each text in its own call.
