@@ -28,8 +28,9 @@ explicitly; no repo is paired with another. Not inside a git repo → ask which 
 5. **Verify**: `git diff --stat` shows exactly the expected files, each diff only the version line(s).
    Python + uv: `uv lock --check`; if it fails, sync in a separate `chore(deps)` commit, never in the bump.
 6. **Checks**: the repo's own target (`make pre-commit` — twice if it reformats —, `npm run lint && npm test`, …).
-7. **Workflow**: read the repo's `CLAUDE.md` / `CONTRIBUTING.md`. If `main` is PR-only, branch
-   `chore/bump-X`, open the PR, wait for CI, merge, then tag the merge commit. Otherwise commit to `main`.
+7. **Workflow**: always commit the bump directly to `main` and push it, with no branch, no PR and no CI wait,
+   even in a repo whose other changes go through PRs (owner's rule, 2026-12-02). Only the bump commit goes this
+   way. If branch protection rejects the push, stop and tell the user; never force-push.
 8. **Commit**: `chore: bump version to X` — never co-author/AI lines.
 9. **Tag**: `vX` (match the repo's existing tag style). A bump without its tag is not done.
 10. **Push**: `git push && git push origin vX`, then `gh run list --branch main --limit 3`.
@@ -49,5 +50,5 @@ explicitly; no repo is paired with another. Not inside a git repo → ask which 
   Checks: `npm run lint && npm run typecheck && npm test` (no make). Live footer updates only after `./deploy.sh`.
 - **House-Hunter** (`~/git/House-Hunter`), 4 files: `backend/pyproject.toml`, `backend/uv.lock`
   (line under `name = "househunter-backend"`), `frontend-next/package.json` + `package-lock.json`
-  (`npm version`). **`main` is PR-only** (`docs/MERGE_DISCIPLINE.md`): branch → PR → `gh pr checks --watch`
-  → merge → tag on main. Deploy via `deploy.py` only on request.
+  (`npm version`). Other changes go through PRs (`docs/MERGE_DISCIPLINE.md`); the bump goes straight to
+  `main`, then the tag. Deploy via `deploy.py` only on request.
