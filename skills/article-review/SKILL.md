@@ -109,7 +109,7 @@ Every platform:
 Cross-posting checks (for a whole series, `article-cross-review` runs these plus scripted repo-level checks):
 
 - [ ] Prose is unique per platform — no copy-pasted paragraphs between versions
-- [ ] Titles and angles differ per platform in a multi-platform series (e.g. hands-on for Dev.to, governance for DZone, essay for Medium, leadership for LinkedIn)
+- [ ] Titles and angles differ per platform in a multi-platform series (e.g. hands-on for Dev.to, governance for DZone, essay for Medium, a solution architect's technical comparison for LinkedIn)
 - [ ] Exclusivity respected: the InfoQ version is not posted elsewhere for 4 weeks after InfoQ publishes it, and the JavaPro version is never republished (timing of the other posts is the author's call)
 
 ### 6. Links and Metadata

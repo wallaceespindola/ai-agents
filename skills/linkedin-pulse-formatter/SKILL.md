@@ -60,6 +60,8 @@ Use this skill when:
 
 ### Multi-Platform Strategy
 
+**Series by Wallace:** LinkedIn gets a solution architect's technical view (options compared, trade-offs, short real snippets, the choices he'd make), not a leadership or career angle. This overrides the career-focused wording below.
+
 When publishing same technical concept to multiple platforms (LinkedIn, Medium, Dev.to, DZone, InfoQ, etc.):
 
 - ✅ Use IDENTICAL code snippets linked to same GitHub repo (ensures consistency across platforms)
