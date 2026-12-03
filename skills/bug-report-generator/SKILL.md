@@ -104,16 +104,20 @@ Users are unable to complete purchases with Visa cards. The payment button appea
 
 ## Error Messages
 ```
+
 POST /api/payments failed with 500
 Internal Server Error
+
 ```
 
 ## Logs
 Server logs (from application logs):
 ```
+
 ERROR: Payment Gateway connection timeout
 Timeout connecting to payment-gateway:8443
 Connection refused
+
 ```
 
 ## Screenshots
@@ -158,4 +162,3 @@ Network connectivity issue or payment gateway misconfiguration for Visa processi
 - **`test-strategy-doc`**: Test planning finds bugs
 - **`cicd-pipeline-setup`**: Automated detection
 - **`monitoring-setup`**: Production bug detection
-

@@ -14,6 +14,7 @@ Automate the creation of ADRs using the standard ADR format to document architec
 An Architecture Decision Record (ADR) is a document that captures an important architectural decision made along with its context and consequences.
 
 **Why use ADRs?**
+
 - Document the "why" behind technical decisions
 - Onboard new team members faster
 - Avoid revisiting old debates
@@ -36,6 +37,7 @@ Create an ADR when making decisions about:
 - ✅ Performance optimization strategies
 
 **Don't create ADRs for:**
+
 - ❌ Small implementation details
 - ❌ Easily reversible decisions
 - ❌ Personal coding style preferences
@@ -403,6 +405,7 @@ When this skill is invoked, it will:
 > "The goal of ADRs is not perfection, but thoughtful documentation of the 'why' behind decisions. Future you (and your team) will thank you."
 
 Good ADRs are:
+
 - **Concise**: Get to the point quickly
 - **Contextual**: Explain why the decision was needed
 - **Honest**: Document trade-offs and risks

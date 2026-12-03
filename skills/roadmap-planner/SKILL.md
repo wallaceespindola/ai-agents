@@ -108,11 +108,13 @@ description: Create product roadmaps with features, timelines and strategic alig
 ## Dependencies
 
 ```
+
 User Auth → Product Catalog → Shopping Cart → Payment
                                     ↓
                               Order Management
                                     ↓
                             Analytics Dashboard
+
 ```
 
 ## Resource Allocation
@@ -168,4 +170,3 @@ Features   &Growth    Features    AI Features
 - **`project-plan-generator`**: Detailed project planning
 - **`sprint-planning`**: Sprint-level roadmap items
 - **`status-report-generator`**: Roadmap progress updates
-

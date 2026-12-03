@@ -12,6 +12,7 @@ description: Master conventional commits, commit linting, signing, interactive r
 Commit messages are permanent project documentation. This skill covers conventional commits, message standards, signing and automated linting.
 
 **What it does:**
+
 - Implements conventional commit format
 - Configures commit linting with commitlint
 - Enforces commit signing with GPG
@@ -22,6 +23,7 @@ Commit messages are permanent project documentation. This skill covers conventio
 - Provides message guidelines
 
 **Perfect for:**
+
 - Automated changelog generation
 - Clear project history
 - Semantic versioning

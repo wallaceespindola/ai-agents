@@ -12,6 +12,7 @@ description: Master YAML syntax, schema validation, linting and configuration ma
 YAML is the standard configuration format for modern applications. This skill covers syntax, validation, schema enforcement and best practices.
 
 **What it does:**
+
 - Validates YAML syntax and structure
 - Enforces schema constraints
 - Implements configuration linting
@@ -22,6 +23,7 @@ YAML is the standard configuration format for modern applications. This skill co
 - Prevents configuration errors
 
 **Perfect for:**
+
 - Application configuration
 - Docker/Kubernetes manifests
 - CI/CD pipeline configuration

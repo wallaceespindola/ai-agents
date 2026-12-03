@@ -12,6 +12,7 @@ description: Master Spring Cloud Config server, distributed configuration manage
 Distributed configuration management enables dynamic configuration updates without redeployment. This skill covers Spring Cloud Config patterns.
 
 **What it does:**
+
 - Configures Spring Cloud Config server
 - Manages centralized configuration
 - Implements configuration inheritance
@@ -22,6 +23,7 @@ Distributed configuration management enables dynamic configuration updates witho
 - Implements config validation
 
 **Perfect for:**
+
 - Managing configuration across environments
 - Dynamic feature toggling
 - Multi-tenant applications

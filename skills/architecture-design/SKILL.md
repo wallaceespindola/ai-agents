@@ -8,6 +8,7 @@ description: Write comprehensive articles on software architecture, system desig
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing articles about architectural patterns (MVC, MVVM, CQRS, Event Sourcing)
 - Explaining system design and architecture decisions
 - Creating content about design principles (SOLID, DRY, KISS)
@@ -22,6 +23,7 @@ Use this skill when:
 ### Architectural Patterns
 
 #### Monolithic Architecture
+
 - Single deployable unit
 - All features in one codebase
 - Tight coupling between modules
@@ -29,6 +31,7 @@ Use this skill when:
 - When to use, when to avoid
 
 #### Microservices Architecture
+
 - Independent services, each with own database
 - Service-to-service communication
 - Independent scaling and deployment
@@ -37,6 +40,7 @@ Use this skill when:
 - Trade-offs and when to use
 
 #### Layered (N-Tier) Architecture
+
 - Presentation → Business → Persistence layers
 - Clear separation of concerns
 - Good for traditional applications
@@ -44,6 +48,7 @@ Use this skill when:
 - Testing and maintainability
 
 #### Event-Driven Architecture
+
 - Services communicate via events
 - Asynchronous, loosely coupled
 - Eventual consistency considerations
@@ -51,6 +56,7 @@ Use this skill when:
 - Complex but highly scalable
 
 #### CQRS (Command Query Responsibility Segregation)
+
 - Separate models for read and write
 - Optimize each for its use case
 - Event Sourcing often paired
@@ -58,6 +64,7 @@ Use this skill when:
 - When it's worth the complexity
 
 #### Event Sourcing
+
 - Store all changes as events
 - Rebuild state from event history
 - Audit trail built-in
@@ -65,6 +72,7 @@ Use this skill when:
 - Complexity and learning curve
 
 #### Hexagonal Architecture (Ports & Adapters)
+
 - Core domain isolated from external concerns
 - Adapter pattern for dependencies
 - Testable, independent of frameworks
@@ -74,6 +82,7 @@ Use this skill when:
 ### Design Principles
 
 #### SOLID Principles
+
 - **S**ingle Responsibility: One reason to change
 - **O**pen/Closed: Open for extension, closed for modification
 - **L**iskov Substitution: Subtypes must be substitutable
@@ -81,24 +90,28 @@ Use this skill when:
 - **D**ependency Inversion: Depend on abstractions, not concretions
 
 #### DRY (Don't Repeat Yourself)
+
 - Avoid duplication
 - Single source of truth
 - When NOT to DRY (premature abstraction)
 - Balancing with YAGNI
 
 #### KISS (Keep It Simple, Stupid)
+
 - Simpler is better
 - Avoid over-engineering
 - Complexity should be justified
 - Trade-off with extensibility
 
 #### YAGNI (You Aren't Gonna Need It)
+
 - Don't build features you don't need
 - Avoid premature optimization
 - Add complexity when needed
 - Refactor later if necessary
 
 #### GRASP (General Responsibility Assignment Software Patterns)
+
 - Information Expert
 - Creator
 - Controller
@@ -112,6 +125,7 @@ Use this skill when:
 ### System Design Concepts
 
 #### Scalability
+
 - **Vertical scaling**: Bigger machines
 - **Horizontal scaling**: More machines
 - **Load balancing**: Distributing requests
@@ -120,6 +134,7 @@ Use this skill when:
 - **Asynchronous processing**: Queues, workers
 
 #### Reliability & Resilience
+
 - **Fault tolerance**: System continues despite failures
 - **Redundancy**: Backup systems
 - **Circuit breakers**: Preventing cascading failures
@@ -128,6 +143,7 @@ Use this skill when:
 - **Bulkheads**: Isolating failures
 
 #### Consistency & Availability
+
 - **CAP Theorem**: Can't have all three
 - **ACID transactions**: Consistency guarantee
 - **Eventual consistency**: Scaling at cost of consistency
@@ -135,6 +151,7 @@ Use this skill when:
 - **Sharding**: Scaling writes
 
 #### Database Design
+
 - **Normalization**: Reducing redundancy
 - **Denormalization**: Optimizing reads
 - **Indexing strategy**: Performance optimization
@@ -143,6 +160,7 @@ Use this skill when:
 - **Sharding**: Scaling writes
 
 #### API Design
+
 - **RESTful principles**: Statelessness, resources
 - **GraphQL**: Query flexibility
 - **gRPC**: High performance
@@ -151,6 +169,7 @@ Use this skill when:
 - **Authentication**: Token, OAuth, mTLS
 
 #### Deployment Architecture
+
 - **Monolithic deployment**: Single package
 - **Containerization**: Docker, Kubernetes
 - **Serverless**: Function as a service
@@ -337,6 +356,7 @@ RELATED TOPICS (300-400 words)
 ### By Language/Framework Context
 
 #### Java/Spring Boot Architecture
+
 - Spring Data patterns (repositories, specifications)
 - Service layer patterns
 - Controller/DTO patterns
@@ -346,6 +366,7 @@ RELATED TOPICS (300-400 words)
 - Security architecture (OAuth2, JWT)
 
 #### Python/FastAPI Architecture
+
 - Dependency injection patterns
 - Async/await architecture
 - Middleware and interceptors
@@ -355,6 +376,7 @@ RELATED TOPICS (300-400 words)
 - Authentication and authorization
 
 #### JavaScript/Node.js Architecture
+
 - MVC patterns in Express
 - Middleware architecture
 - Service/repository patterns
@@ -366,6 +388,7 @@ RELATED TOPICS (300-400 words)
 ### Organizational Patterns
 
 #### Conway's Law
+
 - Team structure reflects architecture
 - Organization design impacts software design
 - Microservices require organization changes
@@ -373,6 +396,7 @@ RELATED TOPICS (300-400 words)
 - Communication structures
 
 #### Team Topologies
+
 - Stream-aligned teams
 - Enabling teams
 - Complicated-subsystem teams
@@ -382,6 +406,7 @@ RELATED TOPICS (300-400 words)
 ### Cloud Architecture
 
 #### AWS Patterns
+
 - EC2 patterns and scaling
 - Lambda serverless patterns
 - RDS vs. DynamoDB
@@ -391,6 +416,7 @@ RELATED TOPICS (300-400 words)
 - API Gateway patterns
 
 #### Kubernetes Patterns
+
 - Deployments and replicas
 - Services and networking
 - StatefulSets for stateful services
@@ -402,6 +428,7 @@ RELATED TOPICS (300-400 words)
 ## Writing Tips for Architecture Content
 
 ### Explain Complex Ideas Simply
+
 - Start with the simplest explanation
 - Use analogies from real world
 - Gradually add complexity
@@ -409,6 +436,7 @@ RELATED TOPICS (300-400 words)
 - Show working code examples
 
 ### Include Architecture Diagrams
+
 - Use consistent shapes and colors
 - Label all components
 - Show data flow with arrows
@@ -416,6 +444,7 @@ RELATED TOPICS (300-400 words)
 - Create multiple levels of detail
 
 ### Discuss Trade-Offs
+
 - No architecture is perfect
 - Discuss what you're trading off
 - Why one choice over another
@@ -423,6 +452,7 @@ RELATED TOPICS (300-400 words)
 - Cost implications
 
 ### Show Real Code
+
 - Don't just explain; show implementation
 - Use production patterns
 - Include error handling
@@ -430,6 +460,7 @@ RELATED TOPICS (300-400 words)
 - Real-world examples matter
 
 ### Cover Operations
+
 - How do you monitor this?
 - What metrics matter?
 - How do you debug?
@@ -437,6 +468,7 @@ RELATED TOPICS (300-400 words)
 - How do you scale?
 
 ### Acknowledge Complexity
+
 - When complexity is justified
 - When you should keep it simple
 - Organizational implications
@@ -448,6 +480,7 @@ RELATED TOPICS (300-400 words)
 ### By Skill Level
 
 **Beginner:**
+
 - "Understanding Monolithic Architecture"
 - "REST API Design Basics"
 - "Database Normalization Explained"
@@ -455,6 +488,7 @@ RELATED TOPICS (300-400 words)
 - "Service-Oriented Architecture 101"
 
 **Intermediate:**
+
 - "Microservices: When and How"
 - "Event-Driven Architecture Patterns"
 - "CQRS and Event Sourcing"
@@ -462,6 +496,7 @@ RELATED TOPICS (300-400 words)
 - "API Versioning Strategies"
 
 **Advanced:**
+
 - "Scaling Microservices to 10,000 RPS"
 - "Distributed Transactions and Sagas"
 - "Stream Processing Architecture"
@@ -469,6 +504,7 @@ RELATED TOPICS (300-400 words)
 - "Chaos Engineering in Production"
 
 ### Case Study Topics
+
 - "How Uber Scaled Their Architecture"
 - "Netflix's Microservices Evolution"
 - "Amazon's Two-Pizza Teams"
@@ -476,6 +512,7 @@ RELATED TOPICS (300-400 words)
 - "Our Migration From Monolith to Microservices"
 
 ### Interview Prep Topics
+
 - "Design Twitter"
 - "Design Uber"
 - "Design YouTube"

@@ -103,4 +103,3 @@ test('GraphQL query should fetch user', async () => {
 - **`api-design`**: API specification
 - **`test-automation-setup`**: Test framework setup
 - **`cicd-pipeline-setup`**: API tests in CI/CD
-

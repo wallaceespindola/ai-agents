@@ -103,4 +103,3 @@ description: Identify project risks, assess probability and impact and create mi
 - **`project-plan-generator`**: Risk in project planning
 - **`sprint-planning`**: Sprint-level risks
 - **`status-report-generator`**: Risk status updates
-

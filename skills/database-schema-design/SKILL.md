@@ -22,6 +22,7 @@ description: Design optimal database schemas for performance, consistency and sc
 ```
 
 **Example**:
+
 ```
 /database-schema-design E-commerce platform with products, orders and inventory
 ```
@@ -31,6 +32,7 @@ description: Design optimal database schemas for performance, consistency and sc
 ### Normalization Strategy
 
 #### First Normal Form (1NF)
+
 - Eliminate repeating groups
 - Each field contains atomic values
 
@@ -56,10 +58,12 @@ CREATE TABLE product_tags (
 ```
 
 #### Second Normal Form (2NF)
+
 - Meet 1NF requirements
 - Remove partial dependencies
 
 #### Third Normal Form (3NF)
+
 - Meet 2NF requirements
 - Remove transitive dependencies
 
@@ -248,4 +252,3 @@ END;
 - **`system-design-doc`**: Schema documentation
 - **`cicd-pipeline-setup`**: Database migration automation
 - **`monitoring-setup`**: Query performance monitoring
-

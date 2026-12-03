@@ -10,12 +10,14 @@ description: Write engaging Python content covering modern Python features, data
 **NEVER invent or fabricate statistics, percentages, survey results or numerical claims.**
 
 ✅ **DO:**
+
 - Cite credible sources with links (e.g., "According to the latest Python Developers Survey [link]...")
 - Use your own data if you have it (e.g., "In my team of 12 developers, 8 prefer...")
 - Omit statistics entirely if you don't have verifiable data
 - Use qualitative statements instead (e.g., "Many Python developers prefer..." instead of "80% of Python developers prefer...")
 
 ❌ **DON'T:**
+
 - Make up percentages or statistics
 - Use vague attributions like "Studies show..." or "Research indicates..." without citing the actual study
 - Estimate statistics without clearly stating they are estimates
@@ -26,6 +28,7 @@ description: Write engaging Python content covering modern Python features, data
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing tutorials on Python features or frameworks
 - Explaining Python design patterns or best practices
 - Creating articles about Django, FastAPI, Flask or async Python
@@ -37,6 +40,7 @@ Use this skill when:
 ## Quick Start: Article Structure
 
 ### For Tutorials
+
 1. **Hook** (2-3 sentences): Problem the reader wants to solve
 2. **Why It Matters** (1 paragraph): Benefits and use cases
 3. **Prerequisites** (bullet points): Knowledge and tools needed
@@ -47,6 +51,7 @@ Use this skill when:
 8. **Going Further** (next topics to explore)
 
 ### For Best Practices Articles
+
 1. **Problem Statement**: What developers commonly do wrong
 2. **Why It Matters**: Performance/readability/maintainability impact
 3. **The Pythonic Way**: Recommended approach with explanation
@@ -61,6 +66,7 @@ Use this skill when:
 ## Python Core Concepts to Cover
 
 ### Modern Python Features (3.12+)
+
 - Type hints and TypedDict: `def process(data: dict[str, int]) -> bool:`
 - Pattern matching: `match obj:`
 - Dataclasses: Cleaner than namedtuples
@@ -70,6 +76,7 @@ Use this skill when:
 - JIT compiler: introduced in 3.13, evolving in 3.14 — avoid performance claims without benchmarks
 
 ### Web Development
+
 - **FastAPI**: Modern, fast framework with auto-docs
 - **Django**: Full-featured, batteries included
 - **SQLAlchemy 2.0**: ORM with async support
@@ -78,6 +85,7 @@ Use this skill when:
 - ASGI vs WSGI understanding
 
 ### Data Science & Analysis
+
 - **pandas**: Data manipulation and analysis
 - **NumPy**: Numerical computing
 - **Matplotlib/Seaborn**: Visualization
@@ -86,6 +94,7 @@ Use this skill when:
 - **DuckDB**: SQL on data
 
 ### Async Python
+
 - asyncio internals
 - asyncpg, motor (async database drivers)
 - aiohttp for async HTTP
@@ -94,6 +103,7 @@ Use this skill when:
 - Debugging async issues
 
 ### Performance & Optimization
+
 - Profiling with cProfile and flame graphs
 - Understanding the GIL, when it matters, and the free-threaded build trade-offs
 - Numba and Cython for performance
@@ -102,6 +112,7 @@ Use this skill when:
 - Async I/O vs threading vs multiprocessing
 
 ### Python Ecosystem
+
 - **Dependency management**: Poetry, uv (modern alternatives to pip)
 - **Code quality**: Ruff (fast linter/formatter), Black, mypy
 - **Testing**: pytest, pytest-cov, hypothesis
@@ -150,6 +161,7 @@ if __name__ == "__main__":
 ```
 
 **Guidelines for code examples:**
+
 - Always include type hints (modern built-in generics, no `typing.List`)
 - Write docstrings for functions and classes
 - Use modern Python idioms
@@ -162,24 +174,28 @@ if __name__ == "__main__":
 ## Audience-Specific Tips
 
 ### For Backend/API Developers
+
 - Focus on FastAPI, Django, async patterns
 - Discuss database optimization
 - Cover deployment (Docker, containers)
 - Include testing strategies
 
 ### For Data Scientists
+
 - Emphasize practical data manipulation
 - Show Jupyter notebook techniques
 - Include visualization examples
 - Discuss performance on large datasets
 
 ### For DevOps/Infrastructure
+
 - Cover scripting and automation
 - Discuss CI/CD integration
 - Include containerization
 - Focus on system programming aspects
 
 ### For Beginners Transitioning to Python
+
 - Explain Python-specific concepts
 - Compare to other languages
 - Show Pythonic idioms
@@ -202,13 +218,17 @@ if __name__ == "__main__":
 ## Examples
 
 ### Example 1: FastAPI Article Hook
+
 "FastAPI has become the go-to choice for building modern Python APIs, but many developers miss its key feature: automatic OpenAPI documentation. Combine that with Pydantic validation and you get a framework that catches bugs at the API boundary before they hit your business logic."
 
 ### Example 2: Async Python Article
+
 "The async/await syntax makes concurrent Python elegant. But understanding the event loop, tasks and when to use asyncio vs threading is important. Here's the mental model that makes it all click."
 
 ### Example 3: Pattern Article
+
 **Before (❌ Not Pythonic):**
+
 ```python
 result = []
 for i in range(len(data)):
@@ -218,6 +238,7 @@ return result
 ```
 
 **After (✅ Pythonic):**
+
 ```python
 return [x * 2 for x in data if x > 10]
 ```
@@ -237,6 +258,7 @@ return [x * 2 for x in data if x > 10]
 ## Research & Validation
 
 Before publishing:
+
 - Test all examples in Python REPL or IDE
 - Check compatibility with Python 3.12+ (note when a feature needs 3.13/3.14)
 - Verify framework versions are current
@@ -248,6 +270,7 @@ Before publishing:
 ## Async Python Patterns
 
 ### Pattern 1: Concurrent I/O
+
 ```python
 import asyncio
 import aiohttp
@@ -260,6 +283,7 @@ async def fetch_urls(urls: list[str]) -> list[str]:
 ```
 
 ### Pattern 2: Structured Concurrency
+
 ```python
 async def main():
     async with asyncio.TaskGroup() as tg:

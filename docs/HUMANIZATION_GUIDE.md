@@ -13,12 +13,14 @@ Write like you're talking to a smart friend who doesn't know the technical detai
 ## Reading Level & Accessibility
 
 ### Target Reading Level
+
 - **8th-10th grade equivalent** (accessible to someone with an 80 IQ reading level)
 - This doesn't mean simple - it means clear
 - Complex ideas are explained with examples and analogies
 - Technical terms are introduced naturally and defined simply
 
 ### Key Accessibility Principles
+
 - One idea per sentence when introducing new concepts
 - Short paragraphs (2-4 sentences average)
 - Break complex ideas into digestible chunks
@@ -30,23 +32,27 @@ Write like you're talking to a smart friend who doesn't know the technical detai
 ### ✅ DO Use
 
 **Contractions:**
+
 - "You're going to see...", "I've found...", "It's easier when..."
 - "Don't worry about...", "We're looking at...", "They'll probably want..."
 - Makes writing feel natural and conversational
 
 **First & Second Person:**
+
 - "I built this system..." (not "This system was built...")
 - "You'll notice that..." (not "One will notice...")
 - "We need to consider..." (not "It should be considered...")
 - Creates connection between writer and reader
 
 **Informal Language:**
+
 - "Here's the thing:" instead of "It should be noted that:"
 - "Basically" and "essentially" are fine to use
 - "A lot of" is okay (not "a large amount of")
 - "Pretty much," "kind of," "sort of" when appropriate
 
 **Active Voice:**
+
 - "We chose microservices because..." (not "Microservices were chosen...")
 - "You'll handle errors by..." (not "Errors are handled by...")
 - Makes writing punchier and clearer
@@ -54,6 +60,7 @@ Write like you're talking to a smart friend who doesn't know the technical detai
 ### ❌ AVOID
 
 **AI-Written Patterns:**
+
 - "In today's digital landscape..." ❌
 - "As we navigate the complexities of..." ❌
 - "It is imperative that we..." ❌
@@ -64,16 +71,19 @@ Write like you're talking to a smart friend who doesn't know the technical detai
 For a full pre-publication sweep of these patterns, run the `article-review` skill — its AI-pattern checklist covers them as part of the editorial gate.
 
 **Overly Formal Constructions:**
+
 - "The implementation of said system" ❌ (Say "implementing the system" ✅)
 - "Pursuant to..." ❌ (Say "according to" ✅)
 - "Henceforth" ❌ (Say "from now on" ✅)
 
 **Oxford Comma:**
+
 - ❌ "Java, Python, and JavaScript"
 - ✅ "Java, Python and JavaScript"
 - This single small detail signals AI writing to readers
 
 **Emoji & Excessive Formatting:**
+
 - No emojis anywhere
 - Bold and CAPS are for emphasis, not decoration
 - Avoid multiple exclamation marks
@@ -83,6 +93,7 @@ For a full pre-publication sweep of these patterns, run the `article-review` ski
 Use these techniques to keep readers engaged and prevent text walls. Break up dense information.
 
 ### One-Sentence Paragraphs
+
 Use sparingly for emphasis:
 
 ```
@@ -93,6 +104,7 @@ after breaks. And trust me, debugging this is painful.
 ```
 
 ### Questions & Answers
+
 Direct engagement:
 
 ```
@@ -101,16 +113,19 @@ spends less time waiting for builds and more time actually shipping features.
 ```
 
 ### Bold for Key Points
+
 ```
 The critical insight: **you don't need to understand everything to start**.
 ```
 
 ### CAPS for Emphasis (Rare)
+
 ```
 This one thing? It's EVERYTHING when you're scaling to millions of users.
 ```
 
 ### Lists with Personality
+
 ```
 Here's what happens:
 - You write code
@@ -122,11 +137,13 @@ Here's what happens:
 ## Writing Structure & Flow
 
 ### Opening Hook
+
 - Start with "why should I care?"
 - Use a relatable scenario, not abstract concepts
 - Build to the point gradually
 
 **Example:**
+
 ```
 Ever had a deploy break everything at 2am? Yeah. This prevents that.
 ```
@@ -134,12 +151,14 @@ Ever had a deploy break everything at 2am? Yeah. This prevents that.
 ### Explaining Concepts
 
 **Always follow this pattern:**
+
 1. **What it is** (simple definition)
 2. **Why it matters** (personal benefit)
 3. **How it works** (step-by-step or with analogy)
 4. **Example** (concrete, relatable)
 
 **Example:**
+
 ```
 API rate limiting is basically telling customers "you can ask me 100 times
 a minute, but not 1000 times a second." Why? Because if everyone hammered
@@ -155,6 +174,7 @@ If you write a bot that tweets too fast, it gets rate limited and has to wait.
 ```
 
 ### Using Analogies
+
 - Pick analogies from everyday life, not other technical concepts
 - Make them relevant to reader's experience
 - Explain the analogy, then connect back to concept
@@ -166,16 +186,19 @@ If you write a bot that tweets too fast, it gets rate limited and has to wait.
 ## Positive & Encouraging Tone
 
 ### Use Positive Language
+
 - "This gives you more control" (not "prevents you from being locked in")
 - "You'll move faster" (not "you won't waste time")
 - Focus on what you can do, not what you can't
 
 ### Acknowledge Difficulty
+
 - "This part's a bit tricky" (not "this requires advanced understanding")
 - "Don't worry, I'll walk you through it"
 - Show empathy for common struggles
 
 ### Actionable Language
+
 - "Try this:" instead of "Consider the possibility of potentially..."
 - "Here's what to do:" instead of "One might employ..."
 - "You'll notice that..." instead of "It may be observed that..."
@@ -183,6 +206,7 @@ If you write a bot that tweets too fast, it gets rate limited and has to wait.
 ## Practical Examples
 
 ### ❌ Before (AI-Written)
+
 ```
 Microservices architecture represents a paradigm shift in distributed
 system design. The implementation thereof necessitates consideration of
@@ -193,6 +217,7 @@ deployment capabilities.
 ```
 
 ### ✅ After (Humanized)
+
 ```
 So you're thinking about splitting your monolith into microservices. Smart
 move - you'll get independent scaling and faster deploys. But here's the
@@ -207,22 +232,27 @@ bucket you're in.
 ## Common Mistakes to Fix
 
 ### Too Abstract
+
 - ❌ "Leveraging distributed architectures enables scalability"
 - ✅ "When your traffic spikes, microservices let different parts scale separately"
 
 ### Too Formal
+
 - ❌ "The aforementioned methodology should be employed"
 - ✅ "Use the approach we just talked about"
 
 ### Over-Explaining
+
 - ❌ "One might postulate that the underlying mechanism functions via..."
 - ✅ "Here's how it works:"
 
 ### Passive Voice
+
 - ❌ "The API was consumed by the client application"
 - ✅ "Your app calls the API"
 
 ### Unnecessarily Complex
+
 - ❌ "Facilitate expeditious implementation"
 - ✅ "Make it faster"
 
@@ -257,12 +287,14 @@ Before publishing, ask yourself:
 ### Code Explanation (Humanized)
 
 ❌ Bad:
+
 ```
 The subsequent code block instantiates a RESTful endpoint that facilitates
 the retrieval of user data through parameterized queries.
 ```
 
 ✅ Good:
+
 ```
 Here's the code that handles getting a user's data. Pass in their ID and
 you get back their info.
@@ -271,12 +303,14 @@ you get back their info.
 ### Architecture Deep-Dive (Humanized)
 
 ❌ Bad:
+
 ```
 Event-driven architectures leverage asynchronous message passing to decouple
 system components, thereby facilitating horizontal scalability.
 ```
 
 ✅ Good:
+
 ```
 Event-driven means one part of your system doesn't wait for another part to
 finish. You send messages (events) that other parts listen to. Why? Because
@@ -286,12 +320,14 @@ when you don't have to wait, you can handle way more traffic.
 ### Tutorial Opening (Humanized)
 
 ❌ Bad:
+
 ```
 This tutorial elucidates the fundamental principles necessary for
 implementing authentication protocols in distributed systems.
 ```
 
 ✅ Good:
+
 ```
 We're building a login system. You'll walk through exactly how to keep
 hackers out while letting real users in. No fluff, just what you need to

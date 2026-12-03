@@ -88,4 +88,3 @@ volumes:
 - **`cicd-pipeline-setup`**: Docker builds in CI/CD
 - **`kubernetes-setup`**: Kubernetes deployment
 - **`monitoring-setup`**: Container monitoring
-

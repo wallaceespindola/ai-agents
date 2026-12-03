@@ -26,17 +26,20 @@ done
 ## 2. Classify
 
 **SAFE** (all must hold):
+
 - `mergeable=MERGEABLE`, not draft
 - every check `SUCCESS`/`SKIPPED`/`NEUTRAL` and at least one check ran
 - dependabot/renovate: patch or minor bump, or a GitHub Action version bump
 - human PR from owner/collaborator: diff read (`gh pr view N --json files,body`, `gh pr diff N`), and it has tests, touches no `.github/workflows`, no secrets/`.env`, no infra/deploy config
 
 **UNSAFE**, close with an explanatory comment:
+
 - failing CI with no fix in sight, or the PR is superseded by a newer one (e.g. an older dependabot PR for the same dep)
 - unknown external author, or the PR adds secrets, credentials or suspicious scripts
 - stale and conflicting, where the branch no longer makes sense
 
 **REVIEW**: ask the user, don't act:
+
 - major version bumps (framework majors like Spring Boot, Next.js, React, FastAPI, Python/Java runtime)
 - human PR changing auth, payments, DB migrations, workflows or deploy config
 - `CONFLICTING` or checks still `PENDING`/`IN_PROGRESS`

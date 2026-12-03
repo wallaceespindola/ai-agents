@@ -6,13 +6,16 @@ description: Monthly recruiter reply & archive workflow for Gmail (wallace.espin
 # SKILL: Monthly recruiter reply & archive (Gmail — wallace.espindola@gmail.com)
 
 ## Trigger
+
 "Answer my recruiter emails", "run the recruiter replies", "clean recruiter inbox this month".
 
 ## Golden rule
+
 EVERY recruiter email that gets an answer MUST be archived right after the answer is sent.
 Nothing answered stays in the inbox. Archive only — never delete, never empty trash.
 
 ## Step 1 — Find candidates
+
 Search: in:inbox after:YYYY/MM/01
 Plus keyword pass: in:inbox after:YYYY/MM/01 (opportunity OR opportunité OR oportunidade OR
 recruiter OR recruitment OR recrutement OR recrutamento OR vacancy OR vacature OR vaga OR
@@ -21,22 +24,26 @@ Keep only real person-to-person recruiter mails. EXCLUDE automated job boards
 (Indeed, LinkedIn alerts, Eventbrite), newsletters, invoices, timesheets.
 
 ## Step 2 — Check what was already answered
+
 Search: in:sent after:YYYY/MM/01 → any thread already containing a reply from me is skipped.
 If the SAME recruiter sent several mails this month: reply only to the most recent one;
 the others count as "already responded similarly" → archive them without replying.
 
 ## Step 3 — Determine language & name
+
 Language of the recruiter's email body: EN → English, FR → French, PT → Portuguese,
 anything else (NL, DE, IT…) → English.
 Recruiter first name = from signature / sender name → goes into "Hello <name>,"
 
 ## Step 4 — Compose the reply
+
 Open thread → Reply → click in body → cmd+Up → shift+Down ×3 → shift+End
 (selects the empty line + the auto-signature "--/Wallace Espindola/GSM: +32 467 603 248")
 → type the template over it. This preserves the quoted original message.
 Formatting: blank line between every paragraph; signature block lines consecutive (no blank lines).
 
 ### English
+
 Hello <name>,
 
 Thank you for reaching out.
@@ -56,6 +63,7 @@ GitHub: https://github.com/wallaceespindola
 Mobile: +32 467 603 248
 
 ### Français
+
 Bonjour <name>,
 
 Merci de m'avoir contacté.
@@ -75,6 +83,7 @@ GitHub : https://github.com/wallaceespindola
 GSM : +32 467 603 248
 
 ### Português (Brasil)
+
 Olá <name>,
 
 Obrigado por entrar em contato.
@@ -94,19 +103,23 @@ GitHub: https://github.com/wallaceespindola
 Celular: +32 467 603 248
 
 ## Step 5 — ARCHIVE ALL ANSWERED (mandatory)
+
 After answering, archive all answered emails.
 Search: in:inbox after:YYYY/MM/01 from:(name1 OR name2 OR …)
 → select-all checkbox → Archive button (box with down arrow, 2nd in toolbar).
 Also archive the same-recruiter duplicates that were intentionally not answered.
 
 ## Step 6 — Verify
+
 Re-run the same in:inbox search → must return "No messages matched".
 Re-run it without in:inbox → the threads must still exist (archived, not deleted).
 
 ## Step 7 — Report
+
 List: who was answered, in which language, and what was archived without reply.
 
 ## Rules
+
 - Always show me the candidate list and get my confirmation before sending.
 - Never reply twice to the same recruiter in the same month.
 - Archive, never delete.

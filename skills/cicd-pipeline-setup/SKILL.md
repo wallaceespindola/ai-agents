@@ -127,4 +127,3 @@ CMD ["node", "dist/server.js"]
 - **`kubernetes-setup`**: Deployment orchestration
 - **`monitoring-setup`**: Deploy monitoring
 - **`security-scanning`**: Security scanning
-

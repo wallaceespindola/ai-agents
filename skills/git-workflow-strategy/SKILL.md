@@ -12,6 +12,7 @@ description: Master Git Flow, GitHub Flow, trunk-based development, branch prote
 Git workflow strategy defines how your team collaborates on code. This skill covers industry-standard branching patterns, protection rules, merge strategies and release management.
 
 **What it does:**
+
 - Implements Git Flow for large-scale projects
 - Enables GitHub Flow for rapid releases
 - Optimizes trunk-based development for CI/CD
@@ -22,6 +23,7 @@ Git workflow strategy defines how your team collaborates on code. This skill cov
 - Enforces code review workflows
 
 **Perfect for:**
+
 - Team collaboration workflows
 - Multiple environment deployments
 - Semantic versioning and releases
@@ -107,6 +109,7 @@ git flow release finish 1.0.0
 Best for large teams, multiple versions in production:
 
 **Branch structure:**
+
 ```
 main (production)
   ├─ v1.0.0 (tagged)
@@ -151,12 +154,14 @@ git flow hotfix finish 1.0.1
 ```
 
 **Advantages:**
+
 - Clear separation: features, releases, hotfixes
 - Multiple versions in production
 - Stable main branch
 - Detailed history with merge commits
 
 **Disadvantages:**
+
 - Complex workflow
 - More merge conflicts
 - Slower release cycle
@@ -167,6 +172,7 @@ git flow hotfix finish 1.0.1
 Best for continuous deployment, simple workflow:
 
 **Branch structure:**
+
 ```
 main (production)
   ├─ feature-1 (PR #101)
@@ -197,12 +203,14 @@ git push origin feature/user-dashboard
 ```
 
 **Advantages:**
+
 - Simple, intuitive workflow
 - Fast feedback loop
 - Continuous deployment friendly
 - Fewer merge conflicts
 
 **Disadvantages:**
+
 - Requires very good test coverage
 - No staging environment
 - All code must be production-ready
@@ -213,6 +221,7 @@ git push origin feature/user-dashboard
 Best for CI/CD, small teams, feature flags:
 
 **Branch structure:**
+
 ```
 main (production)
   ├─ short-lived branch (24 hours max)
@@ -242,12 +251,14 @@ if (featureFlags.isEnabled('new-dashboard')) {
 ```
 
 **Advantages:**
+
 - Fastest feedback
 - Minimal merge conflicts
 - Continuous delivery ready
 - Better code integration
 
 **Disadvantages:**
+
 - Requires strong CI/CD
 - Feature flags essential
 - No traditional staging
@@ -284,6 +295,7 @@ gh api repos/:owner/:repo/branches/main/protection \
 ### 5. Merge Strategies
 
 **Merge Commit (--no-ff)**
+
 ```bash
 git merge --no-ff feature/auth
 
@@ -293,6 +305,7 @@ git merge --no-ff feature/auth
 ```
 
 **Squash and Merge (--squash)**
+
 ```bash
 git merge --squash feature/auth
 git commit -m "Add authentication"
@@ -303,6 +316,7 @@ git commit -m "Add authentication"
 ```
 
 **Rebase and Merge (--ff-only)**
+
 ```bash
 git rebase main feature/auth
 git merge --ff-only feature/auth
@@ -314,6 +328,7 @@ git merge --ff-only feature/auth
 ```
 
 **Interactive Rebase for Cleanup**
+
 ```bash
 # Get last 5 commits
 git rebase -i HEAD~5
@@ -329,6 +344,7 @@ git rebase -i HEAD~5
 ### 6. Release Management
 
 **Semantic Versioning (semver)**
+
 ```
 MAJOR.MINOR.PATCH
 v1.0.0
@@ -831,6 +847,7 @@ git diff <branch1> <branch2>
 ### Problem: Merge conflicts
 
 **Solution:**
+
 ```bash
 # View conflicts
 git status
@@ -846,6 +863,7 @@ git commit -m "Resolve merge conflicts"
 ### Problem: Accidental commit to main
 
 **Solution:**
+
 ```bash
 # Before push: undo commit
 git reset --soft HEAD~1
@@ -860,6 +878,7 @@ git checkout feature/moved-feature
 ### Problem: Need to cherry-pick from another branch
 
 **Solution:**
+
 ```bash
 # Find the commit hash
 git log feature/auth

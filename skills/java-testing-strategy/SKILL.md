@@ -22,6 +22,7 @@ description: Design comprehensive test strategies for Java applications using JU
 ```
 
 **Example**:
+
 ```
 /java-testing-strategy UserService class for payment processing
 ```
@@ -31,17 +32,20 @@ description: Design comprehensive test strategies for Java applications using JU
 The skill develops a multi-layered testing strategy:
 
 ### 1. Test Pyramid Analysis
+
 - **Unit Tests (70%)**: Fast, isolated, mocked dependencies
 - **Integration Tests (20%)**: Database, external services with TestContainers
 - **E2E Tests (10%)**: Full application flow, critical user journeys
 
 ### 2. Coverage Planning
+
 - **Code Coverage Target**: 80% minimum (70% for legacy code)
 - **Coverage Gap Analysis**: Identify untested paths
 - **Branch Coverage**: Ensure all conditional paths tested
 - **Critical Paths**: 100% coverage for security/payment logic
 
 ### 3. Test Framework Selection
+
 - **JUnit 5**: Modern testing framework with parameterized tests
 - **Mockito**: Mocking and stubbing dependencies
 - **TestContainers**: Docker-based test databases and services
@@ -49,12 +53,14 @@ The skill develops a multi-layered testing strategy:
 - **Awaitility**: Async and parallel test execution
 
 ### 4. Test Organization
+
 - **Naming Convention**: Test class = `{ClassName}Test`
 - **Method Naming**: `should{Expected}When{Condition}`
 - **Package Structure**: Mirror production package structure
 - **Test Fixtures**: Setup/teardown, shared test data
 
 ### 5. Mock Strategy
+
 - **Constructor Injection**: Inject mocks for testability
 - **Mock vs Stub**: When to use each approach
 - **Partial Mocking**: Spy on real objects when needed
@@ -63,6 +69,7 @@ The skill develops a multi-layered testing strategy:
 ## Configuration
 
 **Dependencies (pom.xml)**:
+
 ```xml
 <dependency>
     <groupId>org.junit.jupiter</groupId>
@@ -237,6 +244,7 @@ void shouldHandleAsyncError() {
 ## Best Practices
 
 ### 1. Test Naming Convention
+
 ```java
 @Test
 void should{Action}When{Condition}And{AnotherCondition}() {
@@ -250,6 +258,7 @@ void should{Action}When{Condition}And{AnotherCondition}() {
 ```
 
 ### 2. Arrange-Act-Assert Pattern
+
 ```java
 @Test
 void shouldCalculateDiscount() {
@@ -267,6 +276,7 @@ void shouldCalculateDiscount() {
 ```
 
 ### 3. Test Data Builders
+
 ```java
 @Test
 void shouldProcessOrder() {
@@ -281,6 +291,7 @@ void shouldProcessOrder() {
 ```
 
 ### 4. Avoid Test Interdependence
+
 ```java
 // ❌ BAD: Tests depend on execution order
 @Test
@@ -300,6 +311,7 @@ void shouldFindUser() {
 ```
 
 ### 5. Mock External Dependencies
+
 ```java
 @Test
 void shouldRetryOnFailure() {
@@ -313,6 +325,7 @@ void shouldRetryOnFailure() {
 ```
 
 ### 6. Use Test Fixtures
+
 ```java
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {

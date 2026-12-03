@@ -23,6 +23,7 @@ description: Design deployment strategies including blue-green, canary and rolli
 ## Deployment Strategies
 
 ### Blue-Green Deployment
+
 ```
 Blue (Current) → Green (New)
 Instant switch with zero downtime
@@ -31,6 +32,7 @@ Requires double infrastructure
 ```
 
 ### Canary Deployment
+
 ```
 1% → 5% → 25% → 100%
 Gradual rollout to reduce risk
@@ -39,6 +41,7 @@ Automatic rollback on errors
 ```
 
 ### Rolling Deployment
+
 ```
 Old V1.0 → Mix → New V1.1
 Gradual replacement of instances
@@ -97,4 +100,3 @@ spec:
 - **`cicd-pipeline-setup`**: Automate deployments
 - **`kubernetes-setup`**: K8s deployments
 - **`monitoring-setup`**: Monitor deployments
-

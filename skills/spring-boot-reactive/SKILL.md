@@ -12,6 +12,7 @@ description: Master Project Reactor, WebFlux, reactive streams, backpressure and
 Reactive programming enables high-performance, non-blocking applications. This skill covers Project Reactor and Spring WebFlux patterns.
 
 **What it does:**
+
 - Implements reactive streams with Project Reactor
 - Uses Spring WebFlux for non-blocking web applications
 - Handles backpressure correctly
@@ -22,6 +23,7 @@ Reactive programming enables high-performance, non-blocking applications. This s
 - Optimizes reactive applications
 
 **Perfect for:**
+
 - High-throughput applications
 - Real-time data processing
 - Non-blocking I/O operations

@@ -22,6 +22,7 @@ description: Design RESTful and GraphQL APIs with consistency, scalability and d
 ```
 
 **Example**:
+
 ```
 /api-design REST API for e-commerce with product search and orders
 ```
@@ -31,6 +32,7 @@ description: Design RESTful and GraphQL APIs with consistency, scalability and d
 ### REST API Design
 
 #### Naming Conventions
+
 ```
 GET    /api/v1/users                 # List users
 GET    /api/v1/users/:id             # Get user
@@ -45,6 +47,7 @@ GET    /api/v1/users/:id/orders/:oid # Specific order
 ```
 
 #### Status Codes
+
 ```
 200: Success
 201: Created
@@ -60,6 +63,7 @@ GET    /api/v1/users/:id/orders/:oid # Specific order
 ```
 
 #### Request/Response Format
+
 ```json
 {
   "data": {
@@ -88,6 +92,7 @@ GET    /api/v1/users/:id/orders/:oid # Specific order
 ```
 
 #### Pagination
+
 ```
 GET /api/v1/users?page=1&limit=20&sort=-created_at
 
@@ -106,6 +111,7 @@ Response:
 ### GraphQL API Design
 
 #### Schema Example
+
 ```graphql
 type User {
   id: ID!
@@ -153,12 +159,14 @@ input CreateUserInput {
 ### API Security
 
 #### Authentication Methods
+
 - API Keys: Simple but limited
 - OAuth2: Industry standard
 - JWT: Stateless tokens
 - mTLS: Mutual certificate authentication
 
 #### Authorization
+
 ```python
 @app.get("/api/v1/users/:id")
 def get_user(user_id: str, current_user: User = Depends(get_current_user)):
@@ -184,14 +192,18 @@ RESTful API for user management with CRUD operations.
 ## Authentication
 Bearer token in Authorization header:
 ```
+
 Authorization: Bearer <token>
+
 ```
 
 ## Endpoints
 
 ### List Users
 ```
+
 GET /users?page=1&limit=20&role=admin&sort=-created_at
+
 ```
 
 **Response**:
@@ -216,6 +228,7 @@ GET /users?page=1&limit=20&role=admin&sort=-created_at
 ```
 
 ### Create User
+
 ```
 POST /users
 Content-Type: application/json
@@ -223,6 +236,7 @@ Authorization: Bearer <token>
 ```
 
 **Request**:
+
 ```json
 {
   "name": "Jane Smith",
@@ -232,6 +246,7 @@ Authorization: Bearer <token>
 ```
 
 **Response** (201 Created):
+
 ```json
 {
   "data": {
@@ -245,6 +260,7 @@ Authorization: Bearer <token>
 ```
 
 ### Update User
+
 ```
 PATCH /users/:id
 Content-Type: application/json
@@ -252,6 +268,7 @@ Authorization: Bearer <token>
 ```
 
 **Request**:
+
 ```json
 {
   "name": "Jane Doe"
@@ -259,6 +276,7 @@ Authorization: Bearer <token>
 ```
 
 **Response** (200 OK):
+
 ```json
 {
   "data": {
@@ -271,6 +289,7 @@ Authorization: Bearer <token>
 ```
 
 ### Delete User
+
 ```
 DELETE /users/:id
 Authorization: Bearer <token>
@@ -281,6 +300,7 @@ Authorization: Bearer <token>
 ## Error Responses
 
 ### 400 Bad Request
+
 ```json
 {
   "error": {
@@ -297,6 +317,7 @@ Authorization: Bearer <token>
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "error": {
@@ -307,6 +328,7 @@ Authorization: Bearer <token>
 ```
 
 ### 429 Too Many Requests
+
 ```json
 {
   "error": {
@@ -324,6 +346,7 @@ Authorization: Bearer <token>
 - Batch operations: 50 requests/hour
 
 Limits in response headers:
+
 ```
 X-RateLimit-Limit: 1000
 X-RateLimit-Remaining: 999
@@ -335,10 +358,12 @@ X-RateLimit-Reset: 1706862000
 - API versioned in URL: `/v1`, `/v2`
 - Deprecation warnings in headers
 - Sunset header indicates end of support
+
 ```
 Deprecation: true
 Sunset: Sun, 31 Dec 2025 23:59:59 GMT
 ```
+
 ```
 
 ### Example 2: GraphQL Query Examples
@@ -403,4 +428,3 @@ mutation {
 - **`backend-testing-setup`**: API test automation
 - **`monitoring-setup`**: API metrics tracking
 - **`security-scanning`**: API security review
-

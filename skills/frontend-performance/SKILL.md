@@ -23,6 +23,7 @@ description: Optimize frontend applications for bundle size, rendering performan
 ```
 
 **Example**:
+
 ```
 /frontend-performance Next.js dashboard with heavy data tables and charts
 ```
@@ -32,6 +33,7 @@ description: Optimize frontend applications for bundle size, rendering performan
 The skill provides comprehensive frontend performance optimization:
 
 ### 1. Bundle Size Optimization
+
 - **Code Splitting**: Route-based and component-based splitting
 - **Tree Shaking**: Remove unused code
 - **Minification**: Compress JavaScript and CSS
@@ -39,6 +41,7 @@ The skill provides comprehensive frontend performance optimization:
 - **Dynamic Imports**: On-demand module loading
 
 ### 2. React Performance
+
 - **Memoization**: React.memo, useMemo, useCallback
 - **Virtual Lists**: Virtualization for large lists
 - **Suspense**: Boundary-based code splitting
@@ -46,12 +49,14 @@ The skill provides comprehensive frontend performance optimization:
 - **Render Optimization**: Prevent unnecessary renders
 
 ### 3. Core Web Vitals
+
 - **LCP (Largest Contentful Paint)**: Loading performance
 - **FID (First Input Delay)**: Responsiveness
 - **CLS (Cumulative Layout Shift)**: Visual stability
 - **INP (Interaction to Next Paint)**: Overall responsiveness
 
 ### 4. Image Optimization
+
 - **Format Selection**: WebP, AVIF, JPEG, PNG
 - **Responsive Images**: srcset and sizes
 - **Lazy Loading**: IntersectionObserver
@@ -59,6 +64,7 @@ The skill provides comprehensive frontend performance optimization:
 - **CDN Delivery**: Geographically optimized serving
 
 ### 5. Caching Strategies
+
 - **Browser Cache**: Cache-Control headers
 - **Service Workers**: Offline support
 - **HTTP Caching**: ETag and Last-Modified
@@ -66,6 +72,7 @@ The skill provides comprehensive frontend performance optimization:
 - **Storage**: localStorage, IndexedDB
 
 ### 6. JavaScript Optimization
+
 - **Parsing**: Defer non-critical scripts
 - **Execution**: Web Workers for heavy computation
 - **Event Delegation**: Reduce event listeners
@@ -73,6 +80,7 @@ The skill provides comprehensive frontend performance optimization:
 - **Memory Management**: Garbage collection
 
 ### 7. Monitoring & Metrics
+
 - **Web Vitals**: Real User Monitoring (RUM)
 - **Performance API**: Browser timing data
 - **Lighthouse**: Automated auditing
@@ -82,6 +90,7 @@ The skill provides comprehensive frontend performance optimization:
 ## Configuration
 
 **Next.js (next.config.js)**:
+
 ```javascript
 module.exports = {
   reactStrictMode: true,
@@ -97,6 +106,7 @@ module.exports = {
 ```
 
 **Webpack (webpack.config.js)**:
+
 ```javascript
 module.exports = {
   mode: 'production',
@@ -110,6 +120,7 @@ module.exports = {
 ```
 
 **Vite (vite.config.ts)**:
+
 ```typescript
 export default defineConfig({
   build: {
@@ -470,6 +481,7 @@ module.exports = {
 ## Best Practices
 
 ### 1. Performance Budget
+
 ```javascript
 // Define acceptable sizes for bundles
 const performanceBudget = {
@@ -480,17 +492,20 @@ const performanceBudget = {
 ```
 
 ### 2. Audit Regularly
+
 - Run Lighthouse monthly
 - Monitor Core Web Vitals
 - Track bundle size changes
 - Profile in production-like environments
 
 ### 3. Prioritization
+
 - Fix LCP first (biggest user impact)
 - Then FID/INP (responsiveness)
 - Then CLS (stability)
 
 ### 4. Testing Performance
+
 ```typescript
 describe('Performance', () => {
   test('component renders within 100ms', () => {
@@ -508,4 +523,3 @@ describe('Performance', () => {
 - **`nextjs-setup`**: Next.js optimization features
 - **`cicd-pipeline-setup`**: Performance regression testing
 - **`frontend-monitoring`**: Real user monitoring
-

@@ -38,6 +38,7 @@ Once the user approves commit-and-push **once** in a session (says yes, or asks 
    - Subject: imperative mood, ≤72 chars, says *why* or the effect, not a file list. Use Conventional Commits (`feat:`, `fix:` …) only if `git log` shows the repo uses them.
    - Body (optional, wrap at 72): the reason and anything non-obvious. Skip for trivial changes.
    - Pass via heredoc:
+
      ```bash
      git commit -F - <<'EOF'
      Fix token refresh race when two tabs renew at once
@@ -46,6 +47,7 @@ Once the user approves commit-and-push **once** in a session (says yes, or asks 
      invalidating the first. Serialise refresh behind a single promise.
      EOF
      ```
+
 6. **Push**:
    - Upstream set → `git push`.
    - No upstream → `git push -u origin <branch>`.

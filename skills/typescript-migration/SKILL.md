@@ -23,6 +23,7 @@ description: Migrate JavaScript projects to TypeScript with incremental adoption
 ```
 
 **Example**:
+
 ```
 /typescript-migration Medium-sized React app with 50+ components
 ```
@@ -32,6 +33,7 @@ description: Migrate JavaScript projects to TypeScript with incremental adoption
 The skill provides comprehensive TypeScript migration strategies:
 
 ### 1. Migration Planning
+
 - **Assessment**: Evaluate codebase complexity
 - **Phasing**: Incremental adoption approach
 - **Tooling**: Set up TypeScript infrastructure
@@ -39,6 +41,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Timeline**: Realistic project estimation
 
 ### 2. Incremental Adoption
+
 - **allowJs**: Mix TypeScript and JavaScript
 - **Gradual**: Convert files incrementally
 - **Testing**: Maintain test coverage during migration
@@ -46,6 +49,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Parallel**: Run both during transition
 
 ### 3. Configuration Setup
+
 - **tsconfig.json**: Starter configuration
 - **Strict Mode**: Progressive strictness increase
 - **Build Integration**: Webpack, Vite, Next.js
@@ -53,6 +57,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Pre-commit Hooks**: Type checking automation
 
 ### 4. Common Migration Patterns
+
 - **JavaScript to TypeScript**: .js to .ts conversion
 - **React Components**: .jsx to .tsx
 - **Third-party Types**: @types/* packages
@@ -60,6 +65,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Generics**: Creating reusable typed code
 
 ### 5. Type Definition Sources
+
 - **Bundled Types**: Built-in @types
 - **Type Stubs**: .d.ts files
 - **Inline Types**: Declare in source
@@ -67,6 +73,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Custom Types**: Project-specific types
 
 ### 6. Testing During Migration
+
 - **Test Updates**: Adapt tests for types
 - **Type Tests**: Test type definitions
 - **Coverage**: Maintain coverage baseline
@@ -74,6 +81,7 @@ The skill provides comprehensive TypeScript migration strategies:
 - **Regression**: Catch migration errors
 
 ### 7. Library Type Handling
+
 - **DefinitelyTyped**: Most popular libraries
 - **Typed Packages**: Built-in @types
 - **Custom Declarations**: Fill type gaps
@@ -83,6 +91,7 @@ The skill provides comprehensive TypeScript migration strategies:
 ## Configuration
 
 **Phase 1: Initial Setup (tsconfig.json)**:
+
 ```json
 {
   "compilerOptions": {
@@ -104,6 +113,7 @@ The skill provides comprehensive TypeScript migration strategies:
 ```
 
 **Phase 2: Strict Adoption (tsconfig.json)**:
+
 ```json
 {
   "compilerOptions": {
@@ -465,6 +475,7 @@ try {
 ## Best Practices
 
 ### 1. Migration Strategy
+
 - Start with strict: false
 - Enable one strict option at a time
 - Convert utilities and types first
@@ -472,18 +483,21 @@ try {
 - End with strict mode enabled
 
 ### 2. Type Definitions
+
 - Define interfaces for major entities
 - Use Pick, Omit, Partial for variations
 - Avoid any types (use unknown if needed)
 - Create shared type file for project types
 
 ### 3. Testing
+
 - Migrate tests alongside components
 - Use type assertions in tests carefully
 - Test type safety with TypeScript tests
 - Maintain coverage during migration
 
 ### 4. Documentation
+
 - Document type naming conventions
 - Create type style guide
 - Show common patterns
@@ -495,4 +509,3 @@ try {
 - **`nextjs-setup`**: TypeScript in Next.js
 - **`react-testing-strategy`**: Typed test patterns
 - **`cicd-pipeline-setup`**: Type checking in CI/CD
-

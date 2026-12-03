@@ -8,6 +8,7 @@ description: Generate software architecture, flow, and UML diagrams using Mermai
 ## When to Use This Skill
 
 Use this skill when:
+
 - Creating architecture diagrams for articles
 - Drawing flowcharts and process flows
 - Making UML diagrams (class, sequence, state)
@@ -22,6 +23,7 @@ Use this skill when:
 ## Why Mermaid?
 
 **Advantages:**
+
 - ✅ **Text-based**: Version control friendly, shows diffs clearly
 - ✅ **Simple syntax**: Learn in minutes, not hours
 - ✅ **Markdown integration**: Embed in blog posts easily
@@ -31,6 +33,7 @@ Use this skill when:
 - ✅ **Responsive**: Scales to device size automatically
 
 **When to use instead of image:**
+
 - Diagrams you'll update frequently
 - When version control matters
 - For documentation in Git
@@ -71,6 +74,7 @@ graph TD
 ```
 
 **Node types:**
+
 - `[Rectangle]` - Process
 - `{Diamond}` - Decision
 - `([Stadium])` - Start/End (rounded)
@@ -79,6 +83,7 @@ graph TD
 - `(Circle)` - Circle node
 
 **Directions:**
+
 - `graph TD` - Top down
 - `graph LR` - Left to right
 - `graph RL` - Right to left
@@ -103,6 +108,7 @@ sequenceDiagram
 ```
 
 **Elements:**
+
 - `participant X` - Define participant
 - `X->>Y: Message` - Synchronous call (solid arrow)
 - `X-->>Y: Message` - Asynchronous return
@@ -113,6 +119,7 @@ sequenceDiagram
 - `Note over X,Y` - Notes
 
 **Best for:**
+
 - API request/response flows
 - Microservice interactions
 - Protocol communication
@@ -143,6 +150,7 @@ classDiagram
 ```
 
 **Syntax:**
+
 - `class Name { ... }` - Class definition
 - `property: type` - Fields
 - `+method()` - Public method
@@ -152,6 +160,7 @@ classDiagram
 - `"1" --> "*"` - Cardinality
 
 **Best for:**
+
 - Object-oriented design
 - Domain models
 - Entity relationships
@@ -172,12 +181,14 @@ stateDiagram-v2
 ```
 
 **Syntax:**
+
 - `[*]` - Start/end state
 - `State --> State: Event` - Transition
 - `State -->` - Transition without label
 - `state Y { ... }` - Composite states
 
 **Best for:**
+
 - UI state flows
 - Process states
 - Lifecycle diagrams
@@ -210,12 +221,14 @@ erDiagram
 ```
 
 **Syntax:**
+
 - `|o` - Zero or one
 - `||` - One or many
 - `o{` - One or more
 - Entity definition with fields
 
 **Best for:**
+
 - Database schema
 - Relational design
 - Data model documentation
@@ -240,6 +253,7 @@ graph TB
 ```
 
 **Best for:**
+
 - System architecture (C4 Level 1)
 - Container architecture (C4 Level 2)
 - Component architecture (C4 Level 3)
@@ -265,6 +279,7 @@ gitGraph commit id: "Initial"
 ```
 
 **Best for:**
+
 - Git workflows
 - Release processes
 - Branching strategy documentation
@@ -284,6 +299,7 @@ timeline
 ```
 
 **Best for:**
+
 - Timelines
 - Milestones
 - Historical events
@@ -520,6 +536,7 @@ graph TD
 ```
 
 **Color options:**
+
 - `fill:#hexcolor` - Background color
 - `stroke:#hexcolor` - Border color
 - `color:#hexcolor` - Text color
@@ -542,6 +559,7 @@ class C warning
 ### Readability Rules (Always Follow)
 
 ✅ **Do:**
+
 - Keep diagrams simple and focused (max 15-20 nodes for clarity)
 - Use clear, descriptive labels (2-4 words max per node)
 - Consistent styling and color scheme across entire diagram
@@ -555,6 +573,7 @@ class C warning
 - Use consistent arrow types (solid for primary flow, dashed for alternatives)
 
 ❌ **Avoid:**
+
 - Too many nodes/connections (hard to read; hard limit 20+ nodes)
 - Unclear labels or arrows (always label what flow means)
 - Inconsistent styling (inconsistent colors confuse readers)
@@ -569,12 +588,14 @@ class C warning
 ### Legend Implementation
 
 **Always include a legend for:**
+
 - Color coding meanings
 - Node type meanings (if not self-evident)
 - Special symbols or notation
 - Flow type meanings (solid vs dashed lines)
 
 **Markdown legend syntax:**
+
 ```markdown
 ## Legend
 
@@ -587,6 +608,7 @@ class C warning
 ```
 
 **In-diagram legend (using comments and styling):**
+
 ```mermaid
 graph TD
     Success["✓ Success State"]
@@ -601,6 +623,7 @@ graph TD
 ### Visual Design Rules
 
 **Color scheme (choose one, apply consistently):**
+
 1. **Professional Blue** - Best for enterprise/architecture
    - Primary: #1971c2
    - Success: #2f9e44
@@ -620,6 +643,7 @@ graph TD
    - Warning: #ffd93d
 
 **Styling template (copy and use):**
+
 ```mermaid
 graph TD
     Start["Start"]
@@ -655,12 +679,14 @@ graph TD
 ### Label Best Practices
 
 ✅ **Good labels:**
+
 - "User login request" (action-oriented)
 - "Is valid?" (clear decision)
 - "Database query" (specific action)
 - "Error: Timeout" (clear error state)
 
 ❌ **Poor labels:**
+
 - "Process data" (too vague)
 - "Check" (too short, unclear)
 - "Do something with the system" (too long)
@@ -669,6 +695,7 @@ graph TD
 ### Diagram Verification Checklist
 
 Before publishing diagram:
+
 - [ ] Each node has clear, descriptive label (2-4 words)
 - [ ] All arrows/connections labeled with action/meaning
 - [ ] Consistent color scheme throughout (or legend provided)

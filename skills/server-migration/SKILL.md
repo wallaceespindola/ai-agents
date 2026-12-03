@@ -34,6 +34,7 @@ ssh OLD 'ls /etc/nginx/sites-enabled; systemctl list-units --type=service --stat
   docker ps --format "{{.Names}}\t{{.Image}}"; crontab -l; ls /etc/systemd/system/*.service;
   du -sh /srv/* /var/www/* /opt/*; ls /etc/letsencrypt/live /etc/ssl'
 ```
+
 Dump every vhost, unit, compose file, `nginx.conf`, crontab. List DBs with sizes and per-DB document counts
 (keep them for the restore check). Note apps that are **not** on the server (immo-search = Mac launchd job,
 clipz4u = no deploy) and tell the user instead of inventing a deploy.
@@ -41,6 +42,7 @@ clipz4u = no deploy) and tell the user instead of inventing a deploy.
 ## Phase 1 — Base provisioning
 
 Run the adapted `setup-server-vps.sh` (idempotent). Hard-won gotchas:
+
 - **MongoDB**: Ubuntu 26.04 has no server package → use the **noble** repo; 8.3 repo is signed with the
   `server-8.0.asc` key. Kernel ≥ 6.19: packaged `GLIBC_TUNABLES=glibc.pthread.rseq=0` trips mongod's guard →
   drop-in `UnsetEnvironment=GLIBC_TUNABLES`. 8.0/8.2 don't start on kernel 7 at all. Add `mongodb-thp.service`,

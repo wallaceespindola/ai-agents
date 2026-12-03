@@ -107,4 +107,3 @@ spec:
 - **`cicd-pipeline-setup`**: Deploy via CI/CD
 - **`monitoring-setup`**: Kubernetes monitoring
 - **`docker-setup`**: Container images
-

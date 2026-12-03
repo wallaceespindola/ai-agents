@@ -10,6 +10,7 @@ Generate production-ready Java projects that complement technical articles. This
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing a Java tutorial and want readers to access complete working code
 - Demonstrating a design pattern with a full implementation
 - Building a case study with actual running code
@@ -71,6 +72,7 @@ project-name/
 ### 1. Project Configuration
 
 **Maven Setup:**
+
 - Spring Boot parent dependency
 - Modern Java version (17, 21)
 - Consistent dependency management
@@ -78,6 +80,7 @@ project-name/
 - Build plugins (compiler, surefire, shade)
 
 **Example pom.xml structure:**
+
 ```xml
 <project>
     <modelVersion>4.0.0</modelVersion>
@@ -102,23 +105,27 @@ project-name/
 ### 2. Code Organization
 
 **Controller Layer:**
+
 - REST endpoints with clear routing
 - Input validation
 - Error handling
 - Meaningful HTTP status codes
 
 **Service Layer:**
+
 - Business logic separation
 - Dependency injection via constructor
 - Transaction management
 - Error handling and logging
 
 **Repository Layer:**
+
 - Spring Data JPA interfaces
 - Custom queries when needed
 - Consistent naming conventions
 
 **Model Layer:**
+
 - JPA entities with proper annotations
 - Data Transfer Objects (DTOs)
 - Validation annotations
@@ -127,16 +134,19 @@ project-name/
 ### 3. Testing Strategy
 
 **Unit Tests:**
+
 - Service layer testing with mocks
 - Repository testing with @DataJpaTest
 - Controller testing with @WebMvcTest
 
 **Integration Tests:**
+
 - Full Spring context with @SpringBootTest
 - TestContainers for databases
 - Realistic scenarios
 
 **Test Organization:**
+
 ```
 src/test/java/
 ├── unit/
@@ -151,6 +161,7 @@ src/test/java/
 ### 4. Documentation
 
 **README.md should include:**
+
 - Project description and purpose
 - Prerequisites (Java version, Maven version)
 - Setup instructions (git clone, mvn install)
@@ -161,12 +172,14 @@ src/test/java/
 - Article reference
 
 **SETUP.md should include:**
+
 - Development environment setup
 - IDE configuration (IntelliJ, VS Code, Eclipse)
 - Database setup (if using TestContainers or local DB)
 - Troubleshooting common issues
 
 **Inline code documentation:**
+
 - Class-level JavaDoc for public classes
 - Method JavaDoc for public methods
 - Complex algorithm explanations
@@ -175,6 +188,7 @@ src/test/java/
 ### 5. Linking to Articles
 
 **In article (/docs/ARTICLE.md):**
+
 ```markdown
 ## Running the Example
 
@@ -188,8 +202,10 @@ cd project-name
 Then follow the instructions in README.md to run the code.
 
 Key files:
+
 - `src/main/java/.../ControllerClass.java` - REST endpoint implementation
 - `src/test/java/.../ControllerTest.java` - Tests demonstrating usage
+
 ```
 
 **In code (README.md):**
@@ -207,6 +223,7 @@ For detailed explanation of design decisions and patterns, see the article.
 ### REST API Project
 
 **Files to generate:**
+
 - Application.java - Spring Boot main class
 - ApplicationProperties.java - Configuration
 - Entity classes
@@ -218,6 +235,7 @@ For detailed explanation of design decisions and patterns, see the article.
 - Integration tests with MockMvc
 
 **Key features:**
+
 - Spring Boot web starter
 - Spring Data JPA
 - Database support (H2, PostgreSQL, MySQL)
@@ -228,6 +246,7 @@ For detailed explanation of design decisions and patterns, see the article.
 ### Design Pattern Implementation
 
 **Example: Observer Pattern**
+
 ```
 Files:
 - Observer.java (interface)
@@ -239,6 +258,7 @@ Files:
 ```
 
 **Example: Factory Pattern**
+
 ```
 Files:
 - CreatedObject.java (interface)
@@ -250,6 +270,7 @@ Files:
 ### Concurrent Programming Example
 
 **Files to generate:**
+
 - Executor service examples
 - Thread pool configurations
 - Lock and synchronization examples
@@ -259,6 +280,7 @@ Files:
 - Comprehensive tests
 
 **Key features:**
+
 - Modern Java concurrency (virtual threads if Java 21+)
 - Thread-safe implementations
 - Deadlock prevention examples
@@ -267,6 +289,7 @@ Files:
 ### Spring Boot Application
 
 **Files to generate:**
+
 - Application.yml configuration
 - Entity classes with JPA annotations
 - Repository interfaces
@@ -341,6 +364,7 @@ my-repo/
 ### Code Quality
 
 ✅ **Do:**
+
 - Use clear, descriptive class and method names
 - Follow Java naming conventions
 - Keep methods focused and testable
@@ -351,6 +375,7 @@ my-repo/
 - Use modern Java features (records, sealed classes, pattern matching)
 
 ❌ **Avoid:**
+
 - God objects that do too much
 - Tight coupling between layers
 - Unchecked exceptions without documentation
@@ -362,6 +387,7 @@ my-repo/
 ### Testing
 
 ✅ **Do:**
+
 - Write unit tests for business logic
 - Use mocks for dependencies
 - Write integration tests for APIs
@@ -372,6 +398,7 @@ my-repo/
 - Use TestContainers for real databases in integration tests
 
 ❌ **Avoid:**
+
 - Tests that depend on each other
 - Mocking everything (mock sparingly)
 - Ignoring tests (@Ignore without reason)
@@ -382,6 +409,7 @@ my-repo/
 ### Documentation
 
 ✅ **Do:**
+
 - Explain why, not what (code shows what, docs explain why)
 - Include setup and run instructions
 - Document dependencies and versions
@@ -390,6 +418,7 @@ my-repo/
 - Explain design decisions
 
 ❌ **Avoid:**
+
 - Keeping documentation out of sync with code
 - Obvious comments that repeat code
 - Documentation not updated with code changes
@@ -409,6 +438,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - spring-boot-starter-web
 - spring-boot-starter-data-jpa
 - h2 or postgresql
@@ -426,6 +456,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - junit-jupiter (JUnit 5)
 - mockito
 - assertj
@@ -443,6 +474,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - junit-jupiter
 - awaitility (for testing async code)
 - jmh (optional, for benchmarking)
@@ -463,6 +495,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - spring-boot-starter-web
 - spring-boot-starter-data-jpa
 - spring-boot-starter-validation
@@ -473,12 +506,14 @@ Key files:
 ## File Generation Checklist
 
 ### Configuration Files
+
 - [ ] pom.xml with all dependencies
 - [ ] application.yml or application.properties
 - [ ] logback.xml or logback-spring.xml
 - [ ] .gitignore with Java exclusions
 
 ### Source Code
+
 - [ ] Main application class
 - [ ] Entity/Model classes
 - [ ] Repository interfaces
@@ -490,6 +525,7 @@ Key files:
 - [ ] Configuration classes
 
 ### Tests
+
 - [ ] Unit tests for services
 - [ ] Repository tests
 - [ ] Controller tests
@@ -498,6 +534,7 @@ Key files:
 - [ ] Test configuration
 
 ### Documentation
+
 - [ ] README.md with full setup instructions
 - [ ] SETUP.md with development guide
 - [ ] JavaDoc for public classes/methods
@@ -505,6 +542,7 @@ Key files:
 - [ ] Links to article
 
 ### Quality
+
 - [ ] All tests pass (100% test success)
 - [ ] No compiler warnings
 - [ ] Code follows conventions
@@ -562,6 +600,7 @@ mvn spotless:apply
 Article shows steps 1-5. Code project shows complete working implementation.
 
 Reader can:
+
 - Follow along with article
 - See each step's code
 - Run complete project
@@ -572,6 +611,7 @@ Reader can:
 Article explains pattern. Code shows real, working implementation.
 
 Reader can:
+
 - Understand pattern from article
 - See production-ready code
 - Run tests to see pattern in action
@@ -582,6 +622,7 @@ Reader can:
 Article shows system design. Code shows simplified but real implementation.
 
 Reader can:
+
 - Learn architecture concepts
 - See how they're implemented
 - Run and test the system
@@ -590,14 +631,17 @@ Reader can:
 ## Tools & IDE Setup
 
 **Recommended IDEs:**
+
 - IntelliJ IDEA Community (free) or Ultimate
 - Eclipse IDE for Java Developers
 - VS Code with Extension Pack for Java
 
 **Build tool:**
+
 - Maven 3.8+
 
 **Java versions:**
+
 - Java 25 (latest LTS)
 - Java 21 (stable LTS - largely used)
 - Java 17 (LTS, good for production)
@@ -621,6 +665,7 @@ Reader can:
 ---
 
 This skill works best combined with:
+
 - **java-content** for Java expertise and guidance
 - **code-examples-generator** for snippet generation
 - **markdown-formatter** for documentation formatting

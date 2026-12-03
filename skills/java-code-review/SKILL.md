@@ -22,6 +22,7 @@ description: Review Java code for best practices, design patterns, performance a
 ```
 
 **Example**:
+
 ```
 /java-code-review src/main/java/com/example/UserService.java
 ```
@@ -31,24 +32,28 @@ description: Review Java code for best practices, design patterns, performance a
 The skill performs multi-level code analysis:
 
 ### 1. Code Quality Analysis
+
 - **Readability**: Variable naming, method length, complexity (cyclomatic complexity)
 - **Maintainability**: DRY principle, code duplication, cohesion
 - **Standards**: Google Java Style Guide compliance, PEP conventions
 - **Imports**: Unused imports, proper organization with `import java.util.*` detection
 
 ### 2. Design Pattern Review
+
 - **Structural Patterns**: Singleton, Factory, Builder, Decorator usage
 - **Behavioral Patterns**: Observer, Strategy, State pattern identification
 - **SOLID Principles**: SRP, OCP, LSP, ISP, DIP compliance
 - **Anti-patterns**: Detection of common mistakes (God Objects, Feature Envy)
 
 ### 3. Performance Analysis
+
 - **Memory Usage**: Object creation frequency, garbage collection impact
 - **Concurrency**: Thread safety, synchronization issues, deadlock potential
 - **Database Queries**: N+1 problems, inefficient queries, missing indexes
 - **Caching**: Missed optimization opportunities
 
 ### 4. Security Review
+
 - **OWASP Top 10**: SQL injection, XSS, authentication/authorization
 - **Credential Management**: No hardcoded secrets, proper vault usage
 - **Validation**: Input validation, null checks, bounds checking
@@ -56,6 +61,7 @@ The skill performs multi-level code analysis:
 - **Dependencies**: Known vulnerabilities in third-party libraries
 
 ### 5. Spring Boot Specific
+
 - **Best Practices**: Proper bean management, lifecycle handling
 - **Configuration**: Application properties, profiles, externalized config
 - **Exception Handling**: Global exception handlers, proper logging
@@ -64,12 +70,14 @@ The skill performs multi-level code analysis:
 ## Configuration
 
 No special configuration required. The skill uses:
+
 - Java language syntax analysis
 - Spring Boot framework conventions
 - OWASP security guidelines
 - Google Java Style Guide
 
 **Optional Environment Variables**:
+
 ```
 CHECKSTYLE_CONFIG=path/to/checkstyle.xml  # Custom style rules
 SONARQUBE_URL=http://sonarqube:9000       # For SonarQube integration
@@ -230,35 +238,42 @@ public class OrderService {
 ## Best Practices
 
 ### 1. Method Length
+
 - **Target**: Methods should be 20-30 lines maximum
 - **Benefit**: Easier to test, understand and maintain
 - **Refactor**: Extract smaller methods with clear responsibility
 
 ### 2. Class Cohesion
+
 - **Target**: All methods should use most fields of the class
 - **Benefit**: Clear responsibility, easier to test
 - **Refactor**: Split into smaller, focused classes
 
 ### 3. Dependency Injection
+
 - **Practice**: Inject dependencies via constructor, not instantiate
 - **Benefit**: Easier to test, swap implementations
 - **Spring**: Use `@Autowired` with constructor injection (not field injection)
 
 ### 4. Null Safety
+
 - **Practice**: Use Optional or null checks, avoid NullPointerException
 - **Tools**: Use `@NonNull`, `@Nullable` annotations
 - **Alternative**: Use `Objects.requireNonNull()` for defensive programming
 
 ### 5. Constants and Magic Numbers
+
 - **Practice**: Extract magic numbers to named constants
 - **Example**: `if (age > 18)` → `if (age > ADULT_AGE)` where `ADULT_AGE = 18`
 
 ### 6. Immutability
+
 - **Practice**: Prefer immutable objects when possible
 - **Benefit**: Thread-safe, predictable behavior
 - **Java Records**: Use Java 16+ records for simple immutable classes
 
 ### 7. Exception Handling
+
 - **Practice**: Catch specific exceptions, not generic `Exception`
 - **Logging**: Use SLF4J with proper log levels
 - **Hierarchy**: Create custom exception types for domain-specific errors

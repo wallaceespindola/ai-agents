@@ -12,6 +12,7 @@ description: Master Kubernetes manifests: Deployments, Services, Ingress, Config
 Kubernetes manifests define containerized applications. This skill covers manifest generation, resource types and configuration patterns.
 
 **What it does:**
+
 - Generates Kubernetes Deployments
 - Creates Services for network exposure
 - Configures Ingress for routing
@@ -22,6 +23,7 @@ Kubernetes manifests define containerized applications. This skill covers manife
 - Manages multi-container pods
 
 **Perfect for:**
+
 - Container orchestration
 - Cloud-native applications
 - Microservices deployment

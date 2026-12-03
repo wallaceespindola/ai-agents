@@ -12,6 +12,7 @@ description: Master Maven profiles, Gradle optimization, dependency management a
 Build system optimization improves development and CI/CD performance. This skill covers advanced Maven and Gradle patterns.
 
 **What it does:**
+
 - Configures Maven profiles for different builds
 - Optimizes Gradle build performance
 - Manages complex dependencies
@@ -22,6 +23,7 @@ Build system optimization improves development and CI/CD performance. This skill
 - Tracks build metrics
 
 **Perfect for:**
+
 - Complex build requirements
 - Multi-module projects
 - Profile-based deployments

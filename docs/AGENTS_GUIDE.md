@@ -26,6 +26,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior technical software writer specializing in content creation, documentation, and multi-platform publishing.
 
 ### Expertise
+
 - Technical content creation and optimization
 - Multi-platform publishing (8 platforms)
 - Code generation (Java, Python, JavaScript projects)
@@ -33,12 +34,14 @@ The AI Agents system provides specialized agents for every major software engine
 - Humanization standards and SEO optimization
 
 ### Associated Skills (22)
+
 **Language Skills**: Java content, Python content, JavaScript content
 **Platform Skills**: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ, Hashnode, HackerNoon, Blog
 **Generator Skills**: Java coder, Python coder, JavaScript coder
 **Supporting Skills**: Slides creator, Image generator, Diagram creator, Markdown formatter, Code examples, Architecture & patterns, SEO optimizer
 
 ### When to Use
+
 - Writing articles, tutorials, and guides
 - Creating documentation for projects
 - Generating complete code projects
@@ -50,6 +53,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Write and Multi-Platform Publish**
+
 ```
 1. Use Technical Writer to create article
 2. Use dev-to-formatter to adapt for Dev.to
@@ -59,6 +63,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Generate Code Project**
+
 ```
 1. Write article about Spring Boot patterns
 2. Use java-coder skill to generate complete project
@@ -68,6 +73,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Create Presentation**
+
 ```
 1. Write technical article
 2. Use slides-creator to convert to slides
@@ -82,6 +88,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior Java/Spring Boot developer specializing in enterprise applications, microservices, and high-performance systems.
 
 ### Expertise
+
 - Java 17+ language features
 - Spring Boot 3.x framework
 - Microservices architecture
@@ -91,6 +98,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Security best practices
 
 ### Associated Skills (6)
+
 - `java-code-review` - Review code for best practices
 - `java-testing-strategy` - Design test strategies
 - `java-performance-tuning` - Profile and optimize
@@ -99,6 +107,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `java-documentation` - Create JavaDoc and technical docs
 
 ### When to Use
+
 - Reviewing Java pull requests
 - Designing test strategies for Java code
 - Optimizing slow Java applications
@@ -110,6 +119,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Code Review & Improvement**
+
 ```
 1. Use java-code-review on UserService.java
 2. Identify 3 issues (N+1 query, memory leak, security)
@@ -119,6 +129,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: New Microservice Setup**
+
 ```
 1. Use spring-boot-setup to generate project
 2. Use java-code-review on generated code
@@ -128,6 +139,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Performance Optimization**
+
 ```
 1. Use java-performance-tuning to profile application
 2. Identify bottlenecks (database, GC, CPU)
@@ -137,6 +149,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With Software Architect**: Architecture review before implementation
 - **With QA/Tester**: Test strategy and automation
 - **With DevOps Engineer**: Containerization and deployment
@@ -149,6 +162,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior Python developer specializing in backend systems, async programming, and data processing.
 
 ### Expertise
+
 - Python 3.12+ with type hints
 - FastAPI and async/await patterns
 - SQLAlchemy and ORM optimization
@@ -158,6 +172,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Performance profiling
 
 ### Associated Skills (6)
+
 - `python-code-review` - Review code for Pythonic patterns
 - `python-testing-strategy` - Design test strategies
 - `python-performance-tuning` - Profile and optimize
@@ -166,6 +181,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `python-documentation` - Create docstrings and docs
 
 ### When to Use
+
 - Reviewing Python pull requests
 - Designing test strategies for Python code
 - Optimizing slow Python applications
@@ -177,6 +193,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Type Safety Improvement**
+
 ```
 1. Use python-type-checking to analyze current types
 2. Add missing type hints throughout codebase
@@ -186,6 +203,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Async API Performance**
+
 ```
 1. Use python-performance-tuning to identify bottleneck
 2. Optimize database queries with proper async patterns
@@ -195,6 +213,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: New Data Service**
+
 ```
 1. Use fastapi-setup to generate project
 2. Use python-type-checking to add type hints
@@ -204,6 +223,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With Software Architect**: Architecture for async patterns
 - **With QA/Tester**: Test automation and integration tests
 - **With DevOps Engineer**: Containerization and monitoring
@@ -216,6 +236,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior frontend developer specializing in React, Next.js, and modern web applications.
 
 ### Expertise
+
 - React 18+ with hooks
 - Next.js 15+ with App Router
 - TypeScript strict mode
@@ -227,24 +248,29 @@ The AI Agents system provides specialized agents for every major software engine
 ### Associated Skills (10)
 
 **Core Development**:
+
 - `javascript-code-review` - Review JS/TS code
 - `typescript-migration` - Convert JS to TS incrementally
 - `javascript-documentation` - Create JSDoc and component docs
 
 **React Component Development**:
+
 - `react-component-patterns` - Design reusable components with composition patterns
 - `react-hooks-advanced` - Master custom hooks and complex logic extraction
 - `react-state-management` - Implement state management (Context, Redux, Zustand)
 
 **Testing & Quality**:
+
 - `react-testing-strategy` - Design test strategies
 - `frontend-performance` - Optimize bundle and rendering
 
 **Project & Documentation**:
+
 - `nextjs-setup` - Generate project structures
 - `storybook-setup` - Set up component library documentation with Storybook
 
 ### When to Use
+
 - Reviewing React/TypeScript pull requests
 - Designing test strategies for components
 - Optimizing Core Web Vitals and performance
@@ -256,6 +282,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: TypeScript Migration**
+
 ```
 1. Use typescript-migration to plan migration
 2. Migrate components incrementally
@@ -265,6 +292,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Performance Optimization**
+
 ```
 1. Use frontend-performance to analyze bottlenecks
 2. Fix bundle size, code splitting, image optimization
@@ -274,6 +302,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: New Application**
+
 ```
 1. Use nextjs-setup to generate project
 2. Use javascript-code-review on generated code
@@ -283,6 +312,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With Software Architect**: Application architecture and state management
 - **With QA/Tester**: E2E testing and accessibility testing
 - **With DevOps Engineer**: Build optimization and deployment
@@ -295,6 +325,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior software architect specializing in system design, scalability, and architectural patterns.
 
 ### Expertise
+
 - System design and architecture patterns
 - Microservices and service boundaries
 - Scalability analysis and capacity planning
@@ -304,6 +335,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Design patterns and trade-offs
 
 ### Associated Skills (7)
+
 - `architecture-review` - Review and critique architecture
 - `system-design-doc` - Create architecture documentation
 - `scalability-analysis` - Analyze system scalability
@@ -313,6 +345,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `architecture-diagram` - Generate C4, UML, sequence diagrams
 
 ### When to Use
+
 - Reviewing system architecture
 - Designing new systems from scratch
 - Planning system migrations
@@ -325,6 +358,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Architecture Review**
+
 ```
 1. Use architecture-review on current system
 2. Identify 3-5 improvements
@@ -334,6 +368,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Microservice Design**
+
 ```
 1. Use system-design-doc to plan microservices
 2. Use api-design to design service APIs
@@ -343,6 +378,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Performance Scaling**
+
 ```
 1. Use scalability-analysis on current system
 2. Identify bottlenecks (database, cache, compute)
@@ -352,6 +388,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With All Developers**: Architecture guidance during implementation
 - **With QA/Tester**: Test strategy for architectural components
 - **With DevOps Engineer**: Infrastructure requirements
@@ -364,6 +401,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior QA engineer specializing in test automation, quality assurance, and continuous testing.
 
 ### Expertise
+
 - Test automation frameworks
 - Test strategy and planning
 - Unit, integration, API, and E2E testing
@@ -373,6 +411,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Accessibility testing
 
 ### Associated Skills (7)
+
 - `test-strategy-doc` - Create test strategies
 - `test-automation-setup` - Set up automation frameworks
 - `test-case-generator` - Generate test cases
@@ -382,6 +421,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `bug-report-generator` - Create detailed bug reports
 
 ### When to Use
+
 - Designing test strategies for new features
 - Setting up test automation frameworks
 - Generating test cases from requirements
@@ -393,6 +433,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Complete Test Strategy**
+
 ```
 1. Use test-strategy-doc to plan testing approach
 2. Use test-case-generator to create test cases
@@ -403,6 +444,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Bug Analysis & Reporting**
+
 ```
 1. Test application and find defect
 2. Use bug-report-generator to create detailed report
@@ -412,6 +454,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Performance Testing**
+
 ```
 1. Use performance-testing to design load tests
 2. Create test scenarios (100, 1000, 10000 users)
@@ -421,6 +464,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With All Developers**: Test implementation feedback
 - **With Software Architect**: Test strategy for architecture
 - **With DevOps Engineer**: CI/CD test automation
@@ -433,6 +477,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior DevOps engineer specializing in CI/CD, containerization, and infrastructure-as-code.
 
 ### Expertise
+
 - CI/CD pipeline design and implementation
 - Docker containerization
 - Kubernetes orchestration
@@ -442,6 +487,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Security scanning and compliance
 
 ### Associated Skills (7)
+
 - `cicd-pipeline-setup` - Create CI/CD pipelines
 - `docker-setup` - Create Dockerfile and docker-compose
 - `kubernetes-setup` - Create Kubernetes manifests
@@ -451,6 +497,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `deployment-strategy` - Design deployment strategies
 
 ### When to Use
+
 - Setting up CI/CD pipelines
 - Containerizing applications
 - Setting up Kubernetes clusters
@@ -462,6 +509,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: Complete CI/CD Pipeline**
+
 ```
 1. Use cicd-pipeline-setup to design pipeline
 2. Use docker-setup to create Dockerfile
@@ -472,6 +520,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Kubernetes Deployment**
+
 ```
 1. Use docker-setup to containerize application
 2. Use kubernetes-setup to create manifests
@@ -481,6 +530,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Infrastructure Scaling**
+
 ```
 1. Use infrastructure-as-code for base setup
 2. Use kubernetes-setup for auto-scaling
@@ -490,6 +540,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With All Developers**: Container requirements, deployment process
 - **With QA/Tester**: Test automation in CI/CD pipeline
 - **With Software Architect**: Infrastructure requirements
@@ -502,6 +553,7 @@ The AI Agents system provides specialized agents for every major software engine
 **Description**: Senior technical project manager specializing in Agile planning, estimation, and coordination.
 
 ### Expertise
+
 - Agile and Scrum methodologies
 - Project and sprint planning
 - Team estimation and velocity
@@ -511,6 +563,7 @@ The AI Agents system provides specialized agents for every major software engine
 - Metrics and reporting
 
 ### Associated Skills (6)
+
 - `project-plan-generator` - Create project plans
 - `sprint-planning` - Plan sprints with stories
 - `risk-assessment` - Identify and assess risks
@@ -519,6 +572,7 @@ The AI Agents system provides specialized agents for every major software engine
 - `roadmap-planner` - Create product roadmaps
 
 ### When to Use
+
 - Planning new projects
 - Planning sprints
 - Assessing project risks
@@ -530,6 +584,7 @@ The AI Agents system provides specialized agents for every major software engine
 ### Example Workflows
 
 **Workflow 1: New Project Setup**
+
 ```
 1. Use project-plan-generator to create plan
 2. Use roadmap-planner to create product roadmap
@@ -539,6 +594,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 2: Sprint Execution**
+
 ```
 1. Use sprint-planning to plan sprint
 2. Coordinate with technical teams
@@ -548,6 +604,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 **Workflow 3: Risk Management**
+
 ```
 1. Use risk-assessment to identify risks
 2. Plan mitigation strategies
@@ -557,6 +614,7 @@ The AI Agents system provides specialized agents for every major software engine
 ```
 
 ### Collaboration Points
+
 - **With All Technical Agents**: Planning and estimation
 - **With Software Architect**: Complexity and timeline estimation
 - **With Stakeholders**: Communication and reporting
@@ -662,33 +720,39 @@ Week 3:
 ## Choosing the Right Agent
 
 ### For Code Development
+
 - **Java**: Use Java Developer Agent
 - **Python**: Use Python Developer Agent
 - **JavaScript/React/Next.js**: Use JavaScript Developer Agent
 
 ### For Code Quality
+
 - **Any language**: Use QA/Tester Agent for test strategy
 - **Testing framework**: Use QA/Tester Agent
 
 ### For System Design
+
 - **New architecture**: Use Software Architect Agent
 - **Scalability**: Use Software Architect Agent
 - **Database design**: Use Software Architect Agent
 - **API design**: Use Software Architect Agent
 
 ### For Infrastructure
+
 - **CI/CD pipelines**: Use DevOps Engineer Agent
 - **Docker/Kubernetes**: Use DevOps Engineer Agent
 - **Monitoring**: Use DevOps Engineer Agent
 - **Deployment**: Use DevOps Engineer Agent
 
 ### For Project Coordination
+
 - **Planning**: Use Project Manager Agent
 - **Sprint management**: Use Project Manager Agent
 - **Risk assessment**: Use Project Manager Agent
 - **Status reporting**: Use Project Manager Agent
 
 ### For Content & Documentation
+
 - **Articles and guides**: Use Technical Writer Agent
 - **Code generation**: Use Technical Writer Agent
 - **Documentation**: Use Technical Writer Agent or language-specific agent
@@ -700,12 +764,14 @@ Week 3:
 ### Quick Skill Lookup
 
 #### Code Review
+
 - `java-code-review` → Java Developer
 - `python-code-review` → Python Developer
 - `javascript-code-review` → JavaScript Developer
 - `architecture-review` → Software Architect
 
 #### Testing
+
 - `java-testing-strategy` → Java Developer
 - `python-testing-strategy` → Python Developer
 - `react-testing-strategy` → JavaScript Developer
@@ -716,6 +782,7 @@ Week 3:
 - `e2e-testing-setup` → QA/Tester
 
 #### Performance & Optimization
+
 - `java-performance-tuning` → Java Developer
 - `python-performance-tuning` → Python Developer
 - `frontend-performance` → JavaScript Developer
@@ -723,6 +790,7 @@ Week 3:
 - `performance-testing` → QA/Tester
 
 #### Setup & Generation
+
 - `spring-boot-setup` → Java Developer
 - `fastapi-setup` → Python Developer
 - `nextjs-setup` → JavaScript Developer
@@ -732,6 +800,7 @@ Week 3:
 - `cicd-pipeline-setup` → DevOps Engineer
 
 #### Architecture & Design
+
 - `architecture-review` → Software Architect
 - `system-design-doc` → Software Architect
 - `api-design` → Software Architect
@@ -740,15 +809,18 @@ Week 3:
 - `pattern-recommendation` → Software Architect
 
 #### Security
+
 - `java-security-audit` → Java Developer
 - `security-scanning` → DevOps Engineer
 
 #### Documentation
+
 - `java-documentation` → Java Developer
 - `python-documentation` → Python Developer
 - `javascript-documentation` → JavaScript Developer
 
 #### Project Management
+
 - `project-plan-generator` → Project Manager
 - `sprint-planning` → Project Manager
 - `risk-assessment` → Project Manager
@@ -757,6 +829,7 @@ Week 3:
 - `roadmap-planner` → Project Manager
 
 #### Technical Writing
+
 - All 22 Technical Writer skills → Technical Writer Agent
 
 ---
@@ -766,6 +839,7 @@ Week 3:
 **Description**: Senior Git and GitHub automation specialist with expertise in CI/CD workflows, DevOps automation, YAML configuration, and build systems optimization.
 
 ### Expertise
+
 - GitHub Actions workflows and CI/CD automation
 - Git workflows (Git Flow, GitHub Flow, trunk-based development)
 - GitHub API and CLI automation
@@ -778,6 +852,7 @@ Week 3:
 ### Associated Skills (14)
 
 **Git & GitHub (6)**:
+
 - `github-actions-workflows` - Design GitHub Actions CI/CD workflows
 - `git-workflow-strategy` - Plan Git workflows and branching strategies
 - `github-pr-management` - Automate PR workflows and code reviews
@@ -786,6 +861,7 @@ Week 3:
 - `git-commit-strategy` - Implement conventional commits and signing
 
 **Config Management (5)**:
+
 - `yaml-validation-config` - Validate and optimize YAML configurations
 - `kubernetes-yaml-generation` - Generate K8s manifests and configs
 - `docker-compose-setup` - Configure Docker Compose for local development
@@ -793,12 +869,14 @@ Week 3:
 - `github-actions-yaml` - Write complex GitHub Actions YAML workflows
 
 **Build & Secrets (3)**:
+
 - `build-optimization` - Optimize Maven, Gradle, npm builds
 - `ssh-key-management` - Manage SSH keys and certificates securely
 - `secrets-management` - Implement secure secrets management
 - `pre-commit-hooks-setup` - Configure pre-commit hooks and automation
 
 ### When to Use
+
 - Designing GitHub Actions CI/CD workflows
 - Planning Git branching strategies
 - Automating GitHub operations at scale
@@ -810,6 +888,7 @@ Week 3:
 ### Example Workflows
 
 **Workflow 1: Complete CI/CD Setup**
+
 ```
 1. Use git-workflow-strategy to plan branching
 2. Use github-actions-workflows to create build pipeline
@@ -820,6 +899,7 @@ Week 3:
 ```
 
 **Workflow 2: Kubernetes Deployment**
+
 ```
 1. Use yaml-validation-config to validate configs
 2. Use kubernetes-yaml-generation to create manifests
@@ -829,6 +909,7 @@ Week 3:
 ```
 
 ### Collaboration Points
+
 - **With DevOps Engineer**: Infrastructure and deployment
 - **With All Developers**: CI/CD integration and automation
 - **With Software Architect**: Build architecture and optimization
@@ -841,6 +922,7 @@ Week 3:
 **Description**: Senior engineer specializing in Spring Boot enterprise frameworks, Quarkus cloud-native development, and build system optimization.
 
 ### Expertise
+
 - Spring Boot 3.x enterprise frameworks
 - Spring Cloud microservices ecosystem
 - Advanced Spring Security and OAuth2/OpenID Connect
@@ -853,21 +935,25 @@ Week 3:
 ### Associated Skills (10)
 
 **Spring Boot Enterprise (4)**:
+
 - `spring-boot-microservices` - Design Spring Cloud microservices
 - `spring-boot-security-advanced` - Implement OAuth2, JWT, OpenID Connect, RBAC
 - `spring-boot-cloud-config` - Distributed configuration management
 - `spring-boot-reactive` - Build reactive applications with WebFlux
 
 **Quarkus & Native (3)**:
+
 - `quarkus-framework` - Set up Quarkus applications and extensions
 - `quarkus-graalvm-native` - Compile to native images with GraalVM
 - `quarkus-extensions` - Manage and develop Quarkus extensions
 
 **Build Systems (2)**:
+
 - `maven-gradle-optimization` - Optimize Maven and Gradle builds
 - `build-cache-management` - Implement build caching strategies
 
 ### When to Use
+
 - Building microservices with Spring Cloud
 - Implementing advanced authentication and authorization
 - Creating reactive applications with Reactor/WebFlux
@@ -879,6 +965,7 @@ Week 3:
 ### Example Workflows
 
 **Workflow 1: Microservices Architecture**
+
 ```
 1. Use spring-boot-microservices to design services
 2. Use spring-boot-security-advanced for service auth
@@ -888,6 +975,7 @@ Week 3:
 ```
 
 **Workflow 2: Quarkus Native Application**
+
 ```
 1. Use quarkus-framework to set up project
 2. Use quarkus-extensions to add capabilities
@@ -897,6 +985,7 @@ Week 3:
 ```
 
 **Workflow 3: Reactive System**
+
 ```
 1. Use spring-boot-reactive for WebFlux setup
 2. Use spring-boot-microservices for service communication
@@ -906,6 +995,7 @@ Week 3:
 ```
 
 ### Collaboration Points
+
 - **With Java Developer Agent**: Implementation guidance and patterns
 - **With DevOps Engineer**: Containerization and deployment
 - **With Git/GitHub Automation**: CI/CD integration

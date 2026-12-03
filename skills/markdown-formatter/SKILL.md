@@ -8,6 +8,7 @@ description: Format all technical articles in standard Markdown with consistent 
 ## When to Use This Skill
 
 Use this skill when:
+
 - Converting written articles to Markdown format
 - Preparing articles for GitHub documentation
 - Formatting for static site generators (Hugo, Jekyll, Next.js)
@@ -20,6 +21,7 @@ Use this skill when:
 ## Why Markdown?
 
 **Markdown advantages:**
+
 - ✅ **Universal**: Works on all platforms and tools
 - ✅ **Version control**: Git-friendly, shows diffs clearly
 - ✅ **Simple**: Readable even as plain text
@@ -34,6 +36,7 @@ Use this skill when:
 ### Document Structure
 
 #### Essential Structure
+
 ```markdown
 ---
 title: "Article Title"
@@ -49,6 +52,7 @@ Your article content starts here.
 ```
 
 #### Complete Metadata (Front Matter)
+
 ```yaml
 ---
 title: "The Complete Guide to Spring Boot"
@@ -85,6 +89,7 @@ Used rarely, only if necessary for structure.
 ```
 
 **Good heading practices:**
+
 - ✅ Use ONE H1 per article (the title)
 - ✅ Use H2 for main sections (3-7 per article)
 - ✅ Use H3 for subsections (if needed)
@@ -113,6 +118,7 @@ Second line
 ```
 
 **Best practices:**
+
 - Single blank line between paragraphs
 - 60-100 character line length recommended (readable)
 - No blank lines within paragraphs
@@ -132,6 +138,7 @@ Use `code` for anything code-related
 ```
 
 **Good practices:**
+
 - Bold for important terms and concepts
 - Italic for emphasis and new terms
 - Code formatting for anything from code
@@ -140,6 +147,7 @@ Use `code` for anything code-related
 ## Code Formatting
 
 ### Inline Code
+
 ```markdown
 Use `variable_name` for code references
 The `processData()` method handles...
@@ -149,6 +157,7 @@ Run `npm install` to install dependencies
 ### Code Blocks
 
 #### Basic Code Block (Indented)
+
 ```markdown
     // Indented 4 spaces
     function example() {
@@ -157,10 +166,12 @@ Run `npm install` to install dependencies
 ```
 
 #### Fenced Code Block (Recommended)
+
 ```markdown
 ```language
 code goes here
 ```
+
 ```
 
 #### Code Block Examples
@@ -174,6 +185,7 @@ public class Example {
     }
 }
 ```
+
 ````
 
 **Python:**
@@ -186,6 +198,7 @@ def example():
 ````
 
 **JavaScript:**
+
 ````markdown
 ```javascript
 function example() {
@@ -196,6 +209,7 @@ function example() {
 ````
 
 **TypeScript:**
+
 ````markdown
 ```typescript
 interface User {
@@ -210,6 +224,7 @@ function getUser(id: number): User {
 ````
 
 **Bash/Shell:**
+
 ````markdown
 ```bash
 npm install
@@ -219,6 +234,7 @@ npm start
 ````
 
 **SQL:**
+
 ````markdown
 ```sql
 SELECT users.name, posts.title
@@ -229,6 +245,7 @@ WHERE users.status = 'active'
 ````
 
 **YAML (Configuration):**
+
 ````markdown
 ```yaml
 name: Example
@@ -344,6 +361,7 @@ Jump to section:
 ```
 
 **Anchor rules:**
+
 - Lowercase the text
 - Replace spaces with hyphens
 - Remove special characters
@@ -641,7 +659,9 @@ Hidden content goes here.
 - And code blocks
 
 ```
+
 code in details
+
 ```
 
 </details>
@@ -679,6 +699,7 @@ Or as a link:
 ### From Markdown to Other Formats
 
 Using Pandoc:
+
 ```bash
 # Markdown to HTML
 pandoc article.md -o article.html
@@ -696,6 +717,7 @@ pandoc article.md -o article.epub
 ## Markdown Style Guide for Consistency
 
 ### Code References
+
 ```markdown
 ✅ Reference language names: Java, Python, JavaScript
 ✅ Reference framework names: Spring Boot, FastAPI, React
@@ -704,6 +726,7 @@ pandoc article.md -o article.epub
 ```
 
 ### List Consistency
+
 ```markdown
 ✅ Use dashes (-) for bullets consistently
 ✅ Use 1. 2. 3. for ordered lists
@@ -712,6 +735,7 @@ pandoc article.md -o article.epub
 ```
 
 ### Header Consistency
+
 ```markdown
 ✅ Title Case for H2 headers: "Getting Started"
 ✅ Title Case for H3 headers: "Installation Steps"
@@ -720,6 +744,7 @@ pandoc article.md -o article.epub
 ```
 
 ### Emphasis Consistency
+
 ```markdown
 ✅ Bold for important terms: **Spring Boot**
 ✅ Italics for emphasis: *this is important*
@@ -791,6 +816,7 @@ Before publishing, verify:
 ## Export as Markdown
 
 All articles should be exported or saved as:
+
 - **Format**: `.md` file (Markdown text file)
 - **Encoding**: UTF-8
 - **Line endings**: LF (Unix) recommended

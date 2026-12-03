@@ -23,6 +23,7 @@ description: Design and implement state management solutions for React applicati
 ```
 
 **Example**:
+
 ```
 /react-state-management E-commerce app with shopping cart, user auth and wishlist
 ```
@@ -32,6 +33,7 @@ description: Design and implement state management solutions for React applicati
 The skill covers state management patterns and solutions:
 
 ### 1. State Management Options
+
 - **useState**: Simple component state (recommended for local state)
 - **Context API**: Shared state without library (good for theme, auth)
 - **Redux**: Predictable state container with middleware support
@@ -40,6 +42,7 @@ The skill covers state management patterns and solutions:
 - **TanStack Query**: Server state management
 
 ### 2. When to Use Each
+
 - **Component State (useState)**: Form input, UI toggles, animation states
 - **Context API**: Theme, auth, user preferences
 - **Redux**: Complex app with many state mutations
@@ -47,6 +50,7 @@ The skill covers state management patterns and solutions:
 - **TanStack Query**: Server data caching and synchronization
 
 ### 3. State Patterns
+
 - **Action Creators**: Functions that create actions
 - **Reducers**: Pure functions transforming state
 - **Selectors**: Functions extracting data from state
@@ -54,6 +58,7 @@ The skill covers state management patterns and solutions:
 - **Sagas/Thunks**: Handle side effects
 
 ### 4. Best Practices
+
 - Keep state as local as possible
 - Normalize complex state shapes
 - Use selectors for derived state
@@ -63,6 +68,7 @@ The skill covers state management patterns and solutions:
 ## Configuration
 
 **Context API Setup**:
+
 ```typescript
 interface AuthContextType {
   user: User | null;
@@ -103,6 +109,7 @@ export const useAuth = () => {
 ```
 
 **Zustand Setup**:
+
 ```typescript
 import { create } from "zustand";
 
@@ -377,6 +384,7 @@ Do you need to share state across multiple components?
 ## Best Practices
 
 ### 1. State Shape
+
 ```typescript
 // ❌ Bad: Nested structure
 const state = {
@@ -397,6 +405,7 @@ const state = {
 ```
 
 ### 2. Selectors for Derived State
+
 ```typescript
 // Use selectors to compute values
 const selectUserName = (state: AppState) => state.user?.name;
@@ -405,6 +414,7 @@ const selectCartTotal = (state: CartStore) =>
 ```
 
 ### 3. Keep Business Logic in Actions
+
 ```typescript
 // ❌ Bad: Logic in component
 const handleSubmit = () => {

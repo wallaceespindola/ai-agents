@@ -95,4 +95,3 @@ output "instance_public_ip" {
 - **`cicd-pipeline-setup`**: Provision in CI/CD
 - **`monitoring-setup`**: Infrastructure monitoring
 - **`security-scanning`**: Security scanning IaC
-

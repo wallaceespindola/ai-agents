@@ -12,6 +12,7 @@ description: Master environment variables, HashiCorp Vault, GitHub Secrets, AWS 
 Secrets management prevents credential leaks and ensures secure application configuration. This skill covers multiple secret storage and access patterns.
 
 **What it does:**
+
 - Manages environment variables securely
 - Implements HashiCorp Vault integration
 - Configures GitHub Actions secrets
@@ -22,6 +23,7 @@ Secrets management prevents credential leaks and ensures secure application conf
 - Audits secret usage
 
 **Perfect for:**
+
 - Protecting API keys and credentials
 - Multi-environment secret management
 - Compliance and auditing

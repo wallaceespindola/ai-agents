@@ -8,6 +8,7 @@ description: Generate professional UML and architecture diagrams using PlantUML 
 ## When to Use This Skill
 
 Use this skill when:
+
 - Creating detailed UML class diagrams
 - Drawing complex sequence diagrams with advanced features
 - Making deployment and infrastructure diagrams
@@ -33,12 +34,14 @@ Use this skill when:
 | **Speed** | Fast | Slower for complex |
 
 **Use Mermaid for:**
+
 - Quick flowcharts and architecture
 - Simple diagrams that don't need full UML
 - Blog posts and documentation
 - When GitHub integration matters
 
 **Use PlantUML for:**
+
 - Complex UML class diagrams
 - Enterprise architecture documentation
 - Detailed design specifications
@@ -90,6 +93,7 @@ Post "1" --> "*" Comment : has
 ```
 
 **Syntax:**
+
 - `class Name { }` - Class definition
 - `- field: Type` - Private field
 - `# field: Type` - Protected field
@@ -99,6 +103,7 @@ Post "1" --> "*" Comment : has
 - `"1" --> "*"` - Relationships with cardinality
 
 **Relationship types:**
+
 - `-->` - Association
 - `|--` - Inheritance
 - `*--` - Composition
@@ -107,6 +112,7 @@ Post "1" --> "*" Comment : has
 - `--` - Realization
 
 **Best for:**
+
 - Object-oriented design
 - Domain models
 - API design documentation
@@ -153,6 +159,7 @@ deactivate ui
 ```
 
 **Syntax:**
+
 - `participant X` - Define participant
 - `actor X` - Define actor
 - `X -> Y: Message` - Synchronous call
@@ -166,6 +173,7 @@ deactivate ui
 - `group` - Grouping
 
 **Best for:**
+
 - API flows
 - Microservice interactions
 - Request/response cycles
@@ -206,6 +214,7 @@ view_profile <|.. edit_profile : extends
 ```
 
 **Syntax:**
+
 - `actor X` - User/actor
 - `(Use Case)` - Use case
 - `rectangle` - System boundary
@@ -214,6 +223,7 @@ view_profile <|.. edit_profile : extends
 - `X <|.. Y : extends` - Extend relationship
 
 **Best for:**
+
 - User stories and requirements
 - System capabilities
 - Feature sets
@@ -241,6 +251,7 @@ end note
 ```
 
 **Syntax:**
+
 - `[*]` - Start/end state
 - `X --> Y: Event` - Transition
 - `state X { ... }` - Composite state
@@ -248,6 +259,7 @@ end note
 - `note right/left/top/bottom of X` - Notes
 
 **Best for:**
+
 - State machines
 - UI flows
 - Process states
@@ -292,12 +304,14 @@ post_svc --> cache
 ```
 
 **Syntax:**
+
 - `[Component]` - Component
 - `package "Name" { ... }` - Package/grouping
 - `X --> Y` - Dependency
 - `X -- Y` - Connection
 
 **Best for:**
+
 - System architecture
 - Component dependencies
 - Technology stack layout
@@ -330,12 +344,14 @@ api --> cache: Redis
 ```
 
 **Syntax:**
+
 - `node "Name"` - Physical node
 - `artifact` - Artifact (code, image)
 - `X --> Y` - Dependency
 - `X -- Y` - Connection
 
 **Best for:**
+
 - Infrastructure
 - Deployment architecture
 - Cloud setup
@@ -369,6 +385,7 @@ stop
 ```
 
 **Syntax:**
+
 - `:Activity;` - Action
 - `start / stop` - Flow boundaries
 - `if (condition) then (yes) ... else (no) ... endif` - Decision
@@ -376,6 +393,7 @@ stop
 - `note` - Annotations
 
 **Best for:**
+
 - Process flows
 - Business processes
 - Algorithms
@@ -411,6 +429,7 @@ post1 --> comment1: has
 ```
 
 **Best for:**
+
 - Instance diagrams
 - Concrete examples
 - Data state snapshots
@@ -568,6 +587,7 @@ class MyClass {
 ```
 
 **Common skinparams:**
+
 - `backgroundColor` - Overall background
 - `classBackgroundColor` - Class fill
 - `classBorderColor` - Class border
@@ -593,17 +613,20 @@ class UserRepository<<Data>> { }
 ## PlantUML Setup & Tools
 
 ### Online Editors
+
 - **PlantUML Online Editor**: https://www.plantuml.com/plantuml/uml/
 - **Plant Text**: https://www.planttext.com/
 - **Live Server**: Multiple options available
 
 ### IDE Support
+
 - **VS Code Plugin**: "PlantUML"
 - **IntelliJ/PyCharm Plugin**: Built-in PlantUML support
 - **Sublime Text Plugin**: UML diagram plugin
 - **Eclipse Plugin**: Available through marketplace
 
 ### Installation (CLI)
+
 ```bash
 # macOS
 brew install plantuml
@@ -616,6 +639,7 @@ plantuml -tsvg diagram.puml
 ```
 
 ### Integration Options
+
 - **GitHub**: Requires conversion to SVG/PNG
 - **GitLab**: Renders `plantuml` blocks natively (gitlab.com; self-managed needs a PlantUML server configured)
 - **Markdown tools**: Use with mermaid-style blocks
@@ -624,6 +648,7 @@ plantuml -tsvg diagram.puml
 ## PlantUML vs Mermaid: When to Use
 
 ### Use Mermaid When:
+
 - ✅ Simple diagrams (flowcharts, basic class diagrams)
 - ✅ GitHub/GitLab native support important
 - ✅ Want fastest implementation
@@ -631,6 +656,7 @@ plantuml -tsvg diagram.puml
 - ✅ Multiple simple diagrams
 
 ### Use PlantUML When:
+
 - ✅ Complex UML diagrams needed
 - ✅ Precise standard notation required
 - ✅ Enterprise documentation
@@ -684,6 +710,7 @@ Render with `plantuml -tpng diagram.puml` and keep the `.puml` source next to th
 ### Readability Rules (Always Follow)
 
 ✅ **Do:**
+
 - Keep diagrams focused on ONE architectural or design concern
 - Use clear, descriptive names (avoid single letters except for very standard notation)
 - Apply consistent color scheme and styling throughout
@@ -697,6 +724,7 @@ Render with `plantuml -tpng diagram.puml` and keep the `.puml` source next to th
 - Color-code by logical layer or responsibility
 
 ❌ **Avoid:**
+
 - Too many classes/components (max 20-25 elements per diagram)
 - Single-letter or cryptic names (MyClass vs M)
 - Inconsistent styling or theme application
@@ -711,12 +739,14 @@ Render with `plantuml -tpng diagram.puml` and keep the `.puml` source next to th
 ### Legend Implementation (Required)
 
 **Always include a legend that documents:**
+
 - What each color represents (by layer, type or responsibility)
 - What each visual style represents (line styles, stereotypes)
 - Any special notation not immediately obvious
 - Component type meanings (interface, abstract, concrete, etc.)
 
 **Legend format in markdown (accompanying diagram):**
+
 ```markdown
 ## Architecture Legend
 
@@ -731,6 +761,7 @@ Render with `plantuml -tpng diagram.puml` and keep the `.puml` source next to th
 ```
 
 **In-diagram legend (using notes):**
+
 ```plantuml
 @startuml DiagramWithLegend
 
@@ -750,6 +781,7 @@ end note
 **Color scheme options (choose ONE and apply consistently):**
 
 1. **Professional Layered** - Best for enterprise architecture
+
    ```
    Frontend/UI:     #E8F4F8 (light blue)
    Business Logic:  #D4E8F0 (medium blue)
@@ -758,6 +790,7 @@ end note
    ```
 
 2. **Semantic Colors** - Best for component diagrams
+
    ```
    Interface:       #90EE90 (green)
    Service:         #87CEEB (sky blue)
@@ -767,6 +800,7 @@ end note
    ```
 
 3. **Modern Gradient** - Best for sequence diagrams
+
    ```
    Actor:           #4C6EF5 (primary)
    System:          #5C7CFA (accent)
@@ -775,6 +809,7 @@ end note
    ```
 
 **PlantUML styling template:**
+
 ```plantuml
 @startuml ArchitectureExample
 
@@ -822,12 +857,14 @@ api --> db
 ### Naming Conventions
 
 ✅ **Good names:**
+
 - `UserAuthenticationService` (clear, specific)
 - `OrderRepository` (role is evident)
 - `PaymentGatewayAdapter` (type and purpose clear)
 - `ProductCatalogAPI` (specific service)
 
 ❌ **Poor names:**
+
 - `Service1`, `Service2` (meaningless)
 - `X`, `Y`, `Z` (avoid single letters)
 - `Helper`, `Manager`, `Processor` (too vague)
@@ -846,6 +883,7 @@ api --> db
 ### Diagram Verification Checklist
 
 Before publishing any PlantUML diagram:
+
 - [ ] Clear, specific names for all elements (no single letters)
 - [ ] Consistent styling and color scheme applied
 - [ ] Legend provided documenting all custom styling

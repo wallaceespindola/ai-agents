@@ -23,6 +23,7 @@ description: Generate FastAPI project structures with best practices, authentica
 ```
 
 **Example**:
+
 ```
 /fastapi-setup User management API with JWT auth and MongoDB
 ```
@@ -32,6 +33,7 @@ description: Generate FastAPI project structures with best practices, authentica
 The skill generates production-ready FastAPI projects with complete structure:
 
 ### 1. Project Structure
+
 - **main.py**: Application entry point
 - **config.py**: Configuration management
 - **routes/**: API endpoint modules
@@ -42,6 +44,7 @@ The skill generates production-ready FastAPI projects with complete structure:
 - **utils/**: Helper functions
 
 ### 2. API Layer Design
+
 - **Router-based organization**: Group endpoints by resource
 - **Request/Response Models**: Pydantic for validation
 - **Status codes**: Proper HTTP status responses
@@ -49,6 +52,7 @@ The skill generates production-ready FastAPI projects with complete structure:
 - **Documentation**: Automatic OpenAPI generation
 
 ### 3. Authentication & Security
+
 - **JWT Tokens**: Token-based authentication
 - **OAuth2**: OAuth2 password flow
 - **Scopes**: Fine-grained permission control
@@ -57,6 +61,7 @@ The skill generates production-ready FastAPI projects with complete structure:
 - **Password hashing**: Bcrypt password management
 
 ### 4. Database Integration
+
 - **SQLAlchemy ORM**: Database abstraction
 - **Alembic**: Database migrations
 - **Connection pooling**: Efficient database access
@@ -64,12 +69,14 @@ The skill generates production-ready FastAPI projects with complete structure:
 - **Session management**: Transaction handling
 
 ### 5. Dependency Injection
+
 - **FastAPI Depends**: Built-in dependency system
 - **Scopes**: Request, app, global scopes
 - **Caching**: Dependency result caching
 - **Composition**: Complex dependency chains
 
 ### 6. Middleware & Error Handling
+
 - **Request logging**: Track all requests
 - **Error handlers**: Global exception handling
 - **CORS middleware**: Handle cross-origin requests
@@ -77,6 +84,7 @@ The skill generates production-ready FastAPI projects with complete structure:
 - **Timing middleware**: Request duration tracking
 
 ### 7. Testing & Documentation
+
 - **OpenAPI documentation**: Auto-generated API docs
 - **Swagger UI**: Interactive API explorer
 - **ReDoc**: Alternative documentation
@@ -85,6 +93,7 @@ The skill generates production-ready FastAPI projects with complete structure:
 ## Configuration
 
 **pyproject.toml**:
+
 ```toml
 [project]
 name = "api-service"
@@ -110,6 +119,7 @@ httpx = "^0.25.2"
 ```
 
 **requirements.txt**:
+
 ```
 fastapi==0.109.0
 uvicorn[standard]==0.27.0
@@ -124,6 +134,7 @@ passlib[bcrypt]==1.7.4
 ```
 
 **Makefile**:
+
 ```makefile
 setup:
 	uv sync
@@ -591,12 +602,14 @@ class UserService:
 ## Best Practices
 
 ### 1. Project Organization
+
 - Keep routes, models, services and schemas separated
 - Use routers for logical grouping of endpoints
 - Implement consistent naming conventions
 - Keep dependencies at the top level (main.py)
 
 ### 2. Error Handling
+
 ```python
 from fastapi import HTTPException, status
 
@@ -608,11 +621,13 @@ raise HTTPException(
 ```
 
 ### 3. Request Validation
+
 - Use Pydantic models for all request bodies
 - Leverage Pydantic validators for complex validation
 - Return appropriate status codes
 
 ### 4. Documentation
+
 - FastAPI auto-generates OpenAPI schema
 - Add descriptions to endpoints
 - Document request/response models
@@ -624,4 +639,3 @@ raise HTTPException(
 - **`cicd-pipeline-setup`**: Automated API testing and deployment
 - **`api-design`**: RESTful API design principles
 - **`database-schema-design`**: Optimal database schema for FastAPI
-

@@ -23,6 +23,7 @@ description: Master custom React hooks, hook patterns and advanced hook composit
 ```
 
 **Example**:
+
 ```
 /react-hooks-advanced Custom hook for form state with validation and API submission
 ```
@@ -32,6 +33,7 @@ description: Master custom React hooks, hook patterns and advanced hook composit
 The skill covers advanced React hook patterns and creation:
 
 ### 1. Custom Hook Creation
+
 - **Rules of Hooks**: Call hooks at top level, only from components
 - **Hook Naming**: Custom hooks start with "use"
 - **Logic Extraction**: Move state and effects into custom hooks
@@ -39,6 +41,7 @@ The skill covers advanced React hook patterns and creation:
 - **Hook Dependencies**: Understanding exhaustive-deps
 
 ### 2. State Management Hooks
+
 - **useState**: Basic state management
 - **useReducer**: Complex state with multiple actions
 - **useCallback**: Memoize function references
@@ -48,6 +51,7 @@ The skill covers advanced React hook patterns and creation:
 - **useContext**: Access context values
 
 ### 3. Advanced Patterns
+
 - **Hook Composition**: Multiple hooks working together
 - **Conditional Hook Effects**: Setup/cleanup patterns
 - **Infinite Loops Prevention**: Proper dependency arrays
@@ -55,6 +59,7 @@ The skill covers advanced React hook patterns and creation:
 - **Event Emitter Hooks**: Publish/subscribe via hooks
 
 ### 4. Testing Hooks
+
 - **renderHook from @testing-library/react**: Test custom hooks
 - **act() utility**: Handle state updates in tests
 - **Mock External Dependencies**: Mock API calls, events
@@ -63,6 +68,7 @@ The skill covers advanced React hook patterns and creation:
 ## Configuration
 
 **Custom Hook Template**:
+
 ```typescript
 interface UseAsyncState<T> {
   data: T | null;
@@ -335,6 +341,7 @@ const Dropdown = () => {
 ## Best Practices
 
 ### 1. Exhaustive Dependencies
+
 ```typescript
 // ❌ Bad: Missing dependency
 useEffect(() => {
@@ -348,6 +355,7 @@ useEffect(() => {
 ```
 
 ### 2. Avoid Infinite Loops
+
 ```typescript
 // ❌ Bad: Creates new object every render
 useEffect(() => {
@@ -362,6 +370,7 @@ useEffect(() => {
 ```
 
 ### 3. Custom Hook Naming
+
 ```typescript
 // All custom hooks start with "use"
 export const useForm = () => { /* ... */ };
@@ -370,6 +379,7 @@ export const useAuth = () => { /* ... */ };
 ```
 
 ### 4. Return Object Memoization
+
 ```typescript
 // ❌ Bad: Returns new object every render
 const useCustom = () => {

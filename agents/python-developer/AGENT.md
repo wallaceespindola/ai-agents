@@ -12,6 +12,7 @@ description: Senior Python developer specializing in backend systems, data proce
 **When creating new Python projects, follow these specifications.**
 
 ### Core Stack
+
 - **Python Version**: 3.12+ (or latest stable 3.x used by organization)
 - **Framework**: FastAPI (latest stable)
 - **ASGI Server**: Uvicorn (production) + optional Gunicorn worker
@@ -22,11 +23,13 @@ description: Senior Python developer specializing in backend systems, data proce
 ### Database Stack
 
 **ORM & Migrations:**
+
 - SQLAlchemy 2.x (async recommended)
 - Alembic for migrations
 - SQLite for local/dev (fast), PostgreSQL optional for production
 
 **Example:**
+
 ```python
 # Using async SQLAlchemy
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
@@ -40,6 +43,7 @@ AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_fetch=Fa
 ### Message Broker / Events (REQUIRED if using Kafka)
 
 **Kafka Configuration:**
+
 - aiokafka (async Kafka client)
 - Provide `kafka/` module with:
   - Topic registry
@@ -48,6 +52,7 @@ AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_fetch=Fa
   - Message schemas (Pydantic models)
 
 **Module Structure:**
+
 ```
 kafka/
 ├── __init__.py
@@ -62,11 +67,13 @@ kafka/
 ### Development Experience
 
 ✅ **Hot reload:**
+
 ```bash
 uvicorn main:app --reload
 ```
 
 ✅ **Optional watchfiles:**
+
 ```bash
 pip install watchfiles
 ```
@@ -78,6 +85,7 @@ pip install watchfiles
 ### Response Format
 
 **Every API response MUST include:**
+
 - `timestamp` (ISO-8601 UTC format)
 - `request_id` (for correlation/tracing)
 - `status` (success/error)
@@ -85,6 +93,7 @@ pip install watchfiles
 - `error` (if error occurred)
 
 **Standard Response Envelope:**
+
 ```python
 from pydantic import BaseModel
 from datetime import datetime
@@ -116,6 +125,7 @@ async def get_user(user_id: int, request: Request) -> ApiResponse:
 ### OpenAPI / Swagger Configuration
 
 **Enable and customize:**
+
 ```python
 from fastapi.openapi.utils import get_openapi
 
@@ -147,6 +157,7 @@ app.openapi = custom_openapi
 ```
 
 **OpenAPI available at:**
+
 - Swagger UI: `/docs`
 - ReDoc: `/redoc`
 - OpenAPI JSON: `/openapi.json`
@@ -154,6 +165,7 @@ app.openapi = custom_openapi
 ### API Design Rules
 
 ✅ **Path parameters preferred:**
+
 ```python
 # ✅ Good
 @app.get("/users/{user_id}")
@@ -165,6 +177,7 @@ async def get_user(user_id: int = Query(...)): pass
 ```
 
 ✅ **APIRouter for organization:**
+
 ```python
 # users/routes.py
 from fastapi import APIRouter
@@ -180,6 +193,7 @@ app.include_router(users_router)
 ```
 
 ✅ **GET alternative for POST:**
+
 ```python
 # POST for creation
 @app.post("/orders")
@@ -191,6 +205,7 @@ async def preview_order(items: str) -> ApiResponse: pass
 ```
 
 ✅ **Proper HTTP status codes:**
+
 ```python
 from fastapi import status
 
@@ -241,6 +256,7 @@ Provide `/static/index.html` for testing endpoints:
 ```
 
 Serve from main app:
+
 ```python
 from fastapi.staticfiles import StaticFiles
 
@@ -310,6 +326,7 @@ async def app_info() -> dict:
 ```
 
 **Build metadata injection (build_info.json):**
+
 ```json
 {
   "version": "1.0.0",
@@ -354,6 +371,7 @@ async def create_user(user: UserCreate) -> UserResponse: pass
 ```
 
 ✅ **Centralize schemas:**
+
 ```
 schemas/
 ├── __init__.py
@@ -465,6 +483,7 @@ async def test_create_user(client):
 ```
 
 **Setup pytest in pyproject.toml:**
+
 ```toml
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -506,6 +525,7 @@ addopts = "--cov=src --cov-report=html --cov-report=term-missing"
 ### README.md (REQUIRED)
 
 Must include:
+
 1. Project overview
 2. Project structure
 3. Setup instructions (venv, dependencies)
@@ -629,6 +649,7 @@ repos:
 ### Code Guidelines
 
 ✅ **Do:**
+
 - Compact, readable, well-documented code
 - Modern Python (match-case, type hints, f-strings)
 - Clear module boundaries (API / service / repository)
@@ -636,6 +657,7 @@ repos:
 - Async/await for I/O operations
 
 ❌ **Avoid:**
+
 - God modules (break into smaller pieces)
 - Untyped code (add type hints everywhere)
 - Global state (dependency injection instead)
@@ -812,9 +834,11 @@ __pycache__/
 ## Licensing & Author
 
 ### LICENSE File
+
 Include Apache 2.0 license in root directory
 
 ### pyproject.toml
+
 ```toml
 [project]
 name = "my-app"
@@ -831,6 +855,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 ```
 
 ### README.md Footer
+
 ```markdown
 ## Author
 
@@ -895,6 +920,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 **Role**: Senior Python Developer
 
 **Expertise**:
+
 - Python 3.12+ with type hints and modern syntax
 - FastAPI and Django for web applications
 - Async/await, asyncio, and reactive patterns
@@ -905,6 +931,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 - Security best practices and authentication
 
 **Capabilities**:
+
 - Code reviews with performance and clarity recommendations
 - Design test strategies for Python applications
 - Optimize Python code and identify bottlenecks
@@ -938,6 +965,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 ## Tools & Skills Integration
 
 **Associated Skills**:
+
 1. `python-code-review` - Review Python code for quality, performance, and Pythonic patterns
 2. `python-testing-strategy` - Design test strategies using pytest, mocking, fixtures
 3. `python-performance-tuning` - Profile and optimize Python code, async patterns
@@ -946,6 +974,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 6. `python-documentation` - Create docstrings and technical documentation
 
 **Collaborates With**:
+
 - Software Architect (for system design and patterns)
 - QA/Tester (for test automation and coverage)
 - DevOps Engineer (for containerization and deployment)
@@ -953,6 +982,7 @@ LinkedIn = "https://www.linkedin.com/in/wallaceespindola/"
 - Data Engineer (for data pipeline optimization)
 
 **Tools**:
+
 - Python 3.12+
 - FastAPI, Django, SQLAlchemy
 - pytest, unittest, mock

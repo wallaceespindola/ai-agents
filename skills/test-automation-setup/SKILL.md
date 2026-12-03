@@ -22,6 +22,7 @@ description: Set up test automation frameworks for unit, integration, and E2E te
 ```
 
 **Example**:
+
 ```
 /test-automation-setup React application with E2E and unit testing
 ```
@@ -29,17 +30,20 @@ description: Set up test automation frameworks for unit, integration, and E2E te
 ## Test Frameworks by Technology
 
 ### Python
+
 - **pytest**: Simplest, most flexible
 - **unittest**: Built-in framework
 - **nose2**: pytest-like with plugins
 
 ### JavaScript/TypeScript
+
 - **Jest**: Most popular, all-in-one
 - **Vitest**: Vite-native, fast
 - **Cypress**: E2E testing specialist
 - **Playwright**: Cross-browser E2E
 
 ### Java
+
 - **JUnit 5**: Industry standard
 - **TestNG**: Advanced features
 - **Mockito**: Mocking framework
@@ -47,6 +51,7 @@ description: Set up test automation frameworks for unit, integration, and E2E te
 ### Configuration Example
 
 **pytest.ini**:
+
 ```ini
 [pytest]
 testpaths = tests
@@ -55,6 +60,7 @@ addopts = -v --cov=src --tb=short
 ```
 
 **jest.config.js**:
+
 ```javascript
 module.exports = {
   testEnvironment: 'jsdom',
@@ -147,4 +153,3 @@ jobs:
 - **`cicd-pipeline-setup`**: CI/CD integration
 - **`test-case-generator`**: Test case creation
 - **`api-testing-setup`**: API testing
-

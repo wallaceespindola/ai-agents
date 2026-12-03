@@ -10,6 +10,7 @@ Generate production-ready Python projects that complement technical articles. Th
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing a Python tutorial and want readers to access complete working code
 - Demonstrating a design pattern with a full implementation
 - Building a case study with actual running code
@@ -90,6 +91,7 @@ project-name/
 ### 1. Project Configuration
 
 **pyproject.toml Setup:**
+
 - Project metadata (name, version, description)
 - Python version specification (3.9+)
 - Dependencies with version constraints
@@ -97,6 +99,7 @@ project-name/
 - Tool configurations (pytest, mypy, ruff)
 
 **Example pyproject.toml structure:**
+
 ```toml
 [project]
 name = "project-name"
@@ -124,6 +127,7 @@ strict = true
 ```
 
 **Alternative uv setup:**
+
 ```
 uv init --python 3.12 project-name
 uv add fastapi sqlalchemy
@@ -133,6 +137,7 @@ uv add --dev pytest pytest-cov mypy
 ### 2. Code Organization
 
 **API Layer (FastAPI):**
+
 - Routes with clear endpoints
 - Async/await patterns
 - Request/response models with Pydantic
@@ -140,18 +145,21 @@ uv add --dev pytest pytest-cov mypy
 - Error handling with HTTPException
 
 **Service Layer:**
+
 - Business logic separation
 - Dependency injection
 - Transaction management
 - Error handling and logging
 
 **Repository Layer:**
+
 - Database access abstraction
 - SQLAlchemy ORM usage
 - Query optimization
 - Consistent naming conventions
 
 **Model Layer:**
+
 - SQLAlchemy ORM models
 - Pydantic models for API (DTOs)
 - Validation using Pydantic validators
@@ -160,17 +168,20 @@ uv add --dev pytest pytest-cov mypy
 ### 3. Testing Strategy
 
 **Unit Tests:**
+
 - Service layer with mocks
 - Repository with test database
 - Utility functions
 
 **Integration Tests:**
+
 - API endpoints with test client
 - Full async flow
 - Database transactions
 - Real-world scenarios
 
 **Test Organization:**
+
 ```
 tests/
 ├── unit/
@@ -184,6 +195,7 @@ tests/
 ```
 
 **Example pytest usage:**
+
 ```python
 # tests/conftest.py
 import pytest
@@ -204,6 +216,7 @@ def client(db):
 ### 4. Documentation
 
 **README.md should include:**
+
 - Project description and purpose
 - Prerequisites (Python version, uv/pip)
 - Setup instructions (git clone, dependencies)
@@ -214,6 +227,7 @@ def client(db):
 - Article reference
 
 **SETUP.md should include:**
+
 - Development environment setup
 - IDE configuration (VS Code, PyCharm, etc.)
 - Database setup (if using SQLite, PostgreSQL)
@@ -221,6 +235,7 @@ def client(db):
 - Troubleshooting common issues
 
 **Inline code documentation:**
+
 - Module docstrings explaining purpose
 - Function docstrings with parameter/return docs
 - Complex algorithm explanations
@@ -230,6 +245,7 @@ def client(db):
 ### 5. Linking to Articles
 
 **In article (/docs/ARTICLE.md):**
+
 ```markdown
 ## Running the Example
 
@@ -244,8 +260,10 @@ uv sync  # or pip install -r requirements.txt
 Then follow the instructions in README.md to run the code.
 
 Key files:
+
 - `src/project_name/api/endpoints.py` - API endpoint implementation
 - `tests/integration/test_api.py` - Tests demonstrating usage
+
 ```
 
 **In code (README.md):**
@@ -263,6 +281,7 @@ For detailed explanation of design decisions and patterns, see the article.
 ### FastAPI REST API Project
 
 **Files to generate:**
+
 - main.py - FastAPI application setup
 - api/endpoints.py - Route handlers
 - api/models.py - Pydantic models for requests/responses
@@ -273,6 +292,7 @@ For detailed explanation of design decisions and patterns, see the article.
 - Integration tests with httpx TestClient
 
 **Key features:**
+
 - Async/await throughout
 - Pydantic for request/response validation
 - SQLAlchemy ORM for database
@@ -283,6 +303,7 @@ For detailed explanation of design decisions and patterns, see the article.
 ### Design Pattern Implementation
 
 **Example: Observer Pattern**
+
 ```
 Files:
 - observer.py (Observer and Subject abstractions)
@@ -293,6 +314,7 @@ Files:
 ```
 
 **Example: Factory Pattern**
+
 ```
 Files:
 - factory.py (Factory implementation)
@@ -304,6 +326,7 @@ Files:
 ### Async/Await Pattern Example
 
 **Files to generate:**
+
 - Async function examples
 - AsyncIO patterns (gather, create_task)
 - Context managers and async context managers
@@ -312,6 +335,7 @@ Files:
 - Testing async functions (pytest-asyncio)
 
 **Key features:**
+
 - Modern async/await syntax
 - Structured concurrency patterns
 - Proper exception handling
@@ -321,6 +345,7 @@ Files:
 ### Data Processing Pipeline
 
 **Files to generate:**
+
 - Data loading (CSV, JSON, APIs)
 - Transformation logic
 - Validation
@@ -329,6 +354,7 @@ Files:
 - Unit and integration tests
 
 **Key features:**
+
 - Pandas or Polars for data
 - Pydantic for validation
 - Type hints throughout
@@ -399,6 +425,7 @@ my-repo/
 ### Code Quality
 
 ✅ **Do:**
+
 - Use clear, descriptive variable and function names
 - Follow PEP 8 conventions
 - Add type hints for all functions
@@ -410,6 +437,7 @@ my-repo/
 - Use context managers for resource management
 
 ❌ **Avoid:**
+
 - No type hints
 - Long functions doing too much
 - Bare except clauses
@@ -422,6 +450,7 @@ my-repo/
 ### Testing
 
 ✅ **Do:**
+
 - Write unit tests for business logic
 - Use mocks for external dependencies
 - Write integration tests for APIs
@@ -433,6 +462,7 @@ my-repo/
 - Organize tests by layer (unit, integration)
 
 ❌ **Avoid:**
+
 - 100% code coverage as the only goal
 - Over-mocking (test behavior, not implementation)
 - Slow tests (except integration tests)
@@ -443,6 +473,7 @@ my-repo/
 ### Async/Await
 
 ✅ **Do:**
+
 - Use async/await for I/O operations
 - Use FastAPI for async APIs
 - Properly handle async context managers
@@ -451,6 +482,7 @@ my-repo/
 - Handle timeouts explicitly
 
 ❌ **Avoid:**
+
 - Mixing sync and async without reason
 - Long-running CPU-bound tasks in async context
 - Not handling async exceptions properly
@@ -459,6 +491,7 @@ my-repo/
 ### Documentation
 
 ✅ **Do:**
+
 - Explain why, not what
 - Include setup and run instructions
 - Document all public functions
@@ -468,6 +501,7 @@ my-repo/
 - Keep docs in sync with code
 
 ❌ **Avoid:**
+
 - Obvious docstrings that just repeat code
 - Documentation out of sync with implementation
 - Missing error documentation
@@ -489,6 +523,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - fastapi
 - sqlalchemy
 - pydantic
@@ -506,6 +541,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - pytest
 - pytest-cov
 
@@ -521,6 +557,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - pytest
 - pytest-asyncio
 - aiohttp or httpx (if making async requests)
@@ -538,6 +575,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - pandas or polars
 - pydantic
 - pytest
@@ -546,6 +584,7 @@ Key files:
 ## File Generation Checklist
 
 ### Configuration Files
+
 - [ ] pyproject.toml with all dependencies
 - [ ] .env.example with environment variables
 - [ ] pyproject.toml with pytest, mypy config
@@ -553,6 +592,7 @@ Key files:
 - [ ] .pre-commit-config.yaml (optional)
 
 ### Source Code
+
 - [ ] src/project_name/__init__.py
 - [ ] main.py or equivalent entry point
 - [ ] API routes/endpoints
@@ -565,6 +605,7 @@ Key files:
 - [ ] Logging setup
 
 ### Tests
+
 - [ ] tests/conftest.py with fixtures
 - [ ] Unit tests for services
 - [ ] Unit tests for repositories
@@ -573,6 +614,7 @@ Key files:
 - [ ] Test configuration
 
 ### Documentation
+
 - [ ] README.md with full setup
 - [ ] SETUP.md with development guide
 - [ ] Module docstrings
@@ -581,6 +623,7 @@ Key files:
 - [ ] Links to article
 
 ### Quality
+
 - [ ] All tests pass
 - [ ] No mypy errors
 - [ ] Code passes linting (ruff, black)
@@ -629,6 +672,7 @@ PYTHONENV=development python src/project_name/main.py
 ## Dependency Management
 
 **Using pyproject.toml + uv (modern approach):**
+
 ```toml
 [project]
 dependencies = [
@@ -646,6 +690,7 @@ dev = [
 ```
 
 **Using requirements.txt (traditional):**
+
 ```
 fastapi==0.100.0
 sqlalchemy==2.0.0
@@ -657,6 +702,7 @@ pytest-cov==4.0.0
 ## Type Hints & Validation
 
 **Use type hints everywhere:**
+
 ```python
 from typing import Optional, List
 from pydantic import BaseModel
@@ -676,6 +722,7 @@ def process_items(items: List[str]) -> Dict[str, int]:
 ```
 
 **Type checking with mypy:**
+
 ```bash
 mypy src/
 mypy --strict src/  # strictest mode
@@ -684,6 +731,7 @@ mypy --strict src/  # strictest mode
 ## Logging Configuration
 
 **Structured logging:**
+
 ```python
 import logging
 
@@ -718,6 +766,7 @@ def create_user(user_data):
 Article shows how to build API. Code shows complete working implementation.
 
 Reader can:
+
 - Follow article step by step
 - See complete working code
 - Run and test locally
@@ -729,6 +778,7 @@ Reader can:
 Article explains pattern. Code shows real, working implementation.
 
 Reader can:
+
 - Learn pattern from article
 - See production-ready code
 - Run tests to see pattern work
@@ -739,6 +789,7 @@ Reader can:
 Article explains async patterns. Code shows real examples running.
 
 Reader can:
+
 - Understand async concepts
 - See practical implementations
 - Run and modify examples
@@ -762,6 +813,7 @@ Reader can:
 ---
 
 This skill works best combined with:
+
 - **python-content** for Python expertise and guidance
 - **code-examples-generator** for snippet generation
 - **markdown-formatter** for documentation formatting

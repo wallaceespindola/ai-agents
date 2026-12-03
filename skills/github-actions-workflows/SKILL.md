@@ -12,6 +12,7 @@ description: Design and build GitHub Actions CI/CD pipelines: triggers, secrets,
 GitHub Actions enables automated testing, building and deployment directly from your GitHub repository. This skill covers professional-grade workflow design for production environments.
 
 **What it does:**
+
 - Designs event-driven workflows (push, pull_request, schedule, manual)
 - Implements matrix strategies for multi-version testing
 - Manages secrets, environment variables and configuration
@@ -22,6 +23,7 @@ GitHub Actions enables automated testing, building and deployment directly from 
 - Implements status checks and deployment protection
 
 **Perfect for:**
+
 - Automated testing and code quality checks
 - Building and publishing Docker images
 - Multi-platform builds (Linux, macOS, Windows)
@@ -46,6 +48,7 @@ Use GitHub Actions Workflows when you need to:
 - **Schedule periodic tasks** (weekly backups, dependency updates)
 
 **Not for this skill:**
+
 - Complex business logic (use your application code instead)
 - Sensitive secrets management without proper vaulting
 - Long-running jobs (15+ minutes should be optimized or split)
@@ -84,6 +87,7 @@ jobs:
 GitHub UI → Settings → Secrets and variables → Actions → New repository secret
 
 Or via GitHub CLI:
+
 ```bash
 gh secret set DOCKER_PASSWORD --body "mypassword"
 ```
@@ -148,6 +152,7 @@ with:
 GitHub Actions workflows respond to repository events:
 
 **Push/Pull Request Triggers:**
+
 ```yaml
 on:
   push:
@@ -160,6 +165,7 @@ on:
 ```
 
 **Scheduled Triggers:**
+
 ```yaml
 on:
   schedule:
@@ -190,6 +196,7 @@ jobs:
 ```
 
 Job properties:
+
 - `runs-on`: Runner environment (ubuntu-latest, macos-latest, windows-latest)
 - `needs`: Job dependencies (run sequentially)
 - `outputs`: Share data between jobs
@@ -212,6 +219,7 @@ strategy:
 ```
 
 Matrix features:
+
 - Creates job for each combination
 - `exclude`: Skip specific combinations
 - `include`: Add custom combinations
@@ -220,6 +228,7 @@ Matrix features:
 ### 4. Secrets and Environment Variables
 
 **Using Secrets:**
+
 ```yaml
 steps:
   - run: npm publish
@@ -228,6 +237,7 @@ steps:
 ```
 
 **Environment Variables:**
+
 ```yaml
 env:
   NODE_ENV: production
@@ -241,6 +251,7 @@ jobs:
 ```
 
 **Repository Secrets vs Environment Secrets:**
+
 ```yaml
 # Available to all workflows
 env:
@@ -979,6 +990,7 @@ gh run list --workflow ci.yml --json status,conclusion,name
 ### Problem: Workflow not triggering
 
 **Solution:**
+
 - Check branch is in `on.push.branches` or `on.pull_request.branches`
 - Verify workflow file is in `.github/workflows/` with `.yml` extension
 - Check branch protection rules aren't blocking
@@ -987,6 +999,7 @@ gh run list --workflow ci.yml --json status,conclusion,name
 ### Problem: Secret not available in step
 
 **Solution:**
+
 - Verify secret name is correct (case-sensitive)
 - Ensure secret is in repository settings
 - For environment secrets, job must specify `environment`
@@ -994,6 +1007,7 @@ gh run list --workflow ci.yml --json status,conclusion,name
 ### Problem: Matrix build too slow
 
 **Solution:**
+
 - Use `fail-fast: false` only when needed
 - Split into separate workflows
 - Use `exclude` to skip unnecessary combinations
@@ -1001,6 +1015,7 @@ gh run list --workflow ci.yml --json status,conclusion,name
 ### Problem: Docker build layer caching not working
 
 **Solution:**
+
 - Use `docker/setup-buildx-action@v3`
 - Enable cache with `cache-from` and `cache-to` in build-push-action
 - Ensure Dockerfile has efficient layer caching

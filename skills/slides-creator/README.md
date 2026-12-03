@@ -121,12 +121,15 @@ PPTX_CODE_FONT=Monaco
 ## Troubleshooting
 
 **Code blocks not rendering?**
+
 - Use language specifier: \`\`\`python (not \`\`\`)
 
 **Too much text on slides?**
+
 - Use `--max-words-per-slide 75` to reduce content
 
 **Images missing?**
+
 - Use relative paths: `![alt](./images/diagram.png)`
 - Ensure images exist before generating
 

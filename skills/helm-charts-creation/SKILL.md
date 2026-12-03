@@ -12,6 +12,7 @@ description: Master Helm chart structure, templating, values management, depende
 Helm is the package manager for Kubernetes. This skill covers creating, templating and managing Helm charts for reproducible deployments.
 
 **What it does:**
+
 - Structures Helm charts correctly
 - Implements Helm templating with variables
 - Manages values files for different environments
@@ -22,6 +23,7 @@ Helm is the package manager for Kubernetes. This skill covers creating, templati
 - Documents chart parameters
 
 **Perfect for:**
+
 - Kubernetes package management
 - Multi-environment deployments
 - Chart sharing and reuse

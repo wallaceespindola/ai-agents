@@ -107,4 +107,3 @@ groups:
 - **`cicd-pipeline-setup`**: Deploy monitoring
 - **`infrastructure-as-code`**: Monitor infrastructure
 - **`kubernetes-setup`**: Kubernetes monitoring
-

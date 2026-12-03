@@ -23,6 +23,7 @@ description: Design comprehensive test strategies for Python projects using pyte
 ```
 
 **Example**:
+
 ```
 /python-testing-strategy FastAPI REST API with database interactions
 ```
@@ -32,41 +33,48 @@ description: Design comprehensive test strategies for Python projects using pyte
 The skill creates a complete testing strategy with multiple testing levels:
 
 ### 1. Test Pyramid Design
+
 - **Unit Tests** (70%): Test individual functions and classes in isolation
 - **Integration Tests** (20%): Test components working together
 - **E2E Tests** (10%): Test complete user workflows
 
 ### 2. Pytest Framework Setup
+
 - **Fixtures**: Reusable test components and setup/teardown
 - **Parametrization**: Data-driven testing for multiple inputs
 - **Marks**: Test organization and filtering (unit, integration, slow)
 - **Plugins**: Coverage, xdist for parallel execution, faker for test data
 
 ### 3. Unit Testing Patterns
+
 - **Arrange-Act-Assert (AAA)**: Test structure pattern
 - **Mocking**: Isolate units with mock objects
 - **Stubbing**: Return predetermined values
 - **Spying**: Track function calls and arguments
 
 ### 4. Integration Testing
+
 - **Database Testing**: SQLAlchemy test sessions, fixtures
 - **API Testing**: Mock HTTP requests with responses library
 - **Service Integration**: Test component interactions
 - **Transaction Rollback**: Clean state between tests
 
 ### 5. Test Coverage Strategy
+
 - **Line Coverage**: Percentage of code executed
 - **Branch Coverage**: Both true and false code paths
 - **Coverage Goals**: Minimum thresholds (typically 80%)
 - **Coverage Reports**: HTML reports and CI integration
 
 ### 6. Test Data Management
+
 - **Factories**: pytest-factory for generating objects
 - **Fixtures**: Shared test data and state
 - **Seeds**: Reproducible test data
 - **Cleanup**: Proper teardown and resource management
 
 ### 7. Mocking Strategy
+
 - **Mock External APIs**: Prevent external dependencies
 - **Mock Time**: Control datetime for temporal tests
 - **Mock Databases**: In-memory SQLite for testing
@@ -75,6 +83,7 @@ The skill creates a complete testing strategy with multiple testing levels:
 ## Configuration
 
 **pytest.ini**:
+
 ```ini
 [pytest]
 testpaths = tests
@@ -91,6 +100,7 @@ markers =
 ```
 
 **requirements-dev.txt**:
+
 ```
 pytest==7.4.3
 pytest-cov==4.1.0
@@ -104,6 +114,7 @@ pyfakefs==4.7.2
 ```
 
 **Makefile**:
+
 ```makefile
 test:
 	pytest tests/
@@ -446,6 +457,7 @@ def test_client(test_db):
 ## Best Practices
 
 ### 1. Test Organization
+
 ```
 tests/
 ├── conftest.py              # Shared fixtures
@@ -462,17 +474,20 @@ tests/
 ```
 
 ### 2. Fixture Best Practices
+
 - Use function scope by default for isolation
 - Use session scope for expensive resources (database)
 - Name fixtures descriptively
 - Avoid shared mutable state
 
 ### 3. Test Naming
+
 - Describe what is being tested: `test_create_user_with_valid_email`
 - Include expected outcome: `test_save_returns_user_with_id`
 - Use parametrize for similar tests
 
 ### 4. Assertion Best Practices
+
 ```python
 # Good: Specific assertions
 assert user.email == "test@example.com"
@@ -485,12 +500,14 @@ assert response  # Too vague
 ```
 
 ### 5. Mock Best Practices
+
 - Mock external dependencies, not business logic
 - Use `unittest.mock.patch` for replacing
 - Verify mock was called with correct arguments
 - Consider using `pytest-mock` for safer mocking
 
 ### 6. Coverage Goals
+
 ```python
 # Run with coverage reporting
 pytest --cov=src --cov-report=html --cov-report=term-missing
@@ -506,4 +523,3 @@ coverage report --show-missing
 - **`cicd-pipeline-setup`**: Automated test execution in CI/CD
 - **`test-strategy-doc`**: Create comprehensive testing documentation
 - **`python-documentation`**: Test examples in docstrings
-

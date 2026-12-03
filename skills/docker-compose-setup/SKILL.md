@@ -12,6 +12,7 @@ description: Master Docker Compose for multi-container applications: services, n
 Docker Compose enables defining and running multi-container applications. This skill covers configuration, service orchestration and best practices.
 
 **What it does:**
+
 - Defines multi-container applications
 - Manages networks and inter-service communication
 - Configures volumes and storage
@@ -22,6 +23,7 @@ Docker Compose enables defining and running multi-container applications. This s
 - Supports development and production workflows
 
 **Perfect for:**
+
 - Local development environments
 - Testing multi-service applications
 - Microservices orchestration

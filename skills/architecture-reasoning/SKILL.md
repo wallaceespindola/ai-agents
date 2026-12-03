@@ -24,12 +24,14 @@ Systematic approach to software architecture design and evaluation.
 ### 1. Requirements Analysis
 
 **Functional Requirements:**
+
 - What does the system need to do?
 - What are the core use cases?
 - What are the performance requirements?
 - What are the scalability requirements?
 
 **Non-Functional Requirements:**
+
 - Performance (latency, throughput)
 - Scalability (horizontal, vertical)
 - Reliability (uptime, fault tolerance)
@@ -40,6 +42,7 @@ Systematic approach to software architecture design and evaluation.
 ### 2. Current State Assessment
 
 For existing systems:
+
 - **Technology Stack**: What's currently used?
 - **Pain Points**: What's not working well?
 - **Bottlenecks**: Where are the performance issues?
@@ -49,26 +52,31 @@ For existing systems:
 ### 3. Architecture Patterns Evaluation
 
 **Monolithic vs Microservices:**
+
 - Monolithic: Simple deployment, easier local dev, single codebase
 - Microservices: Independent scaling, technology flexibility, complexity
 
 **Layered Architecture:**
+
 - Presentation → Business Logic → Data Access
 - Clear separation of concerns
 - Easy to understand and maintain
 
 **Event-Driven Architecture:**
+
 - Asynchronous processing
 - Loose coupling
 - Better scalability
 - More complex debugging
 
 **CQRS (Command Query Responsibility Segregation):**
+
 - Separate read and write models
 - Optimized queries
 - Complex to implement
 
 **Hexagonal/Clean Architecture:**
+
 - Business logic independent of frameworks
 - Testable without external dependencies
 - More boilerplate
@@ -76,18 +84,21 @@ For existing systems:
 ### 4. Technology Selection Criteria
 
 **Database Choice:**
+
 - Relational (PostgreSQL, MySQL): ACID, complex queries, transactions
 - Document (MongoDB): Flexible schema, horizontal scaling, geospatial
 - Key-Value (Redis): Caching, sessions, real-time
 - Time-Series (InfluxDB, TimescaleDB): Metrics, IoT data
 
 **API Design:**
+
 - REST: Standard, cacheable, stateless
 - GraphQL: Flexible queries, reduce over-fetching
 - gRPC: High performance, type-safe, streaming
 - WebSocket: Real-time, bidirectional
 
 **Frontend Architecture:**
+
 - SSR (Server-Side Rendering): SEO, fast initial load
 - CSR (Client-Side Rendering): Rich interactions, SPA
 - SSG (Static Site Generation): Fast, cacheable, low cost
@@ -96,24 +107,28 @@ For existing systems:
 ### 5. Scalability Analysis
 
 **Horizontal Scaling:**
+
 - Add more instances
 - Requires stateless design
 - Load balancing needed
 - Better fault tolerance
 
 **Vertical Scaling:**
+
 - Bigger machines
 - Simpler architecture
 - Hardware limits
 - Single point of failure
 
 **Caching Strategy:**
+
 - CDN (static assets)
 - Application cache (Redis, Memcached)
 - Database query cache
 - Client-side cache
 
 **Database Scaling:**
+
 - Read replicas
 - Sharding
 - Connection pooling
@@ -122,24 +137,28 @@ For existing systems:
 ### 6. Security Architecture
 
 **Authentication & Authorization:**
+
 - OAuth 2.0 / OIDC
 - JWT tokens
 - Session-based
 - API keys
 
 **Data Security:**
+
 - Encryption at rest
 - Encryption in transit (TLS/SSL)
 - Secrets management (Vault, AWS Secrets Manager)
 - PII handling
 
 **API Security:**
+
 - Rate limiting
 - Input validation
 - CORS configuration
 - API gateway
 
 **Network Security:**
+
 - Firewall rules (UFW, security groups)
 - VPN for internal services
 - DDoS protection
@@ -148,23 +167,27 @@ For existing systems:
 ### 7. Observability & Monitoring
 
 **Logging:**
+
 - Structured logging (JSON)
 - Centralized logging (ELK, CloudWatch)
 - Log levels (DEBUG, INFO, WARN, ERROR)
 - Request tracing
 
 **Metrics:**
+
 - Application metrics (response time, error rate)
 - Infrastructure metrics (CPU, memory, disk)
 - Business metrics (users, conversions)
 - Time-series database (Prometheus, Grafana)
 
 **Tracing:**
+
 - Distributed tracing (Jaeger, Zipkin)
 - Request correlation IDs
 - Span tracking across services
 
 **Alerting:**
+
 - Error rate thresholds
 - Performance degradation
 - Resource exhaustion
@@ -173,18 +196,21 @@ For existing systems:
 ### 8. Deployment Architecture
 
 **Deployment Strategies:**
+
 - Blue-Green: Zero downtime, instant rollback
 - Canary: Gradual rollout, reduced risk
 - Rolling: Sequential update, no downtime
 - Recreate: Simple, brief downtime
 
 **Infrastructure:**
+
 - Containers (Docker)
 - Orchestration (Kubernetes, Docker Compose, systemd)
 - Serverless (Lambda, Cloud Functions)
 - VPS (DigitalOcean, Linode, Hetzner)
 
 **CI/CD:**
+
 - Automated testing
 - Automated deployment
 - Environment parity (dev, staging, prod)
@@ -193,12 +219,14 @@ For existing systems:
 ### 9. Cost Optimization
 
 **Infrastructure Costs:**
+
 - Right-sizing instances
 - Auto-scaling policies
 - Spot instances (AWS, GCP)
 - Reserved instances
 
 **Operational Costs:**
+
 - Monitoring costs
 - Data transfer costs
 - Third-party services
@@ -207,12 +235,14 @@ For existing systems:
 ### 10. Migration & Evolution Strategy
 
 **Strangler Fig Pattern:**
+
 - Gradually replace old system
 - Run both systems in parallel
 - Route traffic to new system incrementally
 - Retire old system when complete
 
 **Feature Flags:**
+
 - Toggle features on/off
 - A/B testing
 - Gradual rollout
@@ -283,6 +313,7 @@ When performing architecture reasoning, provide:
 > "The best architecture is the one that solves the problem at hand with the minimum complexity necessary. It's not about using the latest tech, it's about making thoughtful trade-offs."
 
 Good architecture is:
+
 - **Fit for purpose** - Solves the actual problem
 - **Evolvable** - Can change as requirements change
 - **Observable** - Can see what's happening

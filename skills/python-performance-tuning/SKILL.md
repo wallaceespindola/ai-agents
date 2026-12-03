@@ -23,6 +23,7 @@ description: Profile and optimize Python code for better performance and resourc
 ```
 
 **Example**:
+
 ```
 /python-performance-tuning User service with expensive queries and list operations
 ```
@@ -32,42 +33,49 @@ description: Profile and optimize Python code for better performance and resourc
 The skill performs comprehensive performance analysis and optimization:
 
 ### 1. Profiling Techniques
+
 - **cProfile**: CPU profiling to identify slow functions
 - **memory_profiler**: Line-by-line memory tracking
 - **py-spy**: Sampling profiler for production code
 - **timeit**: Precise timing of code snippets
 
 ### 2. CPU Optimization
+
 - **Algorithm Complexity**: Big O analysis and optimization
 - **Function Call Overhead**: Reduce unnecessary calls
 - **Loop Optimization**: Vectorization and comprehensions
 - **Compilation**: Numba JIT compilation for numerical code
 
 ### 3. Memory Optimization
+
 - **Data Structure Selection**: Choose efficient collections
 - **Memory Leaks**: Reference cycles and cleanup
 - **Generators**: Lazy evaluation instead of lists
 - **Slots**: Reduce object size with `__slots__`
 
 ### 4. I/O Optimization
+
 - **Async I/O**: asyncio for concurrent operations
 - **Batch Processing**: Reduce number of I/O operations
 - **Caching**: Redis, lru_cache for repeated access
 - **Connection Pooling**: Reuse database connections
 
 ### 5. Database Query Optimization
+
 - **Query Analysis**: Identify N+1 problems
 - **Indexing**: Database indexes for common queries
 - **Query Execution**: EXPLAIN plans
 - **Eager Loading**: Load relationships efficiently
 
 ### 6. Parallelization
+
 - **multiprocessing**: True parallel execution (CPU-bound)
 - **threading**: Concurrent I/O (I/O-bound)
 - **asyncio**: Cooperative multitasking
 - **Distributed Processing**: Celery, Ray for scale
 
 ### 7. Performance Metrics
+
 - **Response Time**: Latency measurements
 - **Throughput**: Operations per second
 - **Resource Usage**: CPU and memory consumption
@@ -76,6 +84,7 @@ The skill performs comprehensive performance analysis and optimization:
 ## Configuration
 
 **requirements-dev.txt**:
+
 ```
 pytest-benchmark==4.0.0
 memory-profiler==0.61.0
@@ -86,6 +95,7 @@ pympler==1.1.0
 ```
 
 **Makefile**:
+
 ```makefile
 profile-cpu:
 	python -m cProfile -s cumtime main.py
@@ -447,6 +457,7 @@ print(f"Slots size: {sys.getsizeof(optimized_user)}")  # ~56 bytes
 ## Best Practices
 
 ### 1. Profiling Workflow
+
 ```python
 # Step 1: Profile to identify bottlenecks
 # Step 2: Analyze the most expensive operations
@@ -471,6 +482,7 @@ def profile_function():
 ```
 
 ### 2. Performance Testing
+
 ```python
 # pytest-benchmark for performance testing
 def test_function_performance(benchmark):
@@ -481,12 +493,14 @@ def test_function_performance(benchmark):
 ```
 
 ### 3. Avoid Premature Optimization
+
 - Profile first to identify real bottlenecks
 - Focus on most impactful optimizations
 - Ensure readability and maintainability
 - Document performance-critical code
 
 ### 4. Common Bottlenecks
+
 - N+1 database queries
 - Inefficient algorithms (bubble sort, recursive fibonacci)
 - Unnecessary file I/O
@@ -499,4 +513,3 @@ def test_function_performance(benchmark):
 - **`python-code-review`**: Performance review during code reviews
 - **`database-schema-design`**: Index and query optimization
 - **`cicd-pipeline-setup`**: Performance regression testing in CI/CD
-

@@ -12,6 +12,7 @@ description: Master Spring Cloud, service discovery, API Gateway, circuit breake
 Microservices architecture requires sophisticated patterns and tools. This skill covers Spring Cloud patterns and distributed system design.
 
 **What it does:**
+
 - Configures Spring Cloud services
 - Implements service discovery (Eureka, Consul)
 - Sets up API Gateway (Spring Cloud Gateway)
@@ -22,6 +23,7 @@ Microservices architecture requires sophisticated patterns and tools. This skill
 - Handles service-to-service authentication
 
 **Perfect for:**
+
 - Scaling applications
 - Building resilient systems
 - Managing multiple services

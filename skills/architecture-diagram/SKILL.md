@@ -22,6 +22,7 @@ description: Generate C4, UML and sequence diagrams for system architecture docu
 ```
 
 **Example**:
+
 ```
 /architecture-diagram Microservices e-commerce platform with payment and order services
 ```
@@ -31,6 +32,7 @@ description: Generate C4, UML and sequence diagrams for system architecture docu
 ### C4 Model Hierarchy
 
 **Level 1: System Context**
+
 ```
 ┌─────────────────────────────────────────────┐
 │ Person: Customer                            │
@@ -49,6 +51,7 @@ description: Generate C4, UML and sequence diagrams for system architecture docu
 ```
 
 **Level 2: Container**
+
 ```
 ┌──────────────────────────────────────┐
 │ E-Commerce Platform                  │
@@ -71,6 +74,7 @@ description: Generate C4, UML and sequence diagrams for system architecture docu
 ```
 
 **Level 3: Component**
+
 ```
 ┌────────────────────────────────────────┐
 │ API Gateway                            │
@@ -93,6 +97,7 @@ description: Generate C4, UML and sequence diagrams for system architecture docu
 ```
 
 **Level 4: Code**
+
 ```
 Class UserService {
   + findById(id: string): User
@@ -157,4 +162,3 @@ sequenceDiagram
 - **`system-design-doc`**: Visual architecture documentation
 - **`architecture-review`**: Review with diagrams
 - **`pattern-recommendation`**: Pattern visualization
-

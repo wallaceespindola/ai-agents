@@ -12,6 +12,7 @@ description: Manage, configure, and develop Quarkus extensions to add capabiliti
 Quarkus extensions are the primary way to add functionality to a Quarkus application. Each extension integrates a library (Hibernate, Kafka, Redis, etc.) with Quarkus's build-time processing engine, ensuring native image compatibility and optimal performance.
 
 **What it does:**
+
 - Discovers and adds extensions via the Quarkus CLI or Maven
 - Configures existing extensions with `application.properties`
 - Resolves extension compatibility with native image
@@ -21,6 +22,7 @@ Quarkus extensions are the primary way to add functionality to a Quarkus applica
 - Integrates extensions from the Quarkus ecosystem and community
 
 **Perfect for:**
+
 - Adding capabilities to existing Quarkus applications
 - Integrating internal frameworks with Quarkus build-time processing
 - Ensuring third-party libraries work with native compilation

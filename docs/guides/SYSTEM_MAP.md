@@ -15,6 +15,7 @@ All skills follow **humanization standards** (see HUMANIZATION_GUIDE.md) and **i
 ## Main Agent
 
 ### Senior Technical Software Writer Agent
+
 **Location**: `agents/article-writer/AGENT.md`
 
 **Role**: Orchestrates all 22 skills to create professional technical content
@@ -22,6 +23,7 @@ All skills follow **humanization standards** (see HUMANIZATION_GUIDE.md) and **i
 **Directly Uses**: All 22 skills below (selects based on content needs)
 
 **Produces**:
+
 - LinkedIn Pulse articles (800-1500 words)
 - Medium deep-dives (2000-7000 words)
 - Dev.to tutorials (1000-3000 words)
@@ -40,7 +42,9 @@ All skills follow **humanization standards** (see HUMANIZATION_GUIDE.md) and **i
 These provide deep expertise in specific programming languages and frameworks.
 
 #### Java Content
+
 **Location**: `skills/java-content/SKILL.md`
+
 - **Purpose**: Java/Spring Boot expertise, design patterns, enterprise architecture
 - **Topics**: Java 17+, Spring Boot, concurrency, performance, design patterns
 - **Typical Use**: When writing articles about Java development
@@ -55,7 +59,9 @@ These provide deep expertise in specific programming languages and frameworks.
   - `seo-optimizer` → Java keyword research
 
 #### Python Content
+
 **Location**: `skills/python-content/SKILL.md`
+
 - **Purpose**: Python/FastAPI expertise, async patterns, data science
 - **Topics**: Python 3.9+, async/await, FastAPI, Django, data science, type hints
 - **Typical Use**: When writing articles about Python development
@@ -69,7 +75,9 @@ These provide deep expertise in specific programming languages and frameworks.
   - `seo-optimizer` → Python keyword research
 
 #### JavaScript/TypeScript Content
+
 **Location**: `skills/javascript-content/SKILL.md`
+
 - **Purpose**: JavaScript/TypeScript expertise, React patterns, Node.js backend
 - **Topics**: ES2020+, TypeScript, React hooks, Node.js, performance, async patterns
 - **Typical Use**: When writing articles about JavaScript/web development
@@ -88,7 +96,9 @@ These provide deep expertise in specific programming languages and frameworks.
 These optimize content for specific publication platforms.
 
 #### LinkedIn Pulse Formatter
+
 **Location**: `skills/linkedin-pulse-formatter/SKILL.md`
+
 - **Purpose**: Optimize articles for LinkedIn professional network
 - **Format**: 800-1500 words, professional tone, career-focused
 - **Audience**: Career-focused developers, networking focus
@@ -99,7 +109,9 @@ These optimize content for specific publication platforms.
   - `seo-optimizer` → LinkedIn SEO optimization
 
 #### Medium Optimizer
+
 **Location**: `skills/medium-optimizer/SKILL.md`
+
 - **Purpose**: Create authoritative deep-dive articles for Medium
 - **Format**: 2000-7000 words, detailed, educational
 - **Audience**: Learning-oriented developers, technical authority building
@@ -112,7 +124,9 @@ These optimize content for specific publication platforms.
   - `image-generator-blog` → Featured images
 
 #### Dev.to Formatter
+
 **Location**: `skills/devto-formatter/SKILL.md`
+
 - **Purpose**: Create community-focused practical tutorials
 - **Format**: 1000-3000 words, friendly, practical, quick wins
 - **Audience**: All skill levels, community-driven
@@ -124,7 +138,9 @@ These optimize content for specific publication platforms.
   - `image-generator-blog` → Tutorial screenshots/diagrams
 
 #### Substack Newsletter
+
 **Location**: `skills/substack-newsletter/SKILL.md`
+
 - **Purpose**: Build sustainable technical newsletter with growth
 - **Format**: 1500-3000 words, weekly or bi-weekly, email format
 - **Audience**: Email subscribers, building community
@@ -136,7 +152,9 @@ These optimize content for specific publication platforms.
   - `code-examples-generator` → Code examples for subscribers
 
 #### DZone Article Writer
+
 **Location**: `skills/dzone-article/SKILL.md`
+
 - **Purpose**: Create curated technical articles for enterprise audience
 - **Format**: 1500-4000 words, professional, enterprise-focused, editorial review
 - **Audience**: Enterprise developers and architects
@@ -149,7 +167,9 @@ These optimize content for specific publication platforms.
   - `image-generator-blog` → Architecture diagrams
 
 #### JavaPro Magazine
+
 **Location**: `skills/javapro-magazine/SKILL.md`
+
 - **Purpose**: Create enterprise-grade Java articles for professional publication
 - **Format**: 3000-6000 words, technical, authoritative, publication-grade
 - **Audience**: Enterprise developers, senior architects
@@ -162,7 +182,9 @@ These optimize content for specific publication platforms.
   - `image-generator-blog` → Professional diagrams
 
 #### Sr Tech Blog Writer
+
 **Location**: `skills/sr-tech-blog/SKILL.md`
+
 - **Purpose**: Write comprehensive articles for personal/company blog
 - **Format**: 2000-10,000+ words (unlimited), full creative control
 - **Audience**: Your target audience
@@ -177,7 +199,9 @@ These optimize content for specific publication platforms.
   - `image-generator-blog` → Featured images and diagrams
 
 #### InfoQ Article Writer
+
 **Location**: `skills/infoq-article/SKILL.md`
+
 - **Purpose**: Write research-informed editorial articles for InfoQ
 - **Format**: 1500-4000 words (optimal 2000-3000), editorial review, five key takeaways
 - **Audience**: Architects, senior engineers, CTOs
@@ -197,7 +221,9 @@ These optimize content for specific publication platforms.
 These generate complete, production-ready projects that link to technical articles. Perfect for creating code that readers can immediately clone and run.
 
 #### Java Coder
+
 **Location**: `skills/java-coder/SKILL.md`
+
 - **Purpose**: Generate complete Maven/Spring Boot projects with full source code
 - **Generates**: pom.xml, source in `src/main/java/`, tests in `src/test/java/`
 - **Includes**: README linking to article, full project structure, dependency management
@@ -210,7 +236,9 @@ These generate complete, production-ready projects that link to technical articl
   - `image-generator-blog` → For architecture diagrams in docs
 
 #### Python Coder
+
 **Location**: `skills/python-coder/SKILL.md`
+
 - **Purpose**: Generate complete poetry/uv projects with full source code
 - **Generates**: pyproject.toml, source in `src/project_name/`, tests in `tests/`
 - **Includes**: README linking to article, full project structure, type hints
@@ -223,7 +251,9 @@ These generate complete, production-ready projects that link to technical articl
   - `image-generator-blog` → For architecture diagrams in docs
 
 #### JavaScript/TypeScript Coder
+
 **Location**: `skills/javascript-coder/SKILL.md`
+
 - **Purpose**: Generate complete npm/pnpm React or Node.js projects
 - **Generates**: package.json, tsconfig.json, source in `src/`, tests with Jest
 - **Includes**: README linking to article, strict TypeScript, full testing
@@ -240,7 +270,9 @@ These generate complete, production-ready projects that link to technical articl
 ### 4. ARCHITECTURE & DESIGN SKILL (1 skill)
 
 #### Architecture & Software Design
+
 **Location**: `skills/architecture-design/SKILL.md`
+
 - **Purpose**: Deep expertise on software architecture patterns and system design
 - **Topics**: Microservices, event-driven, CQRS, event sourcing, hexagonal, design principles (SOLID, DRY, KISS, YAGNI, GRASP)
 - **Use When**: Writing about architecture, system design, design patterns
@@ -258,7 +290,9 @@ These generate complete, production-ready projects that link to technical articl
 These create visual content for articles.
 
 #### Image Generator for Blog
+
 **Location**: `skills/image-generator-blog/SKILL.md`
+
 - **Purpose**: Generate professional featured images and in-article visuals
 - **Specifications**: 1024x768px, max 3MB, abstract futuristic style
 - **Tools**: Figma, Canva Pro, Midjourney, DALL-E 3, stock photos
@@ -270,7 +304,9 @@ These create visual content for articles.
   - Any content skill (article visuals)
 
 #### Mermaid Diagrams
+
 **Location**: `skills/diagram-mermaid/SKILL.md`
+
 - **Purpose**: Generate Git-friendly diagrams using diagram-as-code
 - **Formats**: Flowchart, sequence, class, state, ER, C4 model, Git graph, timeline
 - **Speed**: 15-20 minutes per diagram
@@ -282,7 +318,9 @@ These create visual content for articles.
   - `markdown-formatter` → Markdown diagram syntax
 
 #### PlantUML Diagrams
+
 **Location**: `skills/diagram-plantuml/SKILL.md`
+
 - **Purpose**: Generate professional UML and complex architecture diagrams
 - **Formats**: Class, sequence, use case, state machine, component, deployment, activity, object
 - **Speed**: 30-45 minutes per diagram
@@ -300,7 +338,9 @@ These create visual content for articles.
 These enhance and optimize content across all platforms.
 
 #### Markdown Formatter
+
 **Location**: `skills/markdown-formatter/SKILL.md`
+
 - **Purpose**: Format all articles in universal Markdown for archiving and version control
 - **Features**: YAML frontmatter, proper hierarchy, code blocks (50+ languages), images, tables, footnotes
 - **Works With**: Every article benefits from markdown export
@@ -310,7 +350,9 @@ These enhance and optimize content across all platforms.
   - Git version control
 
 #### SEO Optimizer
+
 **Location**: `skills/seo-optimizer/SKILL.md`
+
 - **Purpose**: Improve long-term content discovery through search
 - **Methods**: Keyword research, search intent, article optimization, internal linking, technical SEO, schema markup, topic clusters, backlink strategy
 - **Works With**: Every article benefits from SEO
@@ -320,7 +362,9 @@ These enhance and optimize content across all platforms.
   - Long-term discoverability strategy
 
 #### Code Examples Generator
+
 **Location**: `skills/code-examples-generator/SKILL.md`
+
 - **Purpose**: Generate production-ready code examples
 - **Languages**: Java, Python, JavaScript/TypeScript
 - **Features**: Complete vs. snippet examples, before/after, step-by-step, real-world examples, testing examples, error handling patterns
@@ -330,7 +374,9 @@ These enhance and optimize content across all platforms.
   - `markdown-formatter` → Universal code formatting
 
 #### Article Review
+
 **Location**: `skills/article-review/SKILL.md`
+
 - **Purpose**: Pre-publication editorial review gate (PASS/FIX/POLISH verdict)
 - **Checks**: Fabricated statistics, AI-sounding prose, code correctness, platform compliance, banner image, links/metadata
 - **Works With**: Every article before submission
@@ -342,6 +388,7 @@ These enhance and optimize content across all platforms.
 ## Workflow Relationships
 
 ### Common Workflow: Platform + Language
+
 ```
 Language Skill (choose 1)
     ↓
@@ -359,6 +406,7 @@ Markdown Formatter (archive)
 ```
 
 ### Example 1: Quick Dev.to Tutorial
+
 ```
 javascript-content
     ↓
@@ -372,6 +420,7 @@ markdown-formatter (archive)
 ```
 
 ### Example 2: Deep Medium Article
+
 ```
 python-content OR java-content
     ↓
@@ -391,6 +440,7 @@ markdown-formatter (archive)
 ```
 
 ### Example 3: Enterprise JavaPro Magazine
+
 ```
 java-content
     ↓
@@ -410,6 +460,7 @@ markdown-formatter
 ```
 
 ### Example 4: Multi-Platform Publishing
+
 ```
 Write core article using:
     ↓
@@ -429,6 +480,7 @@ seo-optimizer (for each platform)
 ```
 
 ### Example 5: Newsletter Series
+
 ```
 language-content (topic ideas)
     ↓
@@ -448,6 +500,7 @@ markdown-formatter (archive issues)
 ## Skill Selection Matrix
 
 ### By Platform (Choose 1)
+
 | Platform | Skill | Length | Use When |
 |----------|-------|--------|----------|
 | LinkedIn | linkedin-pulse-formatter | 800-1500 | Quick professional insights |
@@ -463,6 +516,7 @@ markdown-formatter (archive issues)
 | Blog | sr-tech-blog | 2000-10k+ | Full creative control |
 
 ### By Language (Choose 1)
+
 | Language | Skill | Best For |
 |----------|-------|----------|
 | Java | java-content | Enterprise, patterns, Spring Boot |
@@ -470,6 +524,7 @@ markdown-formatter (archive issues)
 | JavaScript | javascript-content | Frontend, full-stack, React |
 
 ### By Content Type
+
 | Type | Skills | Platform Options |
 |------|--------|------------------|
 | Quick Tutorial | language + code-examples | dev.to, blog |
@@ -481,6 +536,7 @@ markdown-formatter (archive issues)
 | Architecture | architecture-design + diagrams | All platforms |
 
 ### By Time Available
+
 | Time | Skills | Output |
 |------|--------|--------|
 | 1-2 hours | devto-formatter + code-examples | Dev.to article (1000-2000 words) |
@@ -493,10 +549,12 @@ markdown-formatter (archive issues)
 ## Cross-Skill Dependencies
 
 ### Always Needed
+
 - **Humanization standards** (HUMANIZATION_GUIDE.md) - applies to ALL skills
 - **Image specs** (1024x768px, max 3MB, abstract futuristic) - for image-generator-blog
 
 ### Often Used Together
+
 | Pair | Reason |
 |------|--------|
 | language + platform | Every article needs both |
@@ -507,6 +565,7 @@ markdown-formatter (archive issues)
 | any + markdown-formatter | Archiving and version control |
 
 ### Sometimes Used Together
+
 | Pair | Reason |
 |------|--------|
 | architecture + language | When explaining patterns in specific language |
@@ -519,18 +578,22 @@ markdown-formatter (archive issues)
 ## Specialization by Platform
 
 ### Quick Publishing (1-2 days)
+
 - Dev.to (devto-formatter)
 - LinkedIn (linkedin-pulse-formatter)
 
 ### Medium Timeline (3-7 days)
+
 - Medium (medium-optimizer)
 - DZone (dzone-article) - includes editorial review
 
 ### Long Timeline (2-4 weeks)
+
 - JavaPro Magazine (javapro-magazine) - peer review
 - InfoQ (infoq-article) - editorial review (3-6 weeks)
 
 ### Unlimited Timeline
+
 - Personal Blog (sr-tech-blog)
 - Substack (substack-newsletter) - sustainable, ongoing
 
@@ -539,22 +602,26 @@ markdown-formatter (archive issues)
 ## Content Specialization
 
 ### Enterprise-Focused
+
 - JavaPro Magazine (javapro-magazine)
 - DZone Article (dzone-article)
 - InfoQ Article (infoq-article)
 - With: architecture-design skill
 
 ### Community-Focused
+
 - Dev.to (devto-formatter)
 - LinkedIn (linkedin-pulse-formatter)
 - Substack (substack-newsletter)
 
 ### Deep Technical
+
 - Medium (medium-optimizer)
 - Sr Tech Blog (sr-tech-blog)
 - With: code-examples-generator, diagrams
 
 ### Career Growth
+
 - LinkedIn (linkedin-pulse-formatter)
 - Substack (substack-newsletter)
 - Sr Tech Blog (sr-tech-blog)
@@ -583,6 +650,7 @@ markdown-formatter (archive issues)
 ## Quick Navigation
 
 **Want to learn more?**
+
 - Agent details: Read `agents/article-writer/AGENT.md`
 - Specific skill: Read `skills/[skill-name]/SKILL.md`
 - Writing standards: Read `HUMANIZATION_GUIDE.md`
@@ -591,6 +659,7 @@ markdown-formatter (archive issues)
 - Complete system: Read `COMPLETE_SYSTEM.md`
 
 **Ready to write?**
+
 1. Choose a platform (skill)
 2. Choose a language (skill)
 3. Pick a topic

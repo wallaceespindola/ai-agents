@@ -44,6 +44,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 Load using:
+
 - **Python**: `python-dotenv` with `load_dotenv()` or manual `os.getenv()`
 - **Node.js**: `dotenv` package
 
@@ -51,12 +52,15 @@ Load using:
 
 1. Create a project directory: `project-name/`
 2. Set up dependencies using **uv** (recommended):
+
    ```bash
    cd project-name
    uv init --python 3.12
    uv add anthropic
    ```
+
 3. Create a `Makefile` with standard commands:
+
    ```makefile
    setup:
        uv sync
@@ -226,12 +230,14 @@ Default model for most agents: **claude-sonnet-4-6**
 When creating Java projects (especially Spring Boot), always follow the standard specifications in `agents/java-developer/AGENT.md`. Key requirements:
 
 ### Core Stack
+
 - Java 21+, Spring Boot (latest stable), Maven
 - Spring Boot Actuator (with custom health endpoint + Maven filtering)
 - Spring Data JPA + H2
 - Kafka (events configuration)
 
 ### REST API Standards
+
 - All responses must include `timestamp` field
 - Swagger UI + OpenAPI documentation
 - Static test page (`/static/index.html`)
@@ -239,6 +245,7 @@ When creating Java projects (especially Spring Boot), always follow the standard
 - GET alternatives for POST endpoints
 
 ### Required Artifacts
+
 - Comprehensive unit tests (>80% coverage)
 - Postman collection (with baseUrl variable)
 - Dockerfile + docker-compose.yml
@@ -248,13 +255,16 @@ When creating Java projects (especially Spring Boot), always follow the standard
 - Apache 2.0 LICENSE
 
 ### Code Quality
+
 - Java Records for DTOs
 - Lombok for boilerplate (`@Slf4j`, `@RequiredArgsConstructor`, etc.)
 - Compact, well-documented code
 - Latest stable library versions
 
 ### Author Information
+
 Include in all projects:
+
 - Name: Wallace Espindola
 - Email: wallace.espindola@gmail.com
 - LinkedIn: https://www.linkedin.com/in/wallaceespindola/
@@ -267,12 +277,14 @@ Include in all projects:
 When creating Python projects (especially FastAPI), always follow the standard specifications in `agents/python-developer/AGENT.md`. Key requirements:
 
 #### Core Stack
+
 - Python 3.12+, FastAPI (latest stable), uv or Poetry
 - SQLAlchemy 2.x (async) + Alembic migrations
 - SQLite (dev) / PostgreSQL (prod)
 - aiokafka for Kafka (events configuration)
 
 #### REST API Standards
+
 - All responses include `timestamp` field
 - Swagger/OpenAPI documentation
 - Static test page (`/static/index.html`)
@@ -280,6 +292,7 @@ When creating Python projects (especially FastAPI), always follow the standard s
 - GET alternatives for POST endpoints
 
 #### Required Artifacts
+
 - >80% unit test coverage (pytest, pytest-asyncio)
 - Postman collection (with baseUrl variable)
 - Dockerfile (multi-stage build)
@@ -291,11 +304,13 @@ When creating Python projects (especially FastAPI), always follow the standard s
 - Apache 2.0 LICENSE
 
 #### Observability
+
 - `/health` endpoint (with dependency checks)
 - `/metrics` endpoint (Prometheus instrumentation)
 - `/info` endpoint (with build metadata)
 
 #### Code Quality
+
 - Black formatting
 - isort import sorting
 - Ruff linting
@@ -306,7 +321,9 @@ When creating Python projects (especially FastAPI), always follow the standard s
 - Request ID correlation middleware
 
 #### Author Information
+
 Include in all projects:
+
 - Name: Wallace Espindola
 - Email: wallace.espindola@gmail.com
 - LinkedIn: https://www.linkedin.com/in/wallaceespindola/

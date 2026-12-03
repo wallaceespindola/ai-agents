@@ -21,6 +21,7 @@ description: Generate comprehensive test cases from requirements using black box
 ```
 
 **Example**:
+
 ```
 /test-case-generator User registration form with email validation
 ```
@@ -28,6 +29,7 @@ description: Generate comprehensive test cases from requirements using black box
 ## Test Case Techniques
 
 ### 1. Boundary Value Analysis
+
 Test at boundaries of valid input ranges.
 
 ```
@@ -41,6 +43,7 @@ Login Form - Password field:
 ```
 
 ### 2. Equivalence Partitioning
+
 Group inputs into classes with similar behavior.
 
 ```
@@ -58,6 +61,7 @@ Test cases:
 ```
 
 ### 3. State Transition Testing
+
 Test transitions between states.
 
 ```
@@ -76,6 +80,7 @@ Test cases:
 ```
 
 ### 4. Decision Table Testing
+
 Test combinations of conditions.
 
 ```
@@ -145,4 +150,3 @@ Decision Table:
 - **`test-strategy-doc`**: Test case planning
 - **`test-automation-setup`**: Automate test cases
 - **`cicd-pipeline-setup`**: Run tests in CI/CD
-

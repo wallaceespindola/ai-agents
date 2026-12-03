@@ -23,6 +23,7 @@ description: Create JSDoc documentation and component documentation for JavaScri
 ```
 
 **Example**:
+
 ```
 /javascript-documentation React form components with validation
 ```
@@ -32,6 +33,7 @@ description: Create JSDoc documentation and component documentation for JavaScri
 The skill provides comprehensive JavaScript documentation strategies:
 
 ### 1. JSDoc Standards
+
 - **Function Documentation**: Parameters, returns, examples
 - **Type Definitions**: @param, @returns, @typedef
 - **Examples**: Usage examples in comments
@@ -39,6 +41,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **See Also**: @see for related items
 
 ### 2. React Component Documentation
+
 - **Props Documentation**: @component with props
 - **Children**: Component children documentation
 - **Examples**: Component usage patterns
@@ -46,6 +49,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **Styling**: CSS classes and customization
 
 ### 3. Documentation Tools
+
 - **Storybook**: Interactive component documentation
 - **Docusaurus**: Documentation website generator
 - **Typedoc**: TypeScript API documentation
@@ -53,6 +57,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **Markdown**: Written documentation
 
 ### 4. Type Documentation
+
 - **@typedef**: Custom type definitions
 - **@callback**: Callback function signatures
 - **@async**: Async function documentation
@@ -60,6 +65,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **@union**: Union type documentation
 
 ### 5. Example Documentation
+
 - **Basic Usage**: Simple examples
 - **Advanced Patterns**: Complex scenarios
 - **Error Handling**: Error cases
@@ -67,6 +73,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **Integration**: Cross-component usage
 
 ### 6. API Documentation
+
 - **Endpoints**: API route documentation
 - **Request/Response**: Schema documentation
 - **Errors**: Error code documentation
@@ -74,6 +81,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 - **Rate Limiting**: API limits
 
 ### 7. Documentation Generation
+
 - **Auto-documentation**: Generate from comments
 - **HTML Output**: Static documentation sites
 - **Versioning**: Multiple documentation versions
@@ -83,6 +91,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 ## Configuration
 
 **jsdoc.json**:
+
 ```json
 {
   "source": {
@@ -103,6 +112,7 @@ The skill provides comprehensive JavaScript documentation strategies:
 ```
 
 **.storybook/main.ts**:
+
 ```typescript
 import type { StorybookConfig } from '@storybook/react-vite';
 
@@ -454,6 +464,7 @@ export async function POST(request: NextRequest) {
 ## Best Practices
 
 ### 1. Documentation Standards
+
 - Document all public functions and components
 - Include parameter types and descriptions
 - Provide return value documentation
@@ -461,6 +472,7 @@ export async function POST(request: NextRequest) {
 - Document exceptions and error cases
 
 ### 2. JSDoc Tags Priority
+
 ```javascript
 /**
  * Main description here
@@ -476,6 +488,7 @@ export async function POST(request: NextRequest) {
 ```
 
 ### 3. Component Documentation
+
 - Props documentation with types
 - Children documentation if applicable
 - Usage examples with code
@@ -483,6 +496,7 @@ export async function POST(request: NextRequest) {
 - Styling/customization options
 
 ### 4. Storybook Organization
+
 ```
 components/
 ├── Button.tsx
@@ -492,6 +506,7 @@ components/
 ```
 
 ### 5. Documentation Maintenance
+
 - Review docs during code reviews
 - Update docs when code changes
 - Keep examples current
@@ -504,4 +519,3 @@ components/
 - **`typescript-migration`**: Type hints in documentation
 - **`react-testing-strategy`**: Example usage in docs
 - **`nextjs-setup`**: API documentation
-

@@ -12,6 +12,7 @@ description: Set up and configure Quarkus cloud-native applications with REST, p
 Quarkus is a Kubernetes-native Java framework built for GraalVM and HotSpot, offering supersonic startup time and low memory footprint — ideal for containers and serverless.
 
 **What it does:**
+
 - Scaffolds Quarkus projects with Maven or Gradle
 - Configures REST endpoints with RESTEasy Reactive
 - Sets up Panache ORM/Repository for persistence
@@ -22,6 +23,7 @@ Quarkus is a Kubernetes-native Java framework built for GraalVM and HotSpot, off
 - Prepares applications for container and native compilation
 
 **Perfect for:**
+
 - Microservices with fast startup requirements
 - Serverless and FaaS deployments
 - Container-first applications

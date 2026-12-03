@@ -29,12 +29,14 @@ Sequential thinking is the process of breaking down complex problems into smalle
 ### Step 1: Define the Problem Clearly
 
 **Ask**:
+
 - What exactly is the problem?
 - What is the expected behavior?
 - What is the actual behavior?
 - What error messages or symptoms appear?
 
 **Example**:
+
 ```
 Problem: User cannot reserve a beer
 Expected: POST /reservations returns 201 with reservation
@@ -45,6 +47,7 @@ Error: "User has already reserved today"
 ### Step 2: Gather Information
 
 **Collect**:
+
 - Relevant code sections
 - Error messages and stack traces
 - Log files
@@ -53,6 +56,7 @@ Error: "User has already reserved today"
 - Environment variables
 
 **Example**:
+
 ```bash
 # Check logs
 tail -f logs/api.log | grep "reservation"
@@ -70,6 +74,7 @@ grep -r "already reserved" app/
 "I think [X] is happening because [Y], which causes [Z]"
 
 **Example**:
+
 ```
 Hypothesis: The fraud prevention check is incorrectly counting
 reservations from yesterday as "today" because it's using UTC time
@@ -81,6 +86,7 @@ instead of local timezone, causing false positives.
 **List each step** that should happen:
 
 **Example (Reservation Flow)**:
+
 ```
 Step 1: User submits reservation request
 Step 2: API validates JWT token
@@ -97,6 +103,7 @@ Step 8: API returns reservation with 201 status
 **Walk through each step** with actual data:
 
 **Example**:
+
 ```python
 # Step 1: Request received
 POST /api/v1/reservations
@@ -135,6 +142,7 @@ existing = await Reservation.find_one({
 **Pinpoint** where the actual behavior diverges from expected:
 
 **Example**:
+
 ```
 Issue found at Step 5 (Fraud Check):
 - Using UTC timezone for "today" calculation
@@ -148,6 +156,7 @@ Issue found at Step 5 (Fraud Check):
 **Design fix** based on root cause:
 
 **Example**:
+
 ```python
 # Before (wrong):
 today_start = datetime.now(UTC).replace(hour=0, minute=0, second=0)
@@ -470,26 +479,33 @@ Step 2: Build MongoDB query
   }
 }
 ```
+
 - ✅ Query syntax correct
 
 Step 3: Check 2dsphere index
+
 ```python
 db.bars.getIndexes()
 # Result: location_2d (wrong! Should be 2dsphere)
 ```
+
 - ❌ Using 2d index instead of 2dsphere
 
 Step 4: Fix index
+
 ```python
 db.bars.dropIndex("location_2d")
 db.bars.createIndex({"location": "2dsphere"})
 ```
 
 Step 5: Retry query
+
 - ✅ Returns 5 bars within 1km
 
 ## Root Cause
+
 Wrong index type (2d vs 2dsphere for geospatial queries)
+
 ```
 
 ### Example 2: JWT Token Expiry Issue
@@ -507,9 +523,11 @@ access_token = create_access_token(
     expires_delta=timedelta(minutes=15)
 )
 ```
+
 - ✅ Expires delta set to 15 minutes
 
 Step 2: Inspect create_access_token function
+
 ```python
 def create_access_token(data: dict, expires_delta: timedelta):
     to_encode = data.copy()
@@ -517,9 +535,11 @@ def create_access_token(data: dict, expires_delta: timedelta):
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY)
 ```
+
 - ❌ Function ignores expires_delta parameter
 
 Step 3: Fix function
+
 ```python
 def create_access_token(data: dict, expires_delta: timedelta):
     to_encode = data.copy()
@@ -529,7 +549,9 @@ def create_access_token(data: dict, expires_delta: timedelta):
 ```
 
 ## Root Cause
+
 Function had hardcoded 1-minute expiry, ignoring the parameter
+
 ```
 
 ## Remember

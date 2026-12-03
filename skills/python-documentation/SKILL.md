@@ -23,6 +23,7 @@ description: Create comprehensive docstrings and technical documentation for Pyt
 ```
 
 **Example**:
+
 ```
 /python-documentation FastAPI user service with complex models
 ```
@@ -32,24 +33,28 @@ description: Create comprehensive docstrings and technical documentation for Pyt
 The skill creates comprehensive documentation with multiple formats:
 
 ### 1. Docstring Styles
+
 - **Google Style**: Popular, readable format
 - **NumPy Style**: Scientific computing convention
 - **reStructuredText**: Sphinx-compatible format
 - **Epydoc**: Tool-friendly markup
 
 ### 2. Documentation Levels
+
 - **Module**: Overview and purpose
 - **Class**: Purpose, attributes, methods
 - **Function**: Parameters, return value, exceptions
 - **Attributes**: Type and description
 
 ### 3. Tools and Frameworks
+
 - **Sphinx**: Documentation generator
 - **Google docstring parser**: Parses Google-style docstrings
 - **Autodoc**: Auto-generate API docs from code
 - **Read the Docs**: Hosting for project documentation
 
 ### 4. Documentation Structure
+
 - **Overview**: Project purpose and features
 - **Installation**: How to install
 - **Quick Start**: Basic usage example
@@ -58,18 +63,21 @@ The skill creates comprehensive documentation with multiple formats:
 - **Contributing**: How to contribute
 
 ### 5. API Documentation Generation
+
 - **Auto-discovery**: Find all modules and classes
 - **Signature extraction**: Parse function signatures
 - **Type hints as documentation**: Use types for clarity
 - **HTML generation**: Styled API docs
 
 ### 6. Example Documentation
+
 - **Code examples**: Runnable examples
 - **Use cases**: Real-world scenarios
 - **Common patterns**: Best practices
 - **Troubleshooting**: Known issues and solutions
 
 ### 7. Deployment
+
 - **Read the Docs**: Cloud hosting
 - **GitHub Pages**: Static site hosting
 - **Local hosting**: Self-hosted documentation
@@ -78,6 +86,7 @@ The skill creates comprehensive documentation with multiple formats:
 ## Configuration
 
 **sphinx/conf.py**:
+
 ```python
 project = 'My Project'
 extensions = [
@@ -94,6 +103,7 @@ html_theme = 'sphinx_rtd_theme'
 ```
 
 **requirements-docs.txt**:
+
 ```
 sphinx==7.2.6
 sphinx-rtd-theme==2.0.0
@@ -102,6 +112,7 @@ myst-parser==2.0.0
 ```
 
 **Makefile**:
+
 ```makefile
 docs-build:
 	cd docs && make html
@@ -513,9 +524,11 @@ Full API documentation available at `/docs` after starting the server.
 ### Endpoints
 
 #### POST /api/users/register
+
 Register a new user.
 
 **Request:**
+
 ```json
 {
   "email": "user@example.com",
@@ -525,6 +538,7 @@ Register a new user.
 ```
 
 **Response:**
+
 ```json
 {
   "id": 1,
@@ -532,6 +546,7 @@ Register a new user.
   "name": "John Doe"
 }
 ```
+
 ```
 
 ### Example 7: Type-Hinted API Documentation
@@ -590,12 +605,14 @@ def filter_users(
 ## Best Practices
 
 ### 1. Docstring Standards
+
 - Use consistent style (Google, NumPy or reStructuredText)
 - Document all public functions and classes
 - Include parameters, return values and exceptions
 - Provide usage examples for complex functions
 
 ### 2. Type Hints + Documentation
+
 ```python
 # Use type hints for clarity
 def process_data(data: list[dict]) -> dict[str, int]:
@@ -604,6 +621,7 @@ def process_data(data: list[dict]) -> dict[str, int]:
 ```
 
 ### 3. Documentation Organization
+
 ```
 docs/
 ├── index.rst
@@ -618,12 +636,14 @@ docs/
 ```
 
 ### 4. Example Quality
+
 - Include imports
 - Show realistic use cases
 - Explain expected output
 - Cover common scenarios
 
 ### 5. Maintenance
+
 - Keep documentation in sync with code
 - Include docstrings in code reviews
 - Use continuous documentation building
@@ -634,4 +654,3 @@ docs/
 - **`python-type-checking`**: Use type hints in documentation
 - **`cicd-pipeline-setup`**: Build and deploy documentation
 - **`fastapi-setup`**: Auto-generate API documentation
-

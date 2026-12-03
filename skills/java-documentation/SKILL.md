@@ -23,6 +23,7 @@ description: Create comprehensive JavaDoc and technical documentation for Java a
 ```
 
 **Example**:
+
 ```
 /java-documentation OrderService class for JavaDoc and API documentation
 ```
@@ -32,6 +33,7 @@ description: Create comprehensive JavaDoc and technical documentation for Java a
 The skill creates comprehensive documentation:
 
 ### 1. JavaDoc Standards
+
 - **Public API**: Document all public classes, methods and fields
 - **Parameters**: @param for all method parameters
 - **Returns**: @return describing return value
@@ -41,6 +43,7 @@ The skill creates comprehensive documentation:
 - **Links**: Cross-references using @see and {@link}
 
 ### 2. Architecture Documentation
+
 - **System Overview**: High-level architecture diagram
 - **Component Descriptions**: Purpose and responsibilities
 - **Data Flow**: How data flows through components
@@ -48,6 +51,7 @@ The skill creates comprehensive documentation:
 - **Trade-offs**: Pros and cons of architectural choices
 
 ### 3. API Documentation
+
 - **Endpoint Descriptions**: What each endpoint does
 - **HTTP Methods**: GET, POST, PUT, DELETE usage
 - **Request/Response**: Example JSON payloads
@@ -56,6 +60,7 @@ The skill creates comprehensive documentation:
 - **Rate Limiting**: Throttling policies if applicable
 
 ### 4. Configuration Documentation
+
 - **Environment Variables**: Required and optional env vars
 - **Property Files**: Configuration properties
 - **Secret Management**: How to provide secrets
@@ -63,6 +68,7 @@ The skill creates comprehensive documentation:
 - **Examples**: Sample configuration files
 
 ### 5. Setup & Installation
+
 - **Prerequisites**: Required software and versions
 - **Installation Steps**: Step-by-step setup
 - **Configuration**: How to configure the application
@@ -72,6 +78,7 @@ The skill creates comprehensive documentation:
 ## Configuration
 
 **Swagger/OpenAPI Dependencies (pom.xml)**:
+
 ```xml
 <dependency>
     <groupId>org.springdoc</groupId>
@@ -81,6 +88,7 @@ The skill creates comprehensive documentation:
 ```
 
 **Maven JavaDoc Plugin**:
+
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -301,6 +309,7 @@ including creation, fulfillment and tracking.
 ## Data Flow
 
 ```
+
 1. Client sends POST /orders
 2. OrderController receives request
 3. OrderValidationService validates input
@@ -308,6 +317,7 @@ including creation, fulfillment and tracking.
 5. OrderRepository persists to database
 6. OrderEventPublisher sends events
 7. Response returned to client
+
 ```
 
 ## Technology Stack
@@ -386,6 +396,7 @@ mvn spring-boot:run
 mvn spring-boot:run -Dspring-boot.run.arguments=\
   --spring.datasource.url=jdbc:postgresql://localhost:5432/orders_db
 ```
+
 ```
 
 ## Best Practices
@@ -420,6 +431,7 @@ public User createUser(CreateUserRequest request) { }
 ```
 
 ### 4. Link Related Classes
+
 ```java
 /**
  * {@link UserService} for creating users
@@ -429,6 +441,7 @@ public User createUser(CreateUserRequest request) { }
 ```
 
 ### 5. Document Exceptions
+
 ```java
 /**
  * @throws UserAlreadyExistsException if email is already registered

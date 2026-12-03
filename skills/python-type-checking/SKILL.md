@@ -23,6 +23,7 @@ description: Add comprehensive type hints to Python code and configure mypy for 
 ```
 
 **Example**:
+
 ```
 /python-type-checking User service with complex data models
 ```
@@ -32,6 +33,7 @@ description: Add comprehensive type hints to Python code and configure mypy for 
 The skill provides comprehensive type hints and mypy configuration:
 
 ### 1. Type Hint Basics
+
 - **Function Signatures**: Input and return types
 - **Variables**: Type annotations for better clarity
 - **Collections**: List[T], Dict[K, V], Set[T], Tuple[T, ...]
@@ -39,36 +41,42 @@ The skill provides comprehensive type hints and mypy configuration:
 - **Union Types**: Union[T1, T2] or T1 | T2 (Python 3.12+)
 
 ### 2. Advanced Typing
+
 - **Generics**: TypeVar for generic functions and classes
 - **Protocols**: Structural subtyping for duck typing
 - **Literal**: Specific string or numeric values
 - **Type Aliases**: Named types for complex definitions
 
 ### 3. Mypy Configuration
+
 - **Strictness Levels**: From basic to very strict checking
 - **Per-Module Configuration**: Override globally
 - **Type Stubs**: .pyi files for untyped libraries
 - **Plugin System**: Custom type checking rules
 
 ### 4. Common Type Patterns
+
 - **Class Methods**: cls parameter typing
 - **Static Methods**: No self/cls
 - **Decorators**: Callable type annotations
 - **Context Managers**: __enter__ and __exit__ typing
 
 ### 5. Type Checking Workflow
+
 - **Static Analysis**: mypy without running code
 - **Type Inference**: mypy infers types when possible
 - **Error Reporting**: Clear error messages with locations
 - **Integration**: Pre-commit hooks and CI/CD
 
 ### 6. Migration Strategy
+
 - **Gradual Typing**: Start with important modules
 - **Type Stubs**: Use .pyi for external libraries
 - **Allowlist Untyped**: Mark modules as untyped initially
 - **Iterative Improvement**: Increase strictness over time
 
 ### 7. Runtime Type Checking
+
 - **Type Guards**: Custom type narrowing
 - **Pydantic**: Runtime validation with types
 - **dataclasses**: Type-aware data containers
@@ -77,6 +85,7 @@ The skill provides comprehensive type hints and mypy configuration:
 ## Configuration
 
 **pyproject.toml**:
+
 ```toml
 [tool.mypy]
 python_version = "3.12"
@@ -102,6 +111,7 @@ ignore_missing_imports = true
 ```
 
 **requirements-dev.txt**:
+
 ```
 mypy==1.7.1
 types-requests==2.31.0.10
@@ -111,6 +121,7 @@ pydantic==2.5.0
 ```
 
 **Makefile**:
+
 ```makefile
 type-check:
 	mypy src/
@@ -479,12 +490,14 @@ def calculate_total(items: list[ItemData]) -> float:
 ## Best Practices
 
 ### 1. Type Checking Strategy
+
 - Start with function signatures
 - Add types to critical data structures
 - Use strict mode for new code
 - Gradually migrate existing code
 
 ### 2. Dealing with Untyped Libraries
+
 ```python
 # Use type stubs (.pyi files) or ignore missing imports
 # In myproject/py.typed file (marker for PEP 561)
@@ -496,6 +509,7 @@ declare function: Callable[[int], str]
 ```
 
 ### 3. Common Type Patterns
+
 ```python
 # Optional values
 user: Optional[User] = get_user(1)
@@ -513,12 +527,14 @@ def instantiate(cls: type[T]) -> T:
 ```
 
 ### 4. Performance Considerations
+
 - Type hints have zero runtime overhead in Python
 - mypy analysis can be slow on large codebases
 - Use incremental mode for faster checks
 - Consider type checking in CI/CD, not every save
 
 ### 5. Documentation via Types
+
 ```python
 def fetch_users(
     skip: int = 0,
@@ -535,4 +551,3 @@ def fetch_users(
 - **`python-testing-strategy`**: Type-safe test fixtures
 - **`python-documentation`**: Types as inline documentation
 - **`cicd-pipeline-setup`**: Type checking in CI/CD pipeline
-

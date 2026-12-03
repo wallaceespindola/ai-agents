@@ -12,6 +12,7 @@ description: Compile Quarkus applications to GraalVM native images for sub-milli
 GraalVM native compilation transforms JVM applications into standalone native executables — no JVM required at runtime. Combined with Quarkus build-time processing, the result is containers that start in milliseconds and use a fraction of the memory of a standard JVM deployment.
 
 **What it does:**
+
 - Configures Quarkus for native image compilation
 - Handles reflection and serialization configuration
 - Sets up multi-stage Docker builds for native binaries
@@ -22,6 +23,7 @@ GraalVM native compilation transforms JVM applications into standalone native ex
 - Produces minimal container images (~50–100 MB)
 
 **Perfect for:**
+
 - Serverless functions (AWS Lambda, Azure Functions, Knative)
 - High-density Kubernetes deployments
 - Edge computing and constrained environments

@@ -12,6 +12,7 @@ description: Generate professional featured images and in-article visuals for te
 ## When to Use This Skill
 
 Use this skill when:
+
 - Creating featured/hero images for blog articles
 - Designing diagrams and flowcharts for articles
 - Making comparison graphics and infographics
@@ -26,6 +27,7 @@ Use this skill when:
 ### Featured Image Specifications
 
 #### Dimensions
+
 - **Primary**: 1024x768px (4:3 landscape aspect ratio)
 - **Format**: Landscape orientation for maximum visual impact
 - **Alternative**: Can be adapted for social sharing but primary use is 1024x768
@@ -46,12 +48,14 @@ Use this skill when:
 | JavaPro | 1200x630px proposed — editors control final art |
 
 #### File Format
+
 - **JPG**: Recommended for abstract/futuristic images (optimized compression)
 - **PNG**: For images with transparency (less common for abstract styles)
 - **WebP**: Modern format for additional compression if needed
 - **File size**: Maximum 3MB (typically 500KB-2MB after optimization)
 
 #### Quality Requirements
+
 - **Resolution**: 96 DPI minimum (1024x768 is standard)
 - **Color**: RGB mode, not CMYK (for web)
 - **Style**: Abstract and futuristic aesthetic
@@ -63,12 +67,14 @@ Use this skill when:
 ### Featured Image Design Approaches
 
 #### Approach 1: Abstract Futuristic Design (Figma) - RECOMMENDED
+
 **Tools**: Figma, Adobe XD, Sketch
 **Time**: 20-30 minutes per image
 **Cost**: Free tier (Figma) covers this; paid plans optional
 **Best for**: Professional, consistent abstract aesthetic
 
 **Abstract design elements:**
+
 - Geometric shapes (circles, triangles, grids, hexagons)
 - Gradient backgrounds (blues, purples, teals, magentas)
 - Layered depth effects (multiple transparent layers)
@@ -78,6 +84,7 @@ Use this skill when:
 - Particle effects or floating elements
 
 **Steps:**
+
 1. Create new 1024x768px project
 2. Add abstract gradient background (futuristic colors)
 3. Layer geometric shapes and patterns
@@ -87,6 +94,7 @@ Use this skill when:
 7. Optimize with TinyPNG if needed
 
 **Figma template approach:**
+
 - Create master template with abstract background system
 - Include layer library of shapes, gradients, patterns
 - Duplicate for each article
@@ -95,18 +103,21 @@ Use this skill when:
 - Export as JPG in seconds
 
 **When to add text:**
+
 - Algorithm or pattern topics: text helps context
 - Theoretical concepts: minimal text or none
 - Tool reviews: include text for clarity
 - Opinion pieces: text can be minimal
 
 #### Approach 2: Stock Photos + Abstract Overlay (Canva)
+
 **Tools**: Canva Pro, Adobe Express
 **Time**: 12-18 minutes per image
 **Cost**: Paid subscription (free tiers exist with limited assets)
 **Best for**: Blended futuristic + photographic aesthetic
 
 **Steps:**
+
 1. Open Canva (select 1024x768 custom size)
 2. Search for abstract/tech/futuristic stock images
 3. Add geometric elements or overlay patterns
@@ -115,6 +126,7 @@ Use this skill when:
 6. Export as JPG
 
 **Search terms:**
+
 - "abstract futuristic technology"
 - "digital transformation"
 - "abstract circuit board"
@@ -123,12 +135,14 @@ Use this skill when:
 - "cyber network"
 
 #### Approach 3: Generative AI Art
+
 **Tools**: Any current AI image generator (e.g. Midjourney, DALL-E, Stable Diffusion)
 **Time**: 5-10 minutes per image
 **Cost**: Free to paid subscription depending on tool; check current plans
 **Best for**: Unique, completely custom abstract visuals
 
 **Prompting tips for futuristic abstract:**
+
 - "Abstract futuristic landscape, geometric shapes, neon colors"
 - "Digital art, glowing circuits, dark background, cyan and magenta"
 - "Minimalist abstract, tech-inspired, gradient, 3D elements"
@@ -136,6 +150,7 @@ Use this skill when:
 - "Abstract technology visualization, holographic, futuristic"
 
 **Steps:**
+
 1. Write description/prompt for your article topic
 2. Generate image (iterate 2-3 times for best result)
 3. Upscale if needed
@@ -145,11 +160,13 @@ Use this skill when:
 **Note**: Disclose AI generation in article if using generative art
 
 #### Approach 4: Photography + Abstract Overlay
+
 **Tools**: Stock photos + Figma/Photoshop for overlay
 **Time**: 15-25 minutes
 **Best for**: Blending real-world photos with abstract elements
 
 **Steps:**
+
 1. Find relevant stock photo (Unsplash, Pexels)
 2. Import into Figma/Photoshop
 3. Add abstract geometric overlay (semi-transparent)
@@ -174,6 +191,7 @@ Use this skill when:
 | Lessons Learned | Concept visualization | Transformative patterns, light rays | Optional: key insight |
 
 **Abstract Design Inspiration:**
+
 - **Geometric**: Circles, hexagons, triangles layered with depth
 - **Gradient**: Futuristic color transitions (neon blues, magentas, teals)
 - **Network**: Connected nodes and lines suggesting systems
@@ -184,12 +202,14 @@ Use this skill when:
 ### Tools for Featured Images
 
 #### Free Options
+
 - **Figma**: Powerful design tool, free tier works for abstract designs
 - **Stable Diffusion** (local or web): Free AI image generation
 - **Unsplash/Pexels**: Free stock photos for overlays
 - **Pixlr**: Free online editor with abstract filters
 
 #### Paid Options (Recommended)
+
 - **Figma Pro** (subscription): Best for consistent abstract design templates
 - **Canva Pro** (subscription): Stock images + abstract overlays
 - **Midjourney** (subscription): Premium AI-generated abstract art
@@ -197,7 +217,9 @@ Use this skill when:
 - **Adobe Creative Cloud** (subscription): Full suite with abstract tools
 
 #### Recommended for Abstract Futuristic Style
+
 **Best value**: Figma (free tier covers most needs)
+
 - Create abstract design master templates
 - Reuse layers and components across articles
 - Precise control over abstract elements
@@ -206,12 +228,14 @@ Use this skill when:
 - Zero external dependencies
 
 **Best for uniqueness**: AI image generators (Midjourney or similar)
+
 - Fully custom abstract visuals per article
 - Fast generation (5-10 min per image)
 - Highly unique results
 - Requires iterative prompting
 
 **Best for speed**: Canva Pro (subscription)
+
 - Stock images with abstract overlays
 - 12-18 min per image
 - Good balance of quality and speed
@@ -220,6 +244,7 @@ Use this skill when:
 ### Featured Image Best Practices
 
 ✅ **Do:**
+
 - Use futuristic, abstract aesthetic (geometric shapes, gradients)
 - Include neon/tech color palette (blues, magentas, teals, purples)
 - Add text overlay ONLY if article context requires it
@@ -230,6 +255,7 @@ Use this skill when:
 - Ensure clean, professional abstract composition
 
 ❌ **Avoid:**
+
 - Busy, overly complex designs (keep minimalist)
 - Generic stock photos without transformation
 - Text that dominates the image (abstract is focal point)
@@ -245,12 +271,14 @@ Use this skill when:
 ### Image Types & Usage
 
 #### Type 1: Diagrams
+
 **Purpose**: Explain concepts, show architecture
 **Tools**: Draw.io, Lucidchart, Excalidraw, Figma
 **Size**: 800-1200px wide
 **Format**: PNG (for diagrams)
 
 **Examples:**
+
 - System architecture diagram
 - Flow diagram showing process
 - Comparison diagram (before/after)
@@ -258,24 +286,28 @@ Use this skill when:
 - Timeline diagram
 
 #### Type 2: Flowcharts
+
 **Purpose**: Show sequential steps or decision trees
 **Tools**: Draw.io, Mermaid, PlantUML, Figma
 **Size**: 600-1000px wide
 **Format**: PNG
 
 **Examples:**
+
 - Process flowchart
 - Decision tree
 - Algorithm visualization
 - User journey map
 
 #### Type 3: Screenshots
+
 **Purpose**: Show code, UI or actual tool usage
 **Tools**: Screenshot tool (built-in), CleanShot X (Mac), Snagit
 **Size**: 800-1200px wide
 **Format**: PNG (lossless for code/text)
 
 **Tips for code screenshots:**
+
 - Use readable font (14-16pt minimum)
 - Syntax highlighting enabled
 - Dark theme or high contrast
@@ -283,36 +315,42 @@ Use this skill when:
 - Add line numbers if explaining specific lines
 
 #### Type 4: Comparison Graphics
+
 **Purpose**: Show before/after or feature comparison
 **Tools**: Figma, Canva, Adobe Express
 **Size**: 800-1000px wide
 **Format**: PNG or JPG
 
 **Examples:**
+
 - Performance comparison graph
 - Code before/after
 - Visual comparison of two approaches
 - Features comparison table
 
 #### Type 5: Infographics
+
 **Purpose**: Visualize data, statistics or key points
 **Tools**: Figma, Canva, Infogram
 **Size**: 800-1200px wide
 **Format**: PNG or JPG
 
 **Examples:**
+
 - Statistics visualization
 - Step-by-step process
 - Key takeaways graphic
 - Timeline infographic
 
 #### Type 6: Photos
+
 **Purpose**: Show real-world context
 **Tools**: Camera, phone, screenshot
 **Size**: 800-1200px wide
 **Format**: JPG (optimized)
 
 **Examples:**
+
 - Office setup photo
 - Conference photo
 - Product photo
@@ -321,18 +359,21 @@ Use this skill when:
 ### In-Article Image Best Practices
 
 #### Placement
+
 - **First image**: After introduction (within first 300 words)
 - **Frequency**: One image per 500 words typically
 - **Spacing**: Not clustered; spread throughout
 - **Relevance**: Every image should clearly support text nearby
 
 #### Formatting
+
 - **Alt text**: Descriptive for accessibility and SEO
 - **Captions**: Include brief explanation
 - **Border/shadow**: Optional, adds visual polish
 - **Width**: 800-1000px (responsive design)
 
 #### Quality Standards
+
 - **Sharpness**: No pixelation or blur
 - **Contrast**: Easily visible on all devices
 - **Consistency**: Similar style across article
@@ -340,6 +381,7 @@ Use this skill when:
 - **File size**: 50-200KB (optimize before upload)
 
 #### Alt Text Examples
+
 ```
 ❌ Bad: "image1.png", "diagram"
 ✅ Good: "Spring Boot REST API request flow diagram showing client to controller to service layer"
@@ -350,18 +392,21 @@ Use this skill when:
 ### Image Optimization
 
 #### File Size Optimization
+
 - **TinyPNG.com**: Compress PNG/JPG (lossless)
 - **ImageOptim** (Mac): Drag and drop optimization
 - **Squoosh** (Google): Online compression with preview
 - **WebP conversion**: Smaller file size, modern browsers
 
 **Optimization impact:**
+
 - 2MB image → 300KB (TinyPNG)
 - Reduces page load time significantly
 - Better SEO (page speed factor)
 - Better mobile experience
 
 #### Responsive Images
+
 ```html
 <!-- Automatically scales on different devices -->
 <img src="image.png" alt="description"
@@ -384,6 +429,7 @@ Use this skill when:
 ## Image Generation Workflow
 
 ### Fast Workflow (12-15 min per image)
+
 1. Use Canva Pro (search "abstract futuristic") (5 min)
 2. Select abstract stock image (2 min)
 3. Add overlay patterns/shapes if needed (3 min)
@@ -393,6 +439,7 @@ Use this skill when:
 7. Upload to blog (1 min)
 
 ### Quality Workflow (20-30 min per image)
+
 1. Create custom design in Figma from template (12 min)
 2. Build abstract background with gradients/shapes (8 min)
 3. Add geometric elements and depth (5 min)
@@ -400,6 +447,7 @@ Use this skill when:
 5. Export as JPG (1024x768) and verify < 3MB (2 min)
 
 ### Premium Workflow with AI (8-12 min per image)
+
 1. Write detailed prompt for your AI image generator (3 min)
 2. Generate image (2-3 iterations) (3-5 min)
 3. Upscale and download (2 min)
@@ -407,6 +455,7 @@ Use this skill when:
 5. Optional: add text overlay in Figma (2 min)
 
 ### Diagram Workflow (20 min per diagram)
+
 1. Plan diagram structure (5 min)
 2. Create in Draw.io or Mermaid (10 min)
 3. Style and polish with abstract colors (3 min)
@@ -441,6 +490,7 @@ Use this skill when:
 ## Abstract & Futuristic Design Guidelines
 
 ### Color Palettes for Tech Articles
+
 - **Deep tech**: Navy blue, electric cyan, neon green (dark backgrounds)
 - **Forward-thinking**: Magenta, purple, teal (gradient backgrounds)
 - **System/architecture**: Cyan, blue, white (clean, minimal)
@@ -449,6 +499,7 @@ Use this skill when:
 - **AI/ML**: Purple, pink, electric blue (modern feel)
 
 ### Geometric Elements to Use
+
 - **Circles/Hexagons**: Nodes, connection points, organic tech
 - **Triangles**: Movement, energy, direction
 - **Grids**: Data, systems, structure
@@ -457,6 +508,7 @@ Use this skill when:
 - **Particles**: Dispersion, data, emergence
 
 ### Layering Technique
+
 1. **Base**: Solid color or gradient background
 2. **Primary layer**: Large geometric shapes (semi-transparent)
 3. **Secondary layer**: Smaller shapes, patterns, texture
@@ -464,6 +516,7 @@ Use this skill when:
 5. **Depth**: Blur or shadow effects for dimension
 
 ### When to Add Text (Decision Tree)
+
 - **Add text if**: Headline provides essential context
 - **Add text if**: Article title is component of visual
 - **Minimal text if**: Abstract beauty is the message
@@ -473,11 +526,13 @@ Use this skill when:
 ## Image Generation Timeline
 
 **Sustainable pace (1024x768, abstract futuristic style):**
+
 - **Fast articles** (1 image): 12-15 min
 - **Medium articles** (2-3 images): 30-45 min
 - **Deep dives** (3-5 images): 45-75 min
 
 **For one article per week:**
+
 - Allocate 30-60 min for featured image
 - Create Figma template once (reuse 20x)
 - After templates: ~15 min per image

@@ -23,6 +23,7 @@ description: Create comprehensive system design documentation including architec
 ```
 
 **Example**:
+
 ```
 /system-design-doc Real-time collaborative document editor with WebSocket
 ```
@@ -30,6 +31,7 @@ description: Create comprehensive system design documentation including architec
 ## How It Works
 
 ### 1. System Overview
+
 - High-level architecture diagram
 - System components and responsibilities
 - Technology stack rationale
@@ -37,6 +39,7 @@ description: Create comprehensive system design documentation including architec
 - Team structure alignment
 
 ### 2. Components & Services
+
 - Service responsibilities
 - Internal APIs and contracts
 - External dependencies
@@ -44,6 +47,7 @@ description: Create comprehensive system design documentation including architec
 - Technology choices rationale
 
 ### 3. Data Design
+
 - Entity relationships
 - Data storage strategy
 - Replication and backup
@@ -51,6 +55,7 @@ description: Create comprehensive system design documentation including architec
 - Migration strategy
 
 ### 4. API Design
+
 - REST endpoints or gRPC services
 - Request/response schemas
 - Error handling
@@ -58,6 +63,7 @@ description: Create comprehensive system design documentation including architec
 - Rate limiting and quotas
 
 ### 5. Infrastructure
+
 - Cloud provider or on-premise
 - Kubernetes deployment
 - Load balancing strategy
@@ -65,6 +71,7 @@ description: Create comprehensive system design documentation including architec
 - Disaster recovery
 
 ### 6. Non-Functional Requirements
+
 - Performance targets (latency, throughput)
 - Availability (SLA, uptime requirements)
 - Scalability limits
@@ -72,6 +79,7 @@ description: Create comprehensive system design documentation including architec
 - Compliance (GDPR, SOC2, etc.)
 
 ### 7. Operational Aspects
+
 - Monitoring and alerting
 - Log aggregation
 - Debugging and troubleshooting
@@ -150,6 +158,7 @@ Deliver push notifications to users across multiple channels (email, SMS, in-app
 
 ### High-Level Diagram
 ```
+
 ┌──────────────────────────────────────────────────────┐
 │                    API Gateway                        │
 └────────────┬─────────────────────────────┬────────────┘
@@ -176,6 +185,7 @@ Deliver push notifications to users across multiple channels (email, SMS, in-app
     ┌───▼──┐  ┌─▼────┐ ┌──▼────┐ ┌──▼────┐
     │Sendgrid│ │Twilio│ │Redis  │ │HTTP   │
     └────────┘ └──────┘ └───────┘ └───────┘
+
 ```
 
 ### Components
@@ -274,6 +284,7 @@ CREATE TABLE delivery_logs (
 ### POST /api/v1/notifications
 
 **Request**:
+
 ```json
 {
   "user_id": "123",
@@ -285,6 +296,7 @@ CREATE TABLE delivery_logs (
 ```
 
 **Response**:
+
 ```json
 {
   "notification_id": "ntf_xyz789",
@@ -294,6 +306,7 @@ CREATE TABLE delivery_logs (
 ```
 
 **Error Response**:
+
 ```json
 {
   "error": {
@@ -307,6 +320,7 @@ CREATE TABLE delivery_logs (
 ### GET /api/v1/notifications/:id/status
 
 **Response**:
+
 ```json
 {
   "notification_id": "ntf_xyz789",
@@ -373,15 +387,18 @@ spec:
 ### Scaling Strategy
 
 **API Service**
+
 - HPA: Scale 1-10 replicas based on CPU > 70%
 - Request rate: up to 10k req/s per replica
 
 **Workers**
+
 - Email Worker: 5-20 replicas (high latency, large batch)
 - SMS Worker: 2-10 replicas (medium latency)
 - In-App Worker: 3-15 replicas (low latency)
 
 **Database**
+
 - Read replicas for read-heavy queries
 - Connection pooling (PgBouncer)
 - Sharding for delivery_logs table
@@ -389,22 +406,26 @@ spec:
 ## 6. Non-Functional Requirements
 
 ### Performance
+
 - API response time: < 100ms (p99)
 - Notification delivery: < 5 seconds for in-app
 - Queue processing: < 1 minute backlog
 
 ### Availability
+
 - Target SLA: 99.9% (43 minutes downtime/month)
 - Multi-region deployment for disaster recovery
 - Health checks and auto-restart
 
 ### Security
+
 - API authentication via JWT tokens
 - TLS encryption for all communication
 - PII data masked in logs
 - Rate limiting: 1000 req/minute per user
 
 ### Compliance
+
 - GDPR: User data can be deleted on request
 - CCPA: Data retention policies
 - SOC 2: Audit logging and monitoring
@@ -412,35 +433,41 @@ spec:
 ## 7. Implementation Plan
 
 ### Phase 1 (Weeks 1-2): Foundation
+
 - [ ] Set up infrastructure (Kubernetes cluster)
 - [ ] Implement API Service core
 - [ ] Set up message queue
 - [ ] Database schema
 
 ### Phase 2 (Weeks 3-4): Workers
+
 - [ ] Email worker
 - [ ] SMS worker
 - [ ] In-app worker
 - [ ] Delivery tracking
 
 ### Phase 3 (Weeks 5-6): Features
+
 - [ ] User preferences
 - [ ] Batch processing
 - [ ] Retry mechanism
 - [ ] Status API
 
 ### Phase 4 (Weeks 7-8): Production
+
 - [ ] Load testing
 - [ ] Security audit
 - [ ] Documentation
 - [ ] Deployment and monitoring
 
 ### Timeline
+
 - Development: 8 weeks
 - Testing: 2 weeks
 - Production rollout: 1 week (gradual)
 
 ### Risk Mitigation
+
 - Risk: Queue fills up
   Mitigation: Auto-scaling workers, DLQ for failed messages
 
@@ -449,6 +476,7 @@ spec:
 
 - Risk: Database becomes bottleneck
   Mitigation: Read replicas, caching layer, sharding
+
 ```
 
 ## Best Practices

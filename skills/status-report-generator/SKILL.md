@@ -122,4 +122,3 @@ Core features on schedule. Dashboard implementation completed. One dependency de
 - **`project-plan-generator`**: Project planning
 - **`risk-assessment`**: Risk updates
 - **`sprint-planning`**: Sprint status
-

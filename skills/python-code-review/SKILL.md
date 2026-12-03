@@ -23,6 +23,7 @@ description: Review Python code for best practices, Pythonic patterns, performan
 ```
 
 **Example**:
+
 ```
 /python-code-review src/services/user_service.py
 ```
@@ -32,24 +33,28 @@ description: Review Python code for best practices, Pythonic patterns, performan
 The skill performs comprehensive Python code analysis:
 
 ### 1. PEP Compliance
+
 - **PEP 8**: Code style and naming conventions
 - **PEP 257**: Docstring conventions
 - **PEP 3107**: Function annotations
 - **PEP 484**: Type hints and type checking
 
 ### 2. Code Quality
+
 - **Readability**: Clear variable names, function length, cyclomatic complexity
 - **Maintainability**: DRY principle, code duplication, SOLID principles
 - **Pythonic Style**: Idiomatic Python patterns and conventions
 - **Import Organization**: Proper grouping with isort
 
 ### 3. Performance Analysis
+
 - **Algorithmic Complexity**: O(n) vs O(n²) analysis
 - **Memory Usage**: Unnecessary list copies, generators vs lists
 - **Async Patterns**: Proper use of async/await, event loop
 - **Database Queries**: N+1 problems, query optimization (SQLAlchemy)
 
 ### 4. Security Review
+
 - **Input Validation**: Proper validation of user input
 - **SQL Injection**: Safe SQL query construction
 - **Secrets Management**: No hardcoded credentials or API keys
@@ -57,6 +62,7 @@ The skill performs comprehensive Python code analysis:
 - **OWASP**: Common security vulnerabilities
 
 ### 5. Type Safety
+
 - **Type Hints**: Complete and accurate type annotations
 - **Optional Usage**: Proper handling of None values
 - **Generics**: Correct use of generic types
@@ -65,6 +71,7 @@ The skill performs comprehensive Python code analysis:
 ## Configuration
 
 **Code Quality Tools**:
+
 ```bash
 # Black: Code formatter
 black --line-length 88 src/
@@ -83,6 +90,7 @@ bandit -r src/
 ```
 
 **pyproject.toml Configuration**:
+
 ```toml
 [tool.black]
 line-length = 88

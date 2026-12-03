@@ -23,6 +23,7 @@ description: Review JavaScript and TypeScript code for best practices, performan
 ```
 
 **Example**:
+
 ```
 /javascript-code-review React component for user authentication
 ```
@@ -32,6 +33,7 @@ description: Review JavaScript and TypeScript code for best practices, performan
 The skill performs comprehensive code review with multiple dimensions:
 
 ### 1. Code Quality Dimensions
+
 - **Readability**: Clear variable names, function organization
 - **Maintainability**: Low coupling, high cohesion
 - **Consistency**: Follows project conventions
@@ -39,6 +41,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Testing**: Adequate test coverage
 
 ### 2. JavaScript Best Practices
+
 - **Modern Syntax**: ES6+, destructuring, arrow functions
 - **Error Handling**: Try-catch, proper error propagation
 - **Async Patterns**: Promise chains vs async/await
@@ -46,6 +49,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Function Design**: Single responsibility, DRY principle
 
 ### 3. TypeScript Specific
+
 - **Type Safety**: No any types, proper generics
 - **Inference**: Leverage type inference
 - **Assertions**: Avoid unnecessary type assertions
@@ -53,6 +57,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Declaration Files**: Proper .d.ts for modules
 
 ### 4. Performance Review
+
 - **Bundle Size**: Tree-shaking, code splitting
 - **Runtime Performance**: Unnecessary re-renders, loops
 - **Memory Management**: Circular references, event listener cleanup
@@ -60,6 +65,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Rendering**: React hooks optimization, memo usage
 
 ### 5. Security Review
+
 - **Input Validation**: Sanitize user input
 - **XSS Prevention**: Proper escaping, dangerouslySetInnerHTML
 - **CSRF Protection**: Token validation
@@ -67,6 +73,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Dependencies**: Check for vulnerable packages
 
 ### 6. React Specific
+
 - **Hooks**: Proper dependency arrays, custom hooks
 - **Components**: Pure components, prop drilling
 - **State Management**: Redux, Context API usage
@@ -74,6 +81,7 @@ The skill performs comprehensive code review with multiple dimensions:
 - **Effects**: Cleanup, dependencies
 
 ### 7. Testing & Documentation
+
 - **Test Coverage**: Adequate unit and integration tests
 - **Comments**: When and what to document
 - **JSDoc**: Proper type documentation
@@ -83,6 +91,7 @@ The skill performs comprehensive code review with multiple dimensions:
 ## Configuration
 
 **.eslintrc.json**:
+
 ```json
 {
   "extends": ["eslint:recommended", "next"],
@@ -99,6 +108,7 @@ The skill performs comprehensive code review with multiple dimensions:
 ```
 
 **tsconfig.json**:
+
 ```json
 {
   "compilerOptions": {
@@ -511,12 +521,14 @@ const validateEmail = (email: string): boolean => {
 ## Best Practices
 
 ### 1. Code Organization
+
 - Keep files under 300 lines
 - One primary export per file
 - Related code grouped together
 - Clear naming conventions
 
 ### 2. Variable Naming
+
 ```typescript
 // ❌ Bad
 const d = new Date();
@@ -530,12 +542,14 @@ const taxAmount = calculateTax(price);
 ```
 
 ### 3. Function Design
+
 - Single responsibility principle
 - Max 3 parameters (use objects for more)
 - Clear return types
 - Document complex logic
 
 ### 4. Comment Guidelines
+
 ```typescript
 // ✅ Good comment
 // Retry failed requests with exponential backoff
@@ -548,6 +562,7 @@ const maxRetries = 3;
 ```
 
 ### 5. Testing Strategy
+
 - Unit tests for business logic
 - Integration tests for API calls
 - Component tests for UI behavior
@@ -559,4 +574,3 @@ const maxRetries = 3;
 - **`frontend-performance`**: Performance optimization techniques
 - **`typescript-migration`**: TypeScript adoption strategy
 - **`javascript-documentation`**: JSDoc and type documentation
-

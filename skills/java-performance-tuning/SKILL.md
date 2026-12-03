@@ -23,6 +23,7 @@ description: Profile and optimize Java application performance, JVM tuning and r
 ```
 
 **Example**:
+
 ```
 /java-performance-tuning UserService.findAllUsers method is slow
 ```
@@ -32,18 +33,21 @@ description: Profile and optimize Java application performance, JVM tuning and r
 The skill performs comprehensive performance analysis:
 
 ### 1. Profiling Analysis
+
 - **CPU Profiling**: Identify hot methods consuming CPU
 - **Memory Profiling**: Detect memory leaks and excessive allocations
 - **Thread Analysis**: Monitor thread contention and blocking
 - **GC Analysis**: Analyze garbage collection pauses
 
 ### 2. JVM Tuning
+
 - **Heap Size**: Optimal heap allocation (-Xmx, -Xms)
 - **GC Selection**: Choose appropriate GC algorithm (G1GC, ZGC, Shenandoah)
 - **GC Tuning**: Tune young/old generation sizes
 - **JVM Flags**: Performance optimization flags
 
 ### 3. Code Optimization
+
 - **Algorithm Complexity**: O(n²) vs O(n) analysis
 - **Collection Usage**: ArrayList vs LinkedList trade-offs
 - **String Operations**: StringBuilder for concatenation
@@ -51,12 +55,14 @@ The skill performs comprehensive performance analysis:
 - **Caching**: Memoization and cache strategies
 
 ### 4. Database Optimization
+
 - **Query Analysis**: Identify N+1 queries and inefficient queries
 - **Indexing**: Add missing indexes, analyze index usage
 - **Connection Pooling**: Optimize connection pool size
 - **Batch Processing**: Batch inserts/updates
 
 ### 5. Concurrency Optimization
+
 - **Locking**: Identify contention points, reduce lock scope
 - **Thread Pools**: Tune thread pool sizes for workload
 - **Async Processing**: Use async/await for I/O operations
@@ -65,6 +71,7 @@ The skill performs comprehensive performance analysis:
 ## Configuration
 
 **JVM Options for Production**:
+
 ```bash
 # Heap sizing (for 8GB server)
 -Xms4G -Xmx4G
@@ -241,6 +248,7 @@ private final LoadingCache<String, UserData> cache = CacheBuilder.newBuilder()
 ## Best Practices
 
 ### 1. Object Pooling
+
 ```java
 // Reuse expensive objects instead of creating new ones
 private final Queue<ByteBuffer> bufferPool = new LinkedList<>();
@@ -260,6 +268,7 @@ public void releaseBuffer(ByteBuffer buffer) {
 ```
 
 ### 2. Lazy Initialization
+
 ```java
 // Delay expensive object creation
 private volatile ExpensiveObject instance;
@@ -279,6 +288,7 @@ public ExpensiveObject getInstance() {
 ```
 
 ### 3. Batch Processing
+
 ```java
 // Process in batches to reduce memory and improve throughput
 public void processLargeDataset(Stream<Record> records) {

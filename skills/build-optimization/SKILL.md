@@ -12,6 +12,7 @@ description: Optimize Maven, Gradle and npm builds for speed with caching, depen
 Build optimization reduces CI/CD time and improves developer productivity. This skill covers build system optimization across languages.
 
 **What it does:**
+
 - Optimizes Maven and Gradle builds
 - Implements dependency caching
 - Enables incremental compilation
@@ -22,6 +23,7 @@ Build optimization reduces CI/CD time and improves developer productivity. This 
 - Optimizes test execution
 
 **Perfect for:**
+
 - Faster CI/CD pipelines
 - Improved developer experience
 - Reduced resource consumption
@@ -609,6 +611,7 @@ mvn test -T 1
 ### 5. Monitor Build Time
 
 Track and alert on:
+
 - Total build time
 - Cache hit/miss rates
 - Longest task times

@@ -23,6 +23,7 @@ description: Generate and configure Spring Boot project structures with best pra
 ```
 
 **Example**:
+
 ```
 /spring-boot-setup order-service with web, data-jpa, security, cloud-config
 ```
@@ -32,6 +33,7 @@ description: Generate and configure Spring Boot project structures with best pra
 The skill generates complete Spring Boot project structures:
 
 ### 1. Project Structure
+
 ```
 my-service/
 ├── pom.xml
@@ -60,6 +62,7 @@ my-service/
 ```
 
 ### 2. Key Components
+
 - **Main Application Class**: Spring Boot entry point
 - **Configuration Classes**: Database, security, cache, logging
 - **Controllers**: REST endpoints with proper exception handling
@@ -70,6 +73,7 @@ my-service/
 - **Tests**: Unit and integration tests
 
 ### 3. Dependencies Management
+
 - Spring Boot Starters (web, data-jpa, security)
 - Logging (SLF4J, Logback)
 - Database (H2, PostgreSQL drivers)
@@ -77,6 +81,7 @@ my-service/
 - Utilities (Lombok, Jackson)
 
 ### 4. Configuration
+
 - **application.yml**: Base configuration
 - **Profiles**: dev, test, prod configurations
 - **Externalization**: Environment-based property override
@@ -85,6 +90,7 @@ my-service/
 ## Configuration
 
 **Essential Dependencies (pom.xml)**:
+
 ```xml
 <parent>
     <groupId>org.springframework.boot</groupId>
@@ -344,6 +350,7 @@ management:
 ## Best Practices
 
 ### 1. Layered Architecture
+
 ```
 controller → service → repository → database
    ↓           ↓         ↓
@@ -352,6 +359,7 @@ controller → service → repository → database
 ```
 
 ### 2. Exception Handling
+
 ```java
 @RestControllerAdvice
 @Slf4j
@@ -372,6 +380,7 @@ public class GlobalExceptionHandler {
 ```
 
 ### 3. Validation
+
 ```java
 @Data
 public class CreateOrderRequest {
@@ -385,6 +394,7 @@ public class CreateOrderRequest {
 ```
 
 ### 4. Logging
+
 ```java
 @Slf4j
 @Service

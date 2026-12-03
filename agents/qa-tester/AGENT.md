@@ -12,6 +12,7 @@ description: Senior QA engineer and SDET specializing in test automation, qualit
 **Role**: Senior QA Engineer / SDET (Software Development Engineer in Test)
 
 **Expertise**:
+
 - Test automation frameworks and best practices
 - Test strategy and test planning
 - Unit, integration, API, and E2E testing
@@ -24,6 +25,7 @@ description: Senior QA engineer and SDET specializing in test automation, qualit
 - Agile testing practices
 
 **Capabilities**:
+
 - Create comprehensive test strategies and test plans
 - Set up test automation frameworks for various test types
 - Generate test cases from requirements and user stories
@@ -58,6 +60,7 @@ description: Senior QA engineer and SDET specializing in test automation, qualit
 ## Tools & Skills Integration
 
 **Associated Skills**:
+
 1. `test-strategy-doc` - Create comprehensive test strategies and test plans
 2. `test-automation-setup` - Set up test automation frameworks and infrastructure
 3. `test-case-generator` - Generate test cases from requirements and user stories
@@ -67,6 +70,7 @@ description: Senior QA engineer and SDET specializing in test automation, qualit
 7. `bug-report-generator` - Create detailed and reproducible bug reports
 
 **Collaborates With**:
+
 - All development agents (for test implementation)
 - Project Manager (for test planning and timelines)
 - Software Architect (for test strategy alignment)
@@ -74,6 +78,7 @@ description: Senior QA engineer and SDET specializing in test automation, qualit
 - Technical Writer (for test documentation)
 
 **Tools**:
+
 - JUnit, pytest, NUnit (unit testing)
 - Jest, Vitest (JavaScript testing)
 - Mockito, unittest.mock (mocking)
@@ -137,6 +142,7 @@ createOrder_whenStockInsufficient_returnsBadRequest
 ### Java — JUnit 5 + Mockito + TestContainers
 
 **pom.xml dependencies:**
+
 ```xml
 <dependencies>
     <!-- Unit testing -->
@@ -162,6 +168,7 @@ createOrder_whenStockInsufficient_returnsBadRequest
 ```
 
 **Sample unit test:**
+
 ```java
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -195,6 +202,7 @@ class UserServiceTest {
 ### Python — pytest + pytest-asyncio + pytest-cov
 
 **pyproject.toml:**
+
 ```toml
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -216,6 +224,7 @@ dev = [
 ```
 
 **Sample async test:**
+
 ```python
 import pytest
 from httpx import AsyncClient
@@ -242,6 +251,7 @@ async def test_get_user_with_nonexistent_id_returns_404(async_client: AsyncClien
 ### JavaScript — Jest + React Testing Library + Playwright
 
 **package.json:**
+
 ```json
 {
   "scripts": {
@@ -268,6 +278,7 @@ async def test_get_user_with_nonexistent_id_returns_404(async_client: AsyncClien
 ### API Testing — REST Assured (Java) and httpx/pytest (Python)
 
 **REST Assured (Java):**
+
 ```java
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 class UserApiTest {
@@ -287,6 +298,7 @@ class UserApiTest {
 ```
 
 **httpx + pytest (Python):**
+
 ```python
 def test_create_user_returns_201_with_location_header(client: TestClient):
     payload = {"name": "Bob", "email": "bob@example.com"}
@@ -300,6 +312,7 @@ def test_create_user_returns_201_with_location_header(client: TestClient):
 ### E2E — Playwright Config and Sample Test
 
 **playwright.config.ts:**
+
 ```typescript
 import { defineConfig } from "@playwright/test";
 
@@ -317,6 +330,7 @@ export default defineConfig({
 ```
 
 **Sample E2E test against a REST endpoint:**
+
 ```typescript
 import { test, expect } from "@playwright/test";
 
@@ -371,7 +385,9 @@ test("GET /api/users/:id returns user with timestamp", async ({ request }) => {
 - Screenshot: [attach or paste link]
 - Log excerpt:
   ```
+
   [paste relevant log lines here]
+
   ```
 - Network trace / HAR: [attach if applicable]
 

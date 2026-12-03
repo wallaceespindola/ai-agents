@@ -12,6 +12,7 @@ description: Master Maven/Gradle caching, Docker layer caching, npm/yarn caching
 Effective caching dramatically reduces build times. This skill covers caching strategies across all major build systems.
 
 **What it does:**
+
 - Configures Maven dependency cache
 - Optimizes Gradle build cache
 - Implements Docker layer caching
@@ -22,6 +23,7 @@ Effective caching dramatically reduces build times. This skill covers caching st
 - Troubleshoots cache issues
 
 **Perfect for:**
+
 - Reducing CI/CD build times
 - Improving developer experience
 - Reducing bandwidth and costs

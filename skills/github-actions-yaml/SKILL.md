@@ -12,6 +12,7 @@ description: Master GitHub Actions YAML syntax, custom actions, reusable workflo
 GitHub Actions YAML syntax defines workflow automation. This skill covers syntax, expressions, custom actions and advanced patterns.
 
 **What it does:**
+
 - Implements GitHub Actions YAML syntax
 - Creates custom composite actions
 - Develops reusable workflows
@@ -22,6 +23,7 @@ GitHub Actions YAML syntax defines workflow automation. This skill covers syntax
 - Creates comprehensive CI/CD workflows
 
 **Perfect for:**
+
 - CI/CD pipeline automation
 - Custom workflow actions
 - Reusable workflow libraries

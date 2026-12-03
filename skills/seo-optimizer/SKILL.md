@@ -10,12 +10,14 @@ description: Optimize technical articles for search visibility and discoverabili
 **NEVER invent or fabricate statistics, percentages, survey results or numerical claims in SEO-optimized content.**
 
 ✅ **DO:**
+
 - Cite credible sources with links (e.g., "According to Google's latest Core Web Vitals report [link]...")
 - Use your own analytics data if you have it (e.g., "My article ranked #1 and received 10,000 visits...")
 - Omit statistics entirely if you don't have verifiable data
 - Use qualitative statements instead (e.g., "Many articles rank better with..." instead of "80% of articles rank better with...")
 
 ❌ **DON'T:**
+
 - Make up percentages or statistics about SEO effectiveness
 - Use vague attributions like "SEO experts say..." without citing actual experts
 - Estimate statistics without clearly stating they are estimates
@@ -26,6 +28,7 @@ description: Optimize technical articles for search visibility and discoverabili
 ## When to Use This Skill
 
 Use this skill when:
+
 - Optimizing article titles and headlines for search
 - Improving long-term discoverability of technical content
 - Conducting keyword research for article topics
@@ -48,24 +51,28 @@ Use this skill when:
 ### Search Intent Types
 
 #### Informational Intent
+
 - User wants to understand a concept
 - **Examples**: "How does Docker work," "What are microservices"
 - **Article approach**: Tutorial, explanation, deep-dive
 - **Keywords**: How-to, tutorial, guide, explanation
 
 #### How-To Intent
+
 - User wants to accomplish a specific task
 - **Examples**: "How to set up Spring Boot project," "Create React app tutorial"
 - **Article approach**: Step-by-step, hands-on, working code
 - **Keywords**: How to [action], setup, configure, build
 
 #### Problem-Solution Intent
+
 - User has a specific problem they need to solve
 - **Examples**: "How to fix N+1 query problem," "Debug async JavaScript"
 - **Article approach**: Problem identification, solution, alternatives
 - **Keywords**: Fix, solve, debug, resolve [problem]
 
 #### Comparative Intent
+
 - User wants to choose between options
 - **Examples**: "React vs Vue vs Svelte," "Python vs Java for data science"
 - **Article approach**: Comparison matrix, use cases, pros/cons
@@ -74,6 +81,7 @@ Use this skill when:
 ### Keyword Research for Technical Content
 
 #### Tools
+
 - **Free**: Google Trends, Google Search Console, Ubersuggest Free
 - **Paid**: Ahrefs, SEMrush, Moz, KW Finder
 - **Built-in**: Medium Analytics, Dev.to Analytics (limited)
@@ -111,17 +119,20 @@ Use this skill when:
 **Topic: Python Async/Await Tutorial**
 
 Primary keyword: "python async await tutorial"
+
 - Monthly searches: ~2,000
 - Difficulty: Medium
 - Intent: How-to, learning
 
 Secondary keywords:
+
 - "asyncio python"
 - "python async tutorial"
 - "how to use async in python"
 - "async programming python"
 
 Long-tail keywords:
+
 - "python async await beginners"
 - "understanding async await python"
 - "asyncio vs threading python"
@@ -129,6 +140,7 @@ Long-tail keywords:
 ### Optimizing Article Structure for SEO
 
 #### URL Structure
+
 - **Good**: `/posts/python-async-await-tutorial/`
 - **Good**: `/blog/how-to-use-async-in-python/`
 - **Avoid**: `/posts/p123/`, `/blog/?id=5`
@@ -136,23 +148,27 @@ Long-tail keywords:
 - **Readability**: Use hyphens, lowercase, meaningful words
 
 #### Title Tag (SEO Title)
+
 - **Length**: 50-60 characters
 - **Format**: `[Primary Keyword] - [Value Proposition]`
 - **Placement**: Front-load keyword
 - **Include**: Brand/site name if space permits
 
 **Examples:**
+
 - "Python Async/Await Tutorial: Complete Guide to Async Programming"
 - "How to Use Java Records to Reduce Boilerplate Code"
 - "Spring Boot Performance: 10 Optimization Techniques"
 
 #### Meta Description
+
 - **Length**: 150-160 characters
 - **Content**: Summary + value promise
 - **Include**: Primary keyword (natural)
 - **Call-to-action**: Optional, helpful
 
 **Examples:**
+
 - "Learn Python async/await with practical examples. Complete guide covering asyncio, coroutines and how to handle concurrent operations. Includes working code samples."
 
 - "Discover 10 proven techniques to optimize Spring Boot applications for production. Reduce load times, improve database performance and enhance scalability."
@@ -160,17 +176,20 @@ Long-tail keywords:
 #### Header Structure (H1, H2, H3)
 
 **Pattern:**
+
 - **One H1** (page title/headline)
 - **3-5 H2** (main sections)
 - **Multiple H3** (subsections under H2)
 - **H4+**: Use sparingly, only if necessary
 
 **SEO benefit:**
+
 - Search engines understand page hierarchy
 - H2 tags act as section keywords
 - Clear structure improves ranking
 
 **Example structure:**
+
 ```
 H1: Python Async/Await Tutorial: Complete Guide
   H2: What Is Async Programming?
@@ -189,6 +208,7 @@ H1: Python Async/Await Tutorial: Complete Guide
 #### Keyword Placement
 
 **Primary keyword placement (natural distribution):**
+
 - Title/headline: Yes (required)
 - First 100 words: Yes (signals relevance)
 - H2 headers: 1-2 times (in relevant section titles)
@@ -196,12 +216,14 @@ H1: Python Async/Await Tutorial: Complete Guide
 - Last 100 words: Optional (conclusion mention)
 
 **Avoid:**
+
 - Keyword stuffing (unnaturally repeating keyword)
 - Forcing keyword in places it doesn't fit
 - Using keyword in H1 if it feels forced
 - Counting keyword occurrences — write for the reader; density metrics and the meta keywords tag are obsolete
 
 **E-E-A-T (Experience, Expertise, Authoritativeness, Trust):**
+
 - Show first-hand experience ("I ran this in production...") — it differentiates from generated content
 - Clear author byline and bio; cite sources for claims
 - Accurate, tested code is itself a trust signal
@@ -209,12 +231,14 @@ H1: Python Async/Await Tutorial: Complete Guide
 #### Internal Linking Strategy
 
 **Benefits:**
+
 - Shows relationships between articles
 - Distributes authority across site
 - Helps search engines crawl related content
 - Improves user navigation and time on site
 
 **Best practices:**
+
 - **Link naturally**: Only link when semantically relevant
 - **Anchor text**: Use descriptive text (not "click here")
 - **Quantity**: 2-5 internal links per article
@@ -235,18 +259,21 @@ H1: Python Async/Await Tutorial: Complete Guide
 ### Technical SEO Considerations
 
 #### Page Speed
+
 - **Tools**: Google PageSpeed Insights, GTmetrix
 - **Factors**: Image optimization, code minification, caching
 - **Mobile**: Ensure fast loading on mobile devices
 - **Impact**: Page speed affects ranking, especially mobile search
 
 #### Mobile Friendliness
+
 - **Responsive design**: Works on all screen sizes
 - **Touch-friendly**: Buttons/links easily tappable
 - **Font size**: Readable without zooming
 - **Testing**: Use Google Mobile-Friendly Test
 
 #### Core Web Vitals
+
 - **LCP** (Largest Contentful Paint): < 2.5 seconds
 - **INP** (Interaction to Next Paint, replaced FID): < 200 milliseconds
 - **CLS** (Cumulative Layout Shift): < 0.1
@@ -254,6 +281,7 @@ H1: Python Async/Await Tutorial: Complete Guide
 - **Monitor**: Google Search Console
 
 #### Schema Markup (Structured Data)
+
 - **ArticleSchema**: Mark articles with schema
 - **AuthorSchema**: Include author information
 - **BreadcrumbSchema**: Navigation hierarchy
@@ -262,6 +290,7 @@ H1: Python Async/Await Tutorial: Complete Guide
 - **Benefit**: Rich snippets in search results
 
 **Example ArticleSchema:**
+
 ```json
 {
   "@context": "https://schema.org",
@@ -292,12 +321,14 @@ discovery channel for technical articles. The same qualities that help tradition
 ### Building Authority & Topical Clusters
 
 #### Topic Cluster Strategy
+
 - **Pillar content**: Comprehensive guide on main topic (3000+ words)
 - **Cluster content**: Detailed articles on related subtopics (2000+ words)
 - **Internal linking**: Link from clusters back to pillar
 - **Benefit**: Establishes authority on topic, improves rankings
 
 **Example cluster (Spring Boot):**
+
 - Pillar: "Complete Spring Boot Guide"
   - Cluster: "Spring Boot Security"
   - Cluster: "Spring Boot Database Configuration"
@@ -305,6 +336,7 @@ discovery channel for technical articles. The same qualities that help tradition
   - Cluster: "Spring Boot Deployment"
 
 #### Building Backlinks
+
 - **Guest posts**: Write for other technical blogs
 - **Interviews**: Be interviewed on podcasts, blogs
 - **Original research**: Share data others cite
@@ -315,6 +347,7 @@ discovery channel for technical articles. The same qualities that help tradition
 ### Platform-Specific SEO Considerations
 
 #### Medium
+
 - **Medium's SEO strength**: Strong domain authority
 - **Canonical URLs**: Specify if syndicating elsewhere
 - **Titles**: Use compelling titles, Medium shows in search
@@ -322,6 +355,7 @@ discovery channel for technical articles. The same qualities that help tradition
 - **Time published**: Newer articles get boost initially
 
 #### Dev.to
+
 - **SEO friendly**: Good technical implementation
 - **Front matter**: Title, description, tags matter
 - **Series**: Links boost each post in series
@@ -329,17 +363,20 @@ discovery channel for technical articles. The same qualities that help tradition
 - **Canonical**: Support for external canonical URLs
 
 #### LinkedIn
+
 - **Limited indexing**: LinkedIn content less searchable
 - **Social reach**: More important than SEO
 - **Profile backlinks**: Your profile ranks, links to articles
 - **Hashtags**: Increase visibility, not traditional SEO
 
 #### Substack
+
 - **Newsletter focus**: Less emphasis on SEO
 - **Archive SEO**: Archives sometimes indexed by Google
 - **Website**: Substack sites can rank for email content
 
 #### JavaPro Magazine
+
 - **Publication authority**: Strong domain authority
 - **Professional SEO**: Publication handles optimization
 - **Guest SEO**: Your author bio helps visibility
@@ -347,6 +384,7 @@ discovery channel for technical articles. The same qualities that help tradition
 ### Monitoring & Iteration
 
 #### Tracking Tools
+
 - **Google Search Console**: Official search data
 - **Google Analytics**: Traffic sources and behavior
 - **Medium Analytics**: Built-in metrics
@@ -354,6 +392,7 @@ discovery channel for technical articles. The same qualities that help tradition
 - **Rank tracking**: SEMrush, Ahrefs, local rank trackers
 
 #### Key Metrics to Monitor
+
 - **Impressions**: How often appears in search results
 - **Click-through rate**: % of impressions clicked
 - **Average position**: Current rank for keywords
@@ -362,6 +401,7 @@ discovery channel for technical articles. The same qualities that help tradition
 - **Time on page**: Engagement indicator
 
 #### Optimization Process
+
 1. **Identify underperforming articles**: Low impressions or CTR
 2. **Analyze**: What keywords should they rank for?
 3. **Improve**: Better title, description, content

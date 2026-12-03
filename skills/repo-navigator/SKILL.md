@@ -59,6 +59,7 @@ Each project has different setup requirements:
 ## Help the User
 
 When navigating:
+
 - Always check which repo they're currently working in
 - Suggest relevant make commands from that repo's Makefile
 - Don't mix patterns between repos (e.g., don't suggest pnpm for hiddenbeer)

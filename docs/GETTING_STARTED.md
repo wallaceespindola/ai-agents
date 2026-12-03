@@ -9,6 +9,7 @@ Welcome! This guide will get you from zero to publishing your first article with
 ## What You Have
 
 A complete system with:
+
 - **1 Main Agent** - Senior Technical Software Writer
 - **21 Skills** - Language-specific, platform-specific, visual, architecture, and supporting skills
 - **3 Coder Skills** - Generate complete Java, Python, and JavaScript projects
@@ -28,6 +29,7 @@ nano .env
 ```
 
 Fill in at minimum:
+
 ```env
 AUTHOR_NAME=Wallace Espindola
 AUTHOR_EMAIL=your.email@example.com
@@ -125,6 +127,7 @@ Choose your platform and use the relevant formatter skill to optimize for that p
 1. **Write article** explaining the concept
 
 2. **Request code generation**:
+
    ```
    Generate Java code for my article "Spring Boot REST API Best Practices"
    Include: REST controller, service layer, tests, README
@@ -175,11 +178,13 @@ Each has expertise skills with best practices and patterns.
 ## 21 Skills Available
 
 ### Language Skills (3)
+
 - java-content
 - python-content
 - javascript-content
 
 ### Platform Skills (10)
+
 - linkedin-pulse-formatter
 - medium-optimizer
 - devto-formatter
@@ -192,11 +197,13 @@ Each has expertise skills with best practices and patterns.
 - sr-tech-blog
 
 ### Coder Skills (3)
+
 - java-coder ← Generates complete Maven/Spring Boot projects
 - python-coder ← Generates complete FastAPI projects
 - javascript-coder ← Generates complete React/Node.js projects
 
 ### Supporting (7)
+
 - architecture-design
 - image-generator-blog
 - diagram-mermaid
@@ -216,6 +223,7 @@ Each has expertise skills with best practices and patterns.
 ### Q: Can I publish the same article to multiple platforms?
 
 **A**: Yes! Write once, adapt for multiple platforms:
+
 1. Write master article in `sr-tech-blog`
 2. Export as markdown with `markdown-formatter`
 3. Adapt for each platform:
@@ -227,6 +235,7 @@ Each has expertise skills with best practices and patterns.
 ### Q: How do I customize article sign-offs?
 
 **A**: See `docs/ARTICLE_SIGNOFF.md` for platform-specific variations:
+
 - Standard: GitHub, LinkedIn, Speaker Deck
 - With newsletter: Adds Substack link
 - All platforms: Links to all your profiles
@@ -239,6 +248,7 @@ Each has expertise skills with best practices and patterns.
 ### Q: What's the humanization standard?
 
 **A**: All content is written to sound genuinely human, not AI-generated:
+
 - Conversational tone
 - 8th-10th grade reading level
 - No Oxford commas
@@ -265,18 +275,21 @@ See `docs/HUMANIZATION_GUIDE.md` for details.
 ## Documentation Structure
 
 **Essential Reading**:
+
 - `docs/CONFIGURATION.md` - Set up your .env file
 - `docs/HUMANIZATION_GUIDE.md` - Writing standards
 - `docs/ARTICLE_TEMPLATE.md` - Article template
 - `docs/ARTICLE_SIGNOFF.md` - Sign-off options
 
 **Reference Guides**:
+
 - `docs/guides/COMPLETE_SYSTEM.md` - Full system overview
 - `docs/guides/SYSTEM_MAP.md` - Architecture and relationships
 - `docs/guides/SKILLS_INDEX.md` - Detailed skill descriptions
 - `docs/PLATFORM_STYLES.md` - Platform-specific style guides
 
 **In Your Project**:
+
 - `agents/article-writer/AGENT.md` - Agent profile
 - `skills/[skill-name]/SKILL.md` - Detailed skill documentation
 
@@ -285,32 +298,38 @@ See `docs/HUMANIZATION_GUIDE.md` for details.
 ## Key Features
 
 ✨ **Humanization Standards**
+
 - Conversational, human-written tone
 - No AI-written phrases
 - 8th-10th grade reading level
 
 🔐 **Secure Configuration**
+
 - Personal data in local `.env` only
 - Never committed to git
 - All URLs pre-filled from your profiles
 
 📝 **Complete Templates**
+
 - Article template with your sign-off
 - Platform-specific variations
 - Ready-to-copy starting points
 
 💻 **Code Generation**
+
 - Complete Java projects with Maven
 - Complete Python projects with Poetry
 - Complete JavaScript projects with TypeScript
 - All with tests and documentation
 
 🎨 **Visual Content**
+
 - Image generation specs (1024x768, 3MB max, abstract futuristic)
 - Mermaid diagrams (simple, Git-friendly)
 - PlantUML diagrams (complex, enterprise-grade)
 
 🔗 **Multi-Platform**
+
 - Write once, publish to 8 platforms
 - Platform-specific optimizations
 - Automatic link to all your profiles

@@ -98,4 +98,3 @@ export default function () {
 - **`scalability-analysis`**: Identify limits
 - **`system-design-doc`**: Performance requirements
 - **`cicd-pipeline-setup`**: Automated perf tests
-

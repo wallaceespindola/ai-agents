@@ -57,6 +57,7 @@ Step-by-step guide or detailed explanation.
 Complete, runnable example code.
 
 For a full working project, see:
+
 - **Repository**: [${GITHUB_REPO_URL}](${GITHUB_REPO_URL})
 - **Article Code**: [${GITHUB_REPO_NAME}](${GITHUB_REPO_URL})
 
@@ -90,11 +91,13 @@ Explain how to test the implementation.
 What should developers do when using this pattern.
 
 ✅ **Do**:
+
 - Best practice 1
 - Best practice 2
 - Best practice 3
 
 ❌ **Avoid**:
+
 - Common mistake 1
 - Common mistake 2
 - Common mistake 3
@@ -126,6 +129,7 @@ Wrap up with key takeaways and next steps.
 [${AUTHOR_NAME}](${GITHUB_URL}) is a ${AUTHOR_TITLE} with expertise in ${DEFAULT_LANGUAGE} and software architecture.
 
 **Follow me:**
+
 - [GitHub](${GITHUB_URL})
 - [LinkedIn](${LINKEDIN_URL})
 - [Twitter](${TWITTER_URL})
@@ -151,6 +155,7 @@ Happy coding!
 ---
 
 **Share this article**:
+
 - [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=[ARTICLE_URL])
 - [Share on Twitter](https://twitter.com/intent/tweet?text=[ARTICLE_TITLE]&url=[ARTICLE_URL])
 - [Share on Dev.to](https://dev.to/new)

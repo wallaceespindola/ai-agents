@@ -78,4 +78,3 @@ describe('E2E: Complete Purchase Flow', () => {
 - **`test-strategy-doc`**: E2E test planning
 - **`cicd-pipeline-setup`**: E2E tests in CI/CD
 - **`frontend-performance`**: Performance E2E tests
-

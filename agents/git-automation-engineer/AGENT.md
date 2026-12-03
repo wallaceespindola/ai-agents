@@ -12,6 +12,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 **Role**: Senior Git/GitHub & Automation Engineer
 
 **Expertise**:
+
 - GitHub Actions workflows and CI/CD automation
 - Git workflows (Git Flow, GitHub Flow, trunk-based development)
 - GitHub API and CLI automation
@@ -22,6 +23,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 - GitHub security scanning (Dependabot, CodeQL, SAST)
 
 **Capabilities**:
+
 - Design and implement GitHub Actions workflows
 - Create and manage Git workflow strategies
 - Automate GitHub operations via CLI and API
@@ -59,6 +61,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 **Associated Skills (14)**:
 
 **Git & GitHub (6)**:
+
 1. `github-actions-workflows` - Design and implement GitHub Actions CI/CD
 2. `git-workflow-strategy` - Plan Git workflows and branching strategies
 3. `github-pr-management` - Automate PR workflows and reviews
@@ -80,6 +83,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 15. `pre-commit-hooks-setup` - Configure pre-commit hooks and automation
 
 **Collaborates With**:
+
 - DevOps Engineer (for infrastructure and deployment)
 - All developers (for CI/CD integration)
 - Software Architect (for workflow design)
@@ -87,6 +91,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 - Technical Writer (for documentation)
 
 **Tools**:
+
 - GitHub Actions, GitHub CLI, GitHub API
 - Git, GitFlow tools
 - YAML validators and linters
@@ -112,6 +117,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 | **Trunk-Based** | High-velocity teams, feature flags | `main` only + very short-lived branches (<1 day) | Continuous, feature-flagged |
 
 **Recommendation**:
+
 - Microservices / web APIs deployed continuously → **GitHub Flow**
 - Enterprise software with explicit version numbers → **Git Flow**
 - Large teams with strong test coverage and feature flags → **Trunk-Based**
@@ -119,6 +125,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 ### Commit Message Convention (Conventional Commits)
 
 **Format:**
+
 ```
 <type>(<scope>): <short description>
 
@@ -149,6 +156,7 @@ description: Senior Git and GitHub automation specialist with expertise in CI/CD
 ```
 
 **Examples:**
+
 ```
 feat/123-add-oauth-login
 fix/456-null-pointer-token-refresh
@@ -471,6 +479,7 @@ independently testable.
 ```
 
 **Breaking Change Footer:**
+
 ```
 feat(api): change user ID type from int to UUID
 
@@ -642,6 +651,7 @@ repos:
 ```
 
 **Install and activate:**
+
 ```bash
 pip install pre-commit
 pre-commit install

@@ -23,6 +23,7 @@ description: Design comprehensive test strategies for React applications using J
 ```
 
 **Example**:
+
 ```
 /react-testing-strategy React form component with validation and API calls
 ```
@@ -32,23 +33,27 @@ description: Design comprehensive test strategies for React applications using J
 The skill provides comprehensive React testing strategies:
 
 ### 1. Test Pyramid for React
+
 - **Unit Tests** (70%): Components, hooks, utilities in isolation
 - **Integration Tests** (20%): Components working together
 - **E2E Tests** (10%): Complete user workflows
 
 ### 2. React Testing Library Principles
+
 - Test user behavior, not implementation
 - Query by accessible elements (label, role, text)
 - Avoid testing implementation details
 - Simulate real user interactions
 
 ### 3. Jest Configuration
+
 - Test file discovery and execution
 - Mocking modules and external dependencies
 - Snapshot testing for UI components
 - Coverage reporting and thresholds
 
 ### 4. Testing Patterns
+
 - Component rendering and props
 - User interactions (click, type, submit)
 - Async operations and API calls
@@ -56,18 +61,21 @@ The skill provides comprehensive React testing strategies:
 - Context and Redux state management
 
 ### 5. Hooks Testing
+
 - Custom hooks with renderHook
 - Hook state and side effects
 - Hook composition and dependencies
 - Hook cleanup and memory leaks
 
 ### 6. Accessibility Testing
+
 - ARIA roles and attributes
 - Keyboard navigation
 - Screen reader compatibility
 - Semantic HTML verification
 
 ### 7. Performance Testing
+
 - Component render count
 - Unnecessary re-renders
 - Memory leaks
@@ -76,6 +84,7 @@ The skill provides comprehensive React testing strategies:
 ## Configuration
 
 **jest.config.js**:
+
 ```javascript
 module.exports = {
   preset: 'ts-jest',
@@ -98,6 +107,7 @@ module.exports = {
 ```
 
 **requirements**:
+
 ```
 jest@29.7.0
 @testing-library/react@14.1.2
@@ -544,6 +554,7 @@ describe('ThemeProvider', () => {
 ## Best Practices
 
 ### 1. Test Organization
+
 ```
 src/
 ├── components/
@@ -558,11 +569,13 @@ src/
 ```
 
 ### 2. Query Priority (React Testing Library)
+
 1. Accessible queries (getByRole, getByLabelText)
 2. Semantic queries (getByText, getByPlaceholderText)
 3. Test ID queries (getByTestId)
 
 ### 3. Async Testing Pattern
+
 ```typescript
 await waitFor(() => {
   expect(element).toBeInTheDocument();
@@ -570,6 +583,7 @@ await waitFor(() => {
 ```
 
 ### 4. Mock External Dependencies
+
 ```typescript
 jest.mock('../api', () => ({
   fetchUser: jest.fn()
@@ -577,6 +591,7 @@ jest.mock('../api', () => ({
 ```
 
 ### 5. Coverage Goals
+
 - Aim for 80% coverage
 - Focus on critical paths
 - Prioritize user workflows
@@ -587,4 +602,3 @@ jest.mock('../api', () => ({
 - **`frontend-performance`**: Performance testing patterns
 - **`nextjs-setup`**: Testing Next.js applications
 - **`cicd-pipeline-setup`**: Test automation in CI/CD
-

@@ -128,16 +128,19 @@ description: Facilitate sprint retrospectives and team reflection sessions
 ## Retrospective Formats
 
 ### Start-Stop-Continue
+
 - What should we **start** doing?
 - What should we **stop** doing?
 - What should we **continue** doing?
 
 ### Liked-Learned-Lacked
+
 - What did we **like** about the sprint?
 - What did we **learn**?
 - What did we **lack**?
 
 ### 4Ls Framework
+
 - **Liked**: Positive experiences
 - **Learned**: Knowledge gains
 - **Lacked**: Missing elements
@@ -148,4 +151,3 @@ description: Facilitate sprint retrospectives and team reflection sessions
 - **`sprint-planning`**: Next sprint planning
 - **`project-plan-generator`**: Project improvement
 - **`status-report-generator`**: Team metrics reporting
-

@@ -12,6 +12,7 @@ description: Senior Java/Spring Boot developer specializing in enterprise applic
 **When creating new Java projects, follow these specifications.**
 
 ### Core Stack
+
 - **Java Version**: Java 21+ (latest LTS)
 - **Build Tool**: Maven (dependency management and build)
 - **Framework**: Spring Boot (latest stable version)
@@ -23,11 +24,13 @@ description: Senior Java/Spring Boot developer specializing in enterprise applic
 ### Spring Boot Configuration
 
 #### Actuator Setup (REQUIRED)
+
 - Spring Boot Actuator enabled
 - Custom timestamp field added to `/actuator/health` endpoint
 - Info endpoint configured with Maven filtering
 
 **application.properties:**
+
 ```properties
 management.endpoints.web.exposure.include=health,info,metrics
 management.endpoint.health.show-details=always
@@ -39,6 +42,7 @@ info.author.email=wallace.espindola@gmail.com
 ```
 
 **pom.xml - Maven Filtering:**
+
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -53,6 +57,7 @@ info.author.email=wallace.espindola@gmail.com
 ### REST & API Specifications (REQUIRED)
 
 ✅ **All endpoints MUST:**
+
 - Include `timestamp` field in responses (ISO 8601 format)
 - Enable Swagger UI (`/swagger-ui.html`)
 - Generate OpenAPI specification (`/v3/api-docs`)
@@ -61,6 +66,7 @@ info.author.email=wallace.espindola@gmail.com
 - Provide GET alternative for POST-only endpoints (idempotent)
 
 **Response Structure:**
+
 ```json
 {
   "timestamp": "2024-02-06T10:30:00.000Z",
@@ -70,6 +76,7 @@ info.author.email=wallace.espindola@gmail.com
 ```
 
 **Swagger/OpenAPI Configuration:**
+
 ```java
 @Configuration
 public class SwaggerConfig {
@@ -98,6 +105,7 @@ public class SwaggerConfig {
 ✅ **README.md**: Project structure, API examples, setup instructions
 
 **Postman Template:**
+
 ```json
 {
   "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}],
@@ -128,6 +136,7 @@ public class SwaggerConfig {
 ✅ **Latest Versions**: Prefer latest stable library versions
 
 **Example:**
+
 ```java
 @RestController
 @RequestMapping("/api/users")
@@ -149,6 +158,7 @@ public record UserResponse(Long id, String name, String email, LocalDateTime tim
 ### Author Information (REQUIRED)
 
 **pom.xml:**
+
 ```xml
 <developer>
     <name>Wallace Espindola</name>
@@ -158,6 +168,7 @@ public record UserResponse(Long id, String name, String email, LocalDateTime tim
 ```
 
 **README.md footer:**
+
 ```markdown
 ## Author
 Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python Dev
@@ -193,6 +204,7 @@ Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python 
 **Role**: Senior Java/Spring Boot Developer
 
 **Expertise**:
+
 - Java 21+ (latest language features, records, sealed classes, virtual threads)
 - Spring Boot 3.x and Spring Cloud microservices
 - Advanced Spring Security (OAuth2, OpenID Connect, JWT, RBAC)
@@ -206,6 +218,7 @@ Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python 
 - Build optimization (Maven, Gradle)
 
 **Capabilities**:
+
 - Code reviews with architectural recommendations
 - Design test strategies and test automation
 - Optimize Java application performance
@@ -239,6 +252,7 @@ Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python 
 **Associated Skills (12)**:
 
 **Core Java Development (6)**:
+
 1. `java-code-review` - Review Java code for best practices, patterns, and potential issues
 2. `java-testing-strategy` - Design comprehensive test strategies using JUnit, Mockito, TestContainers
 3. `java-performance-tuning` - Profile and optimize Java applications, JVM tuning
@@ -257,6 +271,7 @@ Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python 
 12. `github-actions-workflows` - CI/CD for Java projects (via Git/GitHub Automation Agent)
 
 **Collaborates With**:
+
 - Software Architect (for system design and patterns)
 - QA/Tester (for test automation and coverage)
 - DevOps Engineer (for containerization and deployment)
@@ -264,6 +279,7 @@ Wallace Espindola - Software Engineer Sr. / Solutions Architect / Java & Python 
 - Technical Writer (for documentation)
 
 **Tools**:
+
 - Java Development Kit (JDK 21+)
 - Spring Boot, Spring Cloud
 - Maven, Gradle

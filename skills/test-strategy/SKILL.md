@@ -26,6 +26,7 @@ Comprehensive guide for developing and implementing effective testing strategies
 **Principle**: More unit tests, fewer integration tests, even fewer E2E tests.
 
 **Why?**
+
 - Unit tests: Fast, cheap, easy to maintain
 - Integration tests: Slower, test component interactions
 - E2E tests: Slowest, most brittle, test full workflows
@@ -37,12 +38,14 @@ Comprehensive guide for developing and implementing effective testing strategies
 **What**: Test individual functions/methods in isolation
 
 **Characteristics**:
+
 - Fast execution (< 1ms per test)
 - No external dependencies (mock DB, APIs, etc.)
 - Test one thing per test
 - High code coverage (aim for 80%+)
 
 **Example (Python/pytest)**:
+
 ```python
 def test_calculate_distance():
     """Test haversine distance calculation"""
@@ -58,6 +61,7 @@ def test_calculate_distance():
 ```
 
 **Example (TypeScript/Jest)**:
+
 ```typescript
 describe('calculateDistance', () => {
   it('should calculate distance between two points', () => {
@@ -75,12 +79,14 @@ describe('calculateDistance', () => {
 **What**: Test interactions between components
 
 **Characteristics**:
+
 - Test with real database (test DB)
 - Test API endpoints with real requests
 - Test external service integrations (use mocks/stubs)
 - Slower than unit tests
 
 **Example (FastAPI integration test)**:
+
 ```python
 @pytest.mark.asyncio
 async def test_create_reservation_endpoint():
@@ -111,12 +117,14 @@ async def test_create_reservation_endpoint():
 **What**: Test complete user workflows through the UI
 
 **Characteristics**:
+
 - Test real user scenarios
 - Use real browser (Playwright, Selenium)
 - Test critical paths only
 - Slowest, most expensive
 
 **Example (Playwright)**:
+
 ```typescript
 test('user can reserve a beer and redeem it', async ({ page }) => {
   // Login
@@ -143,15 +151,18 @@ test('user can reserve a beer and redeem it', async ({ page }) => {
 **What**: Test system performance under load
 
 **Types**:
+
 - **Load testing**: Normal expected load
 - **Stress testing**: Beyond normal load
 - **Spike testing**: Sudden traffic spikes
 - **Endurance testing**: Sustained load over time
 
 **Tools**:
+
 - k6, Locust, JMeter, Artillery
 
 **Example (k6)**:
+
 ```javascript
 import http from 'k6/http';
 import { check, sleep } from 'k6';
@@ -176,6 +187,7 @@ export default function () {
 **What**: Test for security vulnerabilities
 
 **Areas**:
+
 - Input validation (SQL injection, XSS)
 - Authentication/authorization
 - Rate limiting
@@ -183,6 +195,7 @@ export default function () {
 - Dependencies (known vulnerabilities)
 
 **Tools**:
+
 - bandit (Python security linting)
 - npm audit (Node.js vulnerabilities)
 - OWASP ZAP (web app security)
@@ -433,6 +446,7 @@ Track these over time:
 ## Tools by Language/Framework
 
 ### Python (FastAPI, Flask)
+
 - **pytest**: Test runner
 - **pytest-asyncio**: Async test support
 - **pytest-cov**: Coverage reporting
@@ -442,6 +456,7 @@ Track these over time:
 - **freezegun**: Mock datetime
 
 ### JavaScript/TypeScript (Next.js, React)
+
 - **Jest**: Test runner
 - **React Testing Library**: Component testing
 - **Playwright**: E2E testing
@@ -449,6 +464,7 @@ Track these over time:
 - **faker-js**: Generate fake data
 
 ### Java (Spring Boot)
+
 - **JUnit 5**: Test runner
 - **Mockito**: Mocking framework
 - **Spring Boot Test**: Integration testing
@@ -458,6 +474,7 @@ Track these over time:
 ## Quick Start Template
 
 ### pytest.ini (Python)
+
 ```ini
 [pytest]
 asyncio_mode = auto
@@ -474,6 +491,7 @@ addopts =
 ```
 
 ### jest.config.js (JavaScript)
+
 ```javascript
 module.exports = {
   testEnvironment: 'jsdom',
@@ -497,6 +515,7 @@ module.exports = {
 > "Tests are not about achieving 100% coverage. They're about confidence that your code works and will continue to work."
 
 Good tests:
+
 - **Give you confidence** to refactor
 - **Catch bugs** before production
 - **Document behavior** (tests as specs)

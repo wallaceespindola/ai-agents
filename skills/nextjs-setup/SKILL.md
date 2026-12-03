@@ -23,6 +23,7 @@ description: Generate Next.js project structures with modern best practices, rou
 ```
 
 **Example**:
+
 ```
 /nextjs-setup E-commerce dashboard with product management and authentication
 ```
@@ -32,6 +33,7 @@ description: Generate Next.js project structures with modern best practices, rou
 The skill generates production-ready Next.js projects:
 
 ### 1. Project Structure
+
 - **app/**: App Router with file-based routing
 - **lib/**: Utilities and helpers
 - **components/**: Reusable UI components
@@ -40,6 +42,7 @@ The skill generates production-ready Next.js projects:
 - **public/**: Static assets
 
 ### 2. Next.js Features
+
 - **App Router**: File-based routing system
 - **Server Components**: Server-side rendering by default
 - **API Routes**: Built-in API endpoints
@@ -49,6 +52,7 @@ The skill generates production-ready Next.js projects:
 - **Dynamic Import**: Code splitting
 
 ### 3. Authentication Setup
+
 - **NextAuth.js**: Complete auth solution
 - **JWT Tokens**: Stateless authentication
 - **Session Management**: Client and server sessions
@@ -56,6 +60,7 @@ The skill generates production-ready Next.js projects:
 - **Protected Routes**: Route middleware protection
 
 ### 4. Database Integration
+
 - **Prisma ORM**: Type-safe database access
 - **Connection Pooling**: PgBouncer or native
 - **Migrations**: Version-controlled schema changes
@@ -63,6 +68,7 @@ The skill generates production-ready Next.js projects:
 - **Query Optimization**: Efficient data fetching
 
 ### 5. Performance Optimization
+
 - **Image Optimization**: Automatic format conversion
 - **Font Loading**: Reduced Cumulative Layout Shift
 - **Code Splitting**: Per-route JavaScript bundles
@@ -70,12 +76,14 @@ The skill generates production-ready Next.js projects:
 - **Compression**: Automatic minification
 
 ### 6. Styling Options
+
 - **Tailwind CSS**: Utility-first CSS framework
 - **CSS Modules**: Scoped component styles
 - **Styled Components**: CSS-in-JS library
 - **PostCSS**: CSS transformation
 
 ### 7. Deployment
+
 - **Vercel**: Optimized Next.js hosting
 - **Docker**: Container deployment
 - **Self-hosted**: Node.js server setup
@@ -84,6 +92,7 @@ The skill generates production-ready Next.js projects:
 ## Configuration
 
 **next.config.js**:
+
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -103,6 +112,7 @@ module.exports = nextConfig;
 ```
 
 **tsconfig.json**:
+
 ```json
 {
   "compilerOptions": {
@@ -497,6 +507,7 @@ NEXTAUTH_SECRET=another-secret
 ## Best Practices
 
 ### 1. Component Organization
+
 ```
 app/
 ├── (auth)/                # Route group
@@ -513,18 +524,21 @@ app/
 ```
 
 ### 2. Data Fetching Strategy
+
 - Use Server Components by default
 - Use 'use client' only when needed (interactivity)
 - Fetch data at the component level
 - Use revalidation for static content
 
 ### 3. Performance Optimization
+
 - Use next/image for all images
 - Implement ISR for frequently updated content
 - Optimize fonts with next/font
 - Use dynamic imports for large components
 
 ### 4. Error Handling
+
 ```typescript
 // app/error.tsx
 'use client';
@@ -551,4 +565,3 @@ export default function Error({
 - **`react-testing-strategy`**: Testing Next.js components
 - **`frontend-performance`**: Image and font optimization
 - **`cicd-pipeline-setup`**: Deployment automation
-

@@ -12,6 +12,7 @@ description: Master SSH key generation, authentication, GitHub setup, certificat
 SSH keys are essential for secure authentication. This skill covers key generation, management and security.
 
 **What it does:**
+
 - Generates SSH key pairs
 - Configures SSH authentication
 - Sets up GitHub SSH access
@@ -22,6 +23,7 @@ SSH keys are essential for secure authentication. This skill covers key generati
 - Rotates and revokes keys
 
 **Perfect for:**
+
 - GitHub and Git authentication
 - Server access management
 - Automated deployments

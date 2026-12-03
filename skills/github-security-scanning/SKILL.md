@@ -12,6 +12,7 @@ description: Implement comprehensive security scanning with Dependabot, secret s
 GitHub provides integrated security tools for vulnerability detection, dependency management and secret scanning. This skill covers implementation and best practices.
 
 **What it does:**
+
 - Configures Dependabot for dependency updates
 - Enables secret scanning to prevent credential leaks
 - Implements CodeQL for code vulnerability analysis
@@ -22,6 +23,7 @@ GitHub provides integrated security tools for vulnerability detection, dependenc
 - Integrates with security workflows
 
 **Perfect for:**
+
 - Proactive vulnerability detection
 - Dependency management at scale
 - Preventing credential leaks
@@ -114,6 +116,7 @@ jobs:
 ### 5. View Security Dashboard
 
 Settings → Security → Security overview:
+
 - Vulnerability count
 - Secret leaks
 - CodeQL issues

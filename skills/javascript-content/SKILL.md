@@ -10,12 +10,14 @@ description: Write engaging JavaScript and TypeScript content covering modern fr
 **NEVER invent or fabricate statistics, percentages, survey results or numerical claims.**
 
 ✅ **DO:**
+
 - Cite credible sources with links (e.g., "According to the latest State of JS survey [link]...")
 - Use your own data if you have it (e.g., "In my team of 12 developers, 8 prefer...")
 - Omit statistics entirely if you don't have verifiable data
 - Use qualitative statements instead (e.g., "Many JavaScript developers prefer..." instead of "80% of JavaScript developers prefer...")
 
 ❌ **DON'T:**
+
 - Make up percentages or statistics
 - Use vague attributions like "Studies show..." or "Research indicates..." without citing the actual study
 - Estimate statistics without clearly stating they are estimates
@@ -26,6 +28,7 @@ description: Write engaging JavaScript and TypeScript content covering modern fr
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing tutorials on JavaScript features or frameworks
 - Explaining TypeScript, async patterns, or ES6+ syntax
 - Creating articles about React, Vue, Svelte, or Next.js
@@ -37,6 +40,7 @@ Use this skill when:
 ## Quick Start: Article Structure
 
 ### For Tutorials
+
 1. **Hook** (2-3 sentences): Problem the reader faces
 2. **Why It Matters** (1 paragraph): Use cases and benefits
 3. **Prerequisites** (bullet points): Knowledge and setup needed
@@ -47,6 +51,7 @@ Use this skill when:
 8. **Next Steps** (related topics)
 
 ### For Best Practices Articles
+
 1. **Problem Statement**: What developers commonly do wrong
 2. **Why It Matters**: Performance/maintainability/UX implications
 3. **The Right Pattern**: Recommended approach with explanation
@@ -61,6 +66,7 @@ Use this skill when:
 ## JavaScript Core Concepts to Cover
 
 ### Modern JavaScript (current ECMAScript)
+
 - Optional chaining: `obj?.nested?.property`
 - Nullish coalescing: `value ?? defaultValue`
 - BigInt: Large integer support
@@ -69,6 +75,7 @@ Use this skill when:
 - WeakMap/WeakSet for memory efficiency
 
 ### TypeScript Mastery (5.x)
+
 - Advanced types: Discriminated unions, generics, conditional types
 - Utility types: Partial, Pick, Omit, Record
 - Type guards and assertion functions
@@ -77,6 +84,7 @@ Use this skill when:
 - Strict mode best practices
 
 ### React Patterns (19+)
+
 - Hooks: useState, useEffect, useContext, useReducer
 - Custom hooks and composition
 - Server Components (stable in React 19) and Actions
@@ -87,6 +95,7 @@ Use this skill when:
 - Testing with React Testing Library
 
 ### Node.js & Backend (Node 24 LTS)
+
 - Express vs Fastify vs Hono: Architecture differences
 - Built-in platform features first: native fetch, test runner, watch mode
 - Middleware patterns and error handling
@@ -96,6 +105,7 @@ Use this skill when:
 - Testing Node.js (Jest, Vitest)
 
 ### Web Performance
+
 - Core Web Vitals: LCP, INP, CLS
 - Code splitting and lazy loading
 - Image optimization (WebP, AVIF)
@@ -104,6 +114,7 @@ Use this skill when:
 - Service workers and PWAs
 
 ### Async Patterns
+
 - Callbacks (legacy)
 - Promises: Then/catch chains vs error handling
 - Async/await best practices
@@ -112,6 +123,7 @@ Use this skill when:
 - Race conditions and cancellation
 
 ### Modern Tooling
+
 - **Build tools**: Vite, webpack, esbuild, turbopack
 - **Package managers**: npm, yarn, pnpm (why pnpm is better)
 - **Testing**: Vitest, Jest, Playwright
@@ -158,6 +170,7 @@ main();
 ```
 
 **Guidelines for code examples:**
+
 - Always use TypeScript (even for JavaScript articles, show TS alternative)
 - Include JSDoc comments for public APIs
 - Make examples runnable in browser or Node.js
@@ -170,24 +183,28 @@ main();
 ## Audience-Specific Tips
 
 ### For Frontend Developers
+
 - Focus on React, Vue or framework of choice
 - Include CSS/styling considerations
 - Discuss browser APIs (fetch, storage, etc.)
 - Cover accessibility and semantic HTML
 
 ### For Full-Stack Developers
+
 - Balance frontend and backend concerns
 - Discuss API design
 - Include deployment strategies
 - Cover database interactions from JS perspective
 
 ### For Backend/Node.js Developers
+
 - Emphasize scalability and performance
 - Discuss database ORMs and query patterns
 - Cover authentication and authorization
 - Include DevOps considerations (logging, monitoring)
 
 ### For Performance-Focused Developers
+
 - Include metrics and benchmarks
 - Show measurement tools and techniques
 - Discuss trade-offs
@@ -209,13 +226,17 @@ main();
 ## Examples
 
 ### Example 1: React Hook Article Hook
+
 "The useEffect hook is one of the hardest concepts in React because it runs at unexpected times. Understanding the dependency array and when effects run can eliminate most bugs in your components."
 
 ### Example 2: TypeScript Article
+
 "TypeScript's discriminated unions give you type-safe handling of different data shapes. Instead of checking a type property at runtime, TypeScript tracks which properties are available based on a discriminator. Here's how to use them effectively."
 
 ### Example 3: Pattern Article
+
 **Before (❌ Anti-pattern):**
+
 ```typescript
 // Callback hell
 function getData(id: number) {
@@ -230,6 +251,7 @@ function getData(id: number) {
 ```
 
 **After (✅ Modern approach):**
+
 ```typescript
 async function getData(id: number): Promise<void> {
   const user = await fetch(`/api/users/${id}`).then(r => r.json());
@@ -254,6 +276,7 @@ async function getData(id: number): Promise<void> {
 ## Research & Validation
 
 Before publishing:
+
 - Test all code examples in modern browsers/Node.js
 - Check framework version compatibility
 - Verify performance claims with benchmarks
@@ -265,6 +288,7 @@ Before publishing:
 ## Modern React Patterns
 
 ### Pattern 1: Custom Hook
+
 ```typescript
 function useFetch<T>(url: string): { data: T | null; loading: boolean; error: Error | null } {
   const [data, setData] = useState<T | null>(null);
@@ -284,6 +308,7 @@ function useFetch<T>(url: string): { data: T | null; loading: boolean; error: Er
 ```
 
 ### Pattern 2: Discriminated Union
+
 ```typescript
 type Result<T> =
   | { status: 'loading' }

@@ -12,6 +12,7 @@ description: Master pull request workflows, templates, code reviews, auto-merge,
 GitHub pull requests are the core of team collaboration. This skill covers advanced PR management, code review workflows, automation and project integration.
 
 **What it does:**
+
 - Designs PR templates for consistency
 - Implements code review workflows
 - Configures auto-merge for efficiency
@@ -22,6 +23,7 @@ GitHub pull requests are the core of team collaboration. This skill covers advan
 - Tracks PR metrics and statistics
 
 **Perfect for:**
+
 - Structured code review process
 - Team collaboration at scale
 - Automated PR triage and routing

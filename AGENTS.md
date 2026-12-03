@@ -28,6 +28,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** Content creation, documentation, multi-platform publishing
 
 **Skills (24 total):**
+
 - Content creation: Java content, Python content, JavaScript content
 - Platform-specific: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ, Hashnode, HackerNoon (talks: Speaker Deck via Slides creator)
 - Code generation: Java coder, Python coder, JavaScript coder
@@ -35,6 +36,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - Publishing & optimization: Markdown formatter, Code examples generator, Architecture & patterns, SEO optimizer
 
 **When to Use:**
+
 - Writing technical articles and tutorials
 - Creating project documentation
 - Generating complete code examples
@@ -52,6 +54,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Skills (12 total):**
 
 *Core Java (6):*
+
 - java-code-review - Code review with best practices
 - java-testing-strategy - JUnit, Mockito, TestContainers
 - java-performance-tuning - Profiling and optimization
@@ -60,16 +63,19 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - java-documentation - JavaDoc and technical docs
 
 *Spring Enterprise (2):*
+
 - spring-boot-microservices - Spring Cloud services
 - spring-boot-security-advanced - OAuth2, JWT, RBAC
 
 *Shared Skills (4):*
+
 - spring-boot-cloud-config - Distributed configuration
 - spring-boot-reactive - WebFlux, Project Reactor
 - maven-gradle-optimization - Build performance
 - github-actions-workflows - CI/CD integration
 
 **When to Use:**
+
 - Reviewing Java/Spring code
 - Designing microservices with Spring Cloud
 - Implementing authentication/authorization
@@ -85,6 +91,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** Python/FastAPI backend, async programming, data processing
 
 **Skills (6 total):**
+
 - python-code-review - Pythonic patterns, PEP compliance
 - python-testing-strategy - pytest, fixtures, mocking
 - python-performance-tuning - Profiling, optimization
@@ -93,6 +100,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - python-documentation - Docstrings, technical docs
 
 **When to Use:**
+
 - Reviewing Python code
 - Setting up FastAPI projects
 - Implementing async operations
@@ -110,24 +118,29 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Skills (10 total):**
 
 *Core (3):*
+
 - javascript-code-review - Code quality, patterns
 - typescript-migration - JS to TS conversion
 - javascript-documentation - JSDoc, component docs
 
 *React Components (3):*
+
 - react-component-patterns - Design, composition
 - react-hooks-advanced - Custom hooks, patterns
 - react-state-management - Context, Redux, Zustand, TanStack Query
 
 *Testing & Quality (2):*
+
 - react-testing-strategy - Jest, React Testing Library
 - frontend-performance - Bundle optimization, Core Web Vitals
 
 *Project & Documentation (2):*
+
 - nextjs-setup - Next.js project generation
 - storybook-setup - Component documentation
 
 **When to Use:**
+
 - React/Next.js development
 - Component design and patterns
 - Custom hook creation
@@ -144,6 +157,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** System design, architecture patterns, scalability
 
 **Skills (7 total):**
+
 - architecture-review - System critique and recommendations
 - system-design-doc - Architecture documentation
 - scalability-analysis - Capacity planning, bottleneck identification
@@ -153,6 +167,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - architecture-diagram - C4, UML, sequence diagrams
 
 **When to Use:**
+
 - Designing new systems
 - Reviewing existing architecture
 - Planning microservices
@@ -169,6 +184,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** Test automation, quality assurance, testing strategies
 
 **Skills (7 total):**
+
 - test-strategy-doc - Comprehensive test planning
 - test-automation-setup - Framework configuration
 - test-case-generator - Test case creation
@@ -178,6 +194,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - bug-report-generator - Detailed bug reporting
 
 **When to Use:**
+
 - Creating test strategies
 - Setting up test automation
 - Designing test cases
@@ -195,6 +212,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** CI/CD, containerization, infrastructure
 
 **Skills (7 total):**
+
 - cicd-pipeline-setup - GitHub Actions, GitLab CI, Jenkins
 - docker-setup - Dockerfile, docker-compose
 - kubernetes-setup - K8s manifests, Helm charts
@@ -204,6 +222,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - deployment-strategy - Blue-green, canary, rolling
 
 **When to Use:**
+
 - Setting up CI/CD pipelines
 - Containerizing applications
 - Kubernetes deployment
@@ -223,6 +242,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Skills (14 total):**
 
 *Git & GitHub (6):*
+
 - github-actions-workflows - Workflow design
 - git-workflow-strategy - Git Flow, GitHub Flow, trunk-based
 - github-pr-management - PR automation
@@ -231,6 +251,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - git-commit-strategy - Conventional commits, signing
 
 *Config Management (5):*
+
 - yaml-validation-config - YAML validation, linting
 - kubernetes-yaml-generation - K8s manifests
 - docker-compose-setup - Multi-container orchestration
@@ -238,12 +259,14 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - github-actions-yaml - Workflow YAML
 
 *Build & Secrets (3):*
+
 - build-optimization - Maven, Gradle, npm optimization
 - ssh-key-management - SSH keys, certificates
 - secrets-management - Vault, GitHub Secrets, AWS
 - pre-commit-hooks-setup - Pre-commit framework
 
 **When to Use:**
+
 - Setting up GitHub Actions
 - Planning Git branching strategies
 - Automating GitHub operations
@@ -263,24 +286,29 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Skills (10 total):**
 
 *Spring Boot Enterprise (4):*
+
 - spring-boot-microservices - Spring Cloud architecture
 - spring-boot-security-advanced - OAuth2, OpenID Connect, JWT, RBAC
 - spring-boot-cloud-config - Distributed configuration
 - spring-boot-reactive - WebFlux, Project Reactor
 
 *Quarkus & Native (3):*
+
 - quarkus-framework - Quarkus setup, extensions
 - quarkus-graalvm-native - GraalVM native compilation
 - quarkus-extensions - Extension development
 
 *Build Systems (2):*
+
 - maven-gradle-optimization - Build performance
 - build-cache-management - Caching strategies
 
 *Shared Skills (1):*
+
 - github-actions-workflows - CI/CD integration
 
 **When to Use:**
+
 - Spring Cloud microservices
 - Advanced authentication/authorization
 - Cloud-native applications with Quarkus
@@ -297,6 +325,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 **Focus:** Agile planning, sprint management, project coordination
 
 **Skills (6 total):**
+
 - project-plan-generator - Comprehensive project planning
 - sprint-planning - Sprint planning with estimation
 - risk-assessment - Risk identification and mitigation
@@ -305,6 +334,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 - roadmap-planner - Product roadmaps
 
 **When to Use:**
+
 - Planning new projects
 - Sprint planning
 - Risk assessment
@@ -319,27 +349,34 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 ## 📊 Skill Categories Summary
 
 ### Technical Writing (22 skills)
+
 Content creation, documentation, multi-platform publishing
 
 ### Backend Development (28 skills)
+
 - Java: 12 skills
 - Python: 6 skills
 - Spring/Quarkus: 10 skills
 
 ### Frontend Development (10 skills)
+
 - JavaScript/React/Next.js: 10 skills
 
 ### Architecture & Design (7 skills)
+
 - System design, patterns, scalability, APIs, databases
 
 ### Quality & Testing (7 skills)
+
 - Test strategy, automation, performance testing
 
 ### Infrastructure & DevOps (14 skills)
+
 - DevOps: 7 skills
 - Git/GitHub Automation: 14 skills
 
 ### Project Management (6 skills)
+
 - Planning, sprints, risk, roadmaps
 
 ---
@@ -381,23 +418,27 @@ Content creation, documentation, multi-platform publishing
 ## 🎯 Common Workflows
 
 ### Workflow 1: Full-Stack Feature Development
+
 ```
 Project Manager → Architect → (Java/Python/JS Devs) → QA/Tester →
 DevOps → Git/GitHub → Tech Writer
 ```
 
 ### Workflow 2: Spring Cloud Microservices
+
 ```
 Architect → Spring/Quarkus Engineer → Java Developer →
 Git/GitHub Automation → DevOps → QA/Tester → Tech Writer
 ```
 
 ### Workflow 3: CI/CD Setup
+
 ```
 Git/GitHub Engineer → DevOps Engineer → All Developers → QA/Tester
 ```
 
 ### Workflow 4: Cloud-Native Application
+
 ```
 Spring/Quarkus Engineer → Git/GitHub Automation → DevOps →
 QA/Tester → Project Manager
@@ -408,6 +449,7 @@ QA/Tester → Project Manager
 ## 📚 Documentation
 
 **Quick References:**
+
 - All agents: `agents/{name}/AGENT.md`
 - All skills: `skills/{name}/SKILL.md`
 - Complete guide: `docs/AGENTS_GUIDE.md`

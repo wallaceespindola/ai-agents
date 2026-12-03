@@ -78,6 +78,7 @@ AUTHOR_LOCATION=City, Country
 ```
 
 Used in:
+
 - Article headers and author sections
 - Author bios in README files
 - Newsletter signatures
@@ -103,6 +104,7 @@ MEDIUM_URL=https://medium.com/@your_handle
 ```
 
 Used in:
+
 - Article metadata and footers
 - README author sections
 - Article templates
@@ -122,6 +124,7 @@ NEWSLETTER_EMAIL=subscribe@example.com
 ```
 
 Used in:
+
 - Article markdown templates
 - README files
 - Links in articles
@@ -138,6 +141,7 @@ HASHNODE_HANDLE=your_hashnode_handle
 ```
 
 Used in:
+
 - Publication submissions
 - Author profiles
 - Platform-specific links
@@ -156,6 +160,7 @@ FEATURED_IMAGE_MAX_SIZE_MB=3
 ```
 
 Used in:
+
 - Code generation defaults
 - Directory structure
 - Image specifications
@@ -172,6 +177,7 @@ INCLUDE_IMAGES=true
 ```
 
 Used in:
+
 - Article generation
 - Publishing templates
 - Content optimization
@@ -185,6 +191,7 @@ SEO_REGIONS=United States,Europe
 ```
 
 Used in:
+
 - Keyword research
 - Article optimization
 - Topic clustering
@@ -243,6 +250,7 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 ### Complete List of Available Variables
 
 #### Author & Profile
+
 - `AUTHOR_NAME` - Your full name
 - `AUTHOR_EMAIL` - Your email address
 - `AUTHOR_BIO` - Your professional biography
@@ -252,6 +260,7 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 - `AUTHOR_LOCATION` - City/Country
 
 #### Social Media
+
 - `LINKTREE_URL` - Your Linktree profile
 - `SOLO_URL` - Your Solo.to profile
 - `GITHUB_URL` - Your GitHub profile
@@ -267,6 +276,7 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 - `MEDIUM_URL` - Your Medium profile
 
 #### Website & Publishing
+
 - `BLOG_URL` - Your main blog/website
 - `BLOG_NAME` - Name of your blog
 - `BLOG_DESCRIPTION` - Blog description
@@ -276,12 +286,14 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 - `NEWSLETTER_EMAIL` - Newsletter subscription email
 
 #### Platform IDs
+
 - `DEVTO_HANDLE` - Dev.to username
 - `MEDIUM_HANDLE` - Medium username
 - `DZONE_AUTHOR_ID` - DZone author ID
 - `HASHNODE_HANDLE` - Hashnode username
 
 #### Content Settings
+
 - `DEFAULT_LANGUAGE` - Default code language (java/python/javascript)
 - `TIMEZONE` - Your timezone (e.g., America/New_York)
 - `ARTICLES_ROOT_PATH` - Where articles are stored
@@ -291,6 +303,7 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 - `FEATURED_IMAGE_MAX_SIZE_MB` - Max file size (default: 3)
 
 #### Publishing Preferences
+
 - `ACTIVE_PLATFORMS` - Comma-separated list of platforms
 - `DEFAULT_ARTICLE_LENGTH` - short/medium/long/xlarge
 - `INCLUDE_CODE_EXAMPLES` - true/false
@@ -298,6 +311,7 @@ ${AUTHOR_NAME} - [LinkedIn](${LINKEDIN_URL})
 - `INCLUDE_IMAGES` - true/false
 
 #### SEO
+
 - `PRIMARY_KEYWORDS` - Comma-separated keywords
 - `TARGET_AUDIENCE` - Your target audience
 - `SEO_REGIONS` - Geographic focus areas
@@ -351,6 +365,7 @@ Share `.env.example` (which you see in this repo) but never `.env`:
 ```
 
 New team members:
+
 1. Clone repo
 2. Copy `.env.example` to `.env`
 3. Fill in their own (or shared) values
@@ -468,6 +483,7 @@ source .env.project1
 **Issue**: Generated articles show `${AUTHOR_NAME}` instead of actual name
 
 **Solution**:
+
 - Ensure `.env` file exists and is properly formatted
 - Check that variables are exported (some systems require `export VAR=value`)
 - Verify the skill is reading environment variables correctly
@@ -478,6 +494,7 @@ source .env.project1
 **Issue**: "`.env` file not found"
 
 **Solution**:
+
 ```bash
 # Check if .env exists
 ls -la | grep .env
@@ -494,6 +511,7 @@ nano .env
 **Issue**: Committed sensitive data to git
 
 **Solution** (URGENT):
+
 ```bash
 # Remove from git history
 git rm --cached .env

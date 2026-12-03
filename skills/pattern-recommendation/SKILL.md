@@ -22,6 +22,7 @@ description: Recommend design patterns and architectural patterns for specific p
 ```
 
 **Example**:
+
 ```
 /pattern-recommendation Managing user preferences across multiple services
 ```
@@ -33,7 +34,9 @@ Recommends patterns based on problem context.
 ## Creational Patterns
 
 ### Singleton Pattern
+
 **Problem**: Need single shared instance
+
 ```python
 class Config:
     _instance = None
@@ -47,7 +50,9 @@ config = Config()  # Always same instance
 ```
 
 ### Factory Pattern
+
 **Problem**: Creating different object types
+
 ```python
 class PaymentFactory:
     @staticmethod
@@ -59,7 +64,9 @@ class PaymentFactory:
 ```
 
 ### Builder Pattern
+
 **Problem**: Complex object construction
+
 ```python
 class QueryBuilder:
     def __init__(self):
@@ -78,7 +85,9 @@ query = QueryBuilder().where('age > 18').where('city = NYC').build()
 ## Structural Patterns
 
 ### Adapter Pattern
+
 **Problem**: Incompatible interfaces
+
 ```python
 class LegacyPaymentSystem:
     def process(self, amount): pass
@@ -92,7 +101,9 @@ class ModernPaymentAdapter:
 ```
 
 ### Facade Pattern
+
 **Problem**: Complex subsystem interface
+
 ```python
 class OrderFacade:
     def __init__(self):
@@ -107,7 +118,9 @@ class OrderFacade:
 ```
 
 ### Proxy Pattern
+
 **Problem**: Control access to expensive resource
+
 ```python
 class ExpensiveDataProxy:
     def __init__(self):
@@ -123,7 +136,9 @@ class ExpensiveDataProxy:
 ## Behavioral Patterns
 
 ### Observer Pattern
+
 **Problem**: Notify multiple objects of changes
+
 ```python
 class EventBus:
     def __init__(self):
@@ -144,7 +159,9 @@ bus.publish('user_created', user)
 ```
 
 ### Strategy Pattern
+
 **Problem**: Multiple algorithms for same task
+
 ```python
 class SortingStrategy:
     def sort(self, data): pass
@@ -162,7 +179,9 @@ class Sorter:
 ```
 
 ### Chain of Responsibility
+
 **Problem**: Pass request through handlers
+
 ```python
 class RequestHandler:
     def __init__(self, next_handler=None):
@@ -181,14 +200,18 @@ auth.handle(request)
 ## Architectural Patterns
 
 ### MVC (Model-View-Controller)
+
 **Use when**: Building web applications
+
 ```
 Controller → Model → View
 User → Button Click → Controller → Update Model → Render View
 ```
 
 ### Repository Pattern
+
 **Use when**: Abstracting data access
+
 ```python
 class UserRepository:
     def find_by_id(self, id): pass
@@ -199,7 +222,9 @@ class UserRepository:
 ```
 
 ### Dependency Injection
+
 **Use when**: Loose coupling and testability
+
 ```python
 class UserService:
     def __init__(self, repo: UserRepository):
@@ -207,7 +232,9 @@ class UserService:
 ```
 
 ### Event Sourcing
+
 **Use when**: Need complete audit trail
+
 ```
 Event: UserCreated(id=1, email=test@example.com)
 Event: UserEmailUpdated(id=1, new_email=new@example.com)
@@ -217,7 +244,9 @@ Reconstruct state by replaying events
 ```
 
 ### CQRS (Command Query Responsibility Segregation)
+
 **Use when**: Read and write have different scales
+
 ```
 Write Model: Optimized for updates
 Read Model: Denormalized for fast queries
@@ -246,4 +275,3 @@ Sync: Event stream keeps them consistent
 - **`architecture-review`**: Pattern suitability review
 - **`system-design-doc`**: Pattern documentation
 - **`code-review`**: Pattern implementation review
-

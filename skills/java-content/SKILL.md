@@ -8,6 +8,7 @@ description: Write engaging Java content including best practices, design patter
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing tutorials on Java features or frameworks
 - Explaining Java design patterns or best practices
 - Creating articles about Spring Boot, Quarkus or other Java frameworks
@@ -20,12 +21,14 @@ Use this skill when:
 **NEVER invent or fabricate statistics, percentages, survey results or numerical claims.**
 
 ✅ **DO:**
+
 - Cite credible sources with links (e.g., "According to the latest Stack Overflow Developer Survey [link]...")
 - Use your own data if you have it (e.g., "In my team of 12 developers, 8 prefer...")
 - Omit statistics entirely if you don't have verifiable data
 - Use qualitative statements instead (e.g., "Many Java developers prefer..." instead of "80% of Java developers prefer...")
 
 ❌ **DON'T:**
+
 - Make up percentages or statistics
 - Use vague attributions like "Studies show..." or "Research indicates..." without citing the actual study
 - Estimate statistics without clearly stating they are estimates
@@ -36,6 +39,7 @@ Use this skill when:
 ## Quick Start: Article Structure
 
 ### For Tutorials
+
 1. **Hook** (2-3 sentences): Real-world problem the reader faces
 2. **Why It Matters** (1 paragraph): Business/technical benefits
 3. **Prerequisites** (bullet points): What readers need to know
@@ -46,6 +50,7 @@ Use this skill when:
 8. **Next Steps** (what to explore next)
 
 ### For Best Practices Articles
+
 1. **Problem Statement**: What developers do wrong
 2. **Why It Matters**: Performance/maintainability implications
 3. **The Right Approach**: Recommended pattern with explanation
@@ -60,6 +65,7 @@ Use this skill when:
 ## Java Core Concepts to Cover
 
 ### Modern Java Features (Java 21+ / Java 25 LTS)
+
 - Records: `record Point(int x, int y) {}`
 - Sealed classes: `sealed class Shape permits Circle, Rectangle {}`
 - Pattern matching: `if (obj instanceof String s) { ... }`
@@ -67,6 +73,7 @@ Use this skill when:
 - Modules: Java Platform Module System (JPMS)
 
 ### Concurrency & Parallelism
+
 - Virtual threads: standard since Java 21, mature in Java 25 (current LTS)
 - Structured concurrency: `StructuredTaskScope`, finalized in Java 25
 - ForkJoinPool and parallel streams
@@ -75,6 +82,7 @@ Use this skill when:
 - Monitoring: JFR (Java Flight Recorder) for production observability
 
 ### Spring Boot Best Practices
+
 - Spring Boot 4.x (Spring Framework 7) as current; 3.5.x still maintained — note migration angles
 - Dependency injection patterns
 - Configuration management (application.yml)
@@ -84,6 +92,7 @@ Use this skill when:
 - Error handling and exception mapping
 
 ### JVM Performance
+
 - Garbage collection tuning (ZGC, Shenandoah)
 - Profiling with JProfiler, YourKit
 - Memory leaks detection
@@ -91,6 +100,7 @@ Use this skill when:
 - Native image with GraalVM
 
 ### Design Patterns in Java
+
 - Gang of Four patterns in modern context
 - Enterprise patterns (CQRS, Event Sourcing, Saga)
 - Reactive patterns (Publisher/Subscriber)
@@ -118,6 +128,7 @@ public class ExampleClass {
 ```
 
 **Guidelines for code examples:**
+
 - Always include imports (show dependencies)
 - Make examples runnable (include main method)
 - Keep examples concise but complete (50-100 lines max)
@@ -129,18 +140,21 @@ public class ExampleClass {
 ## Audience-Specific Tips
 
 ### For Enterprise Developers
+
 - Focus on reliability, scalability and maintainability
 - Discuss production concerns (monitoring, debugging, deployment)
 - Include architecture diagrams for complex patterns
 - Reference industry standards (12-factor app, etc.)
 
 ### For Startups/Fast-Moving Teams
+
 - Emphasize speed of development and productivity
 - Show how to use frameworks (Spring Boot, Quarkus)
 - Discuss deployment and CI/CD integration
 - Focus on developer experience
 
 ### For Android/Mobile
+
 - Cover Java fundamentals relevant to Android
 - Discuss threading and main thread safety
 - Reference Kotlin interoperability
@@ -162,13 +176,17 @@ public class ExampleClass {
 ## Examples
 
 ### Example 1: Spring Boot Article Hook
+
 "Building a REST API with Spring Boot is straightforward, but adding authentication, validation and error handling correctly requires understanding several layers. This article shows the complete, production-ready approach."
 
 ### Example 2: Concurrency Article
+
 "Virtual threads changed how we write high-concurrency Java. Instead of complex thread pools and callback chains, you write sequential code that runs on thousands of virtual threads — and with structured concurrency now finalized, error handling across them finally feels natural. Here's how."
 
 ### Example 3: Pattern Article
+
 **Before (❌ Common Mistake):**
+
 ```java
 public void processUsers() {
     for (User user : users) {
@@ -178,6 +196,7 @@ public void processUsers() {
 ```
 
 **After (✅ Best Practice):**
+
 ```java
 public void processUsers() {
     users.parallelStream()
@@ -198,6 +217,7 @@ public void processUsers() {
 ## Research & Validation
 
 Before publishing:
+
 - Test all code examples (preferably in IDE)
 - Check Java version compatibility
 - Verify framework versions are current

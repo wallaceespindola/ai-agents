@@ -12,6 +12,7 @@ Production deployment patterns for hiddenbeer and skipy.
 ## Deployment Architectures
 
 ### hiddenbeer
+
 - **Environment**: Single VPS with Docker Compose
 - **Stack**: MongoDB + FastAPI + Next.js (all containerized)
 - **Domains**: Production domain with HTTPS
@@ -19,6 +20,7 @@ Production deployment patterns for hiddenbeer and skipy.
 - **Process Manager**: Docker containers with restart policies
 
 ### skipy
+
 - **Environment**: Dual VPS (Belgium + Brazil)
 - **Stack**: MongoDB + FastAPI + Next.js (Client + Admin) + Expo Web (Manager)
 - **Domains**:
@@ -103,12 +105,14 @@ systemctl list-units | grep skipy
 ```
 
 ### Service File Locations
+
 - `/etc/systemd/system/skipy-api.service`
 - `/etc/systemd/system/skipy-client.service`
 - `/etc/systemd/system/skipy-admin.service`
 - `/etc/systemd/system/skipy-manager.service`
 
 After editing service files:
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart service-name
@@ -119,6 +123,7 @@ sudo systemctl restart service-name
 ### hiddenbeer Deployment
 
 1. **Build and test locally**
+
    ```bash
    make test
    make lint
@@ -128,6 +133,7 @@ sudo systemctl restart service-name
 2. **Wait for GitHub Actions CI** (check passes)
 
 3. **Deploy to VPS**
+
    ```bash
    ssh user@vps
    cd /path/to/hiddenbeer
@@ -138,6 +144,7 @@ sudo systemctl restart service-name
    ```
 
 4. **Verify deployment**
+
    ```bash
    curl https://hiddenbeer-domain.com/health
    docker compose ps
@@ -146,12 +153,14 @@ sudo systemctl restart service-name
 ### skipy Deployment
 
 1. **Build and push Docker images** (GitHub Actions or manual)
+
    ```bash
    docker build -t ghcr.io/username/skipy-api:latest .
    docker push ghcr.io/username/skipy-api:latest
    ```
 
 2. **Deploy to VPS**
+
    ```bash
    ssh user@skipy-vps
    cd /opt/skipy
@@ -160,6 +169,7 @@ sudo systemctl restart service-name
    ```
 
 3. **Check deployment**
+
    ```bash
    systemctl status skipy-api
    journalctl -u skipy-api -n 50
@@ -253,10 +263,12 @@ sudo systemctl reload caddy
 ## GitHub Actions CI/CD
 
 ### Workflows Located In
+
 - `.github/workflows/ci.yml` - Build, test, lint
 - `.github/workflows/deploy.yml` - Docker build + push
 
 ### Common CI Tasks
+
 - Lint: flake8, ESLint, mypy
 - Test: pytest, Jest
 - Build: Docker images
@@ -264,6 +276,7 @@ sudo systemctl reload caddy
 - Deploy: Push to GHCR, trigger VPS updates
 
 ### Checking CI Status
+
 ```bash
 gh workflow list              # List workflows
 gh run list                   # Recent runs
@@ -274,6 +287,7 @@ gh run watch                  # Watch current run
 ## Monitoring & Health Checks
 
 ### Health Endpoints
+
 - FastAPI: `/health` or `/api/health`
 - Spring Boot: `/actuator/health`
 - Next.js: Custom health endpoint
@@ -368,6 +382,7 @@ mongorestore --uri="mongodb://..." backup/
 ```
 
 ### Code Backups
+
 - All code in git repositories
 - VPS snapshots (provider-specific)
 - Environment files backed up separately (encrypted)

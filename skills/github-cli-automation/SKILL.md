@@ -12,6 +12,7 @@ description: Automate GitHub operations with the CLI: scripting, batch operation
 GitHub CLI (gh) provides a comprehensive command-line interface for GitHub operations. This skill covers automation scripting, batch operations and custom extensions.
 
 **What it does:**
+
 - Executes GitHub operations from command line
 - Automates repetitive tasks with scripts
 - Manages issues, PRs, releases programmatically
@@ -22,6 +23,7 @@ GitHub CLI (gh) provides a comprehensive command-line interface for GitHub opera
 - Implements complex workflows with jq
 
 **Perfect for:**
+
 - Automation scripts
 - Batch operations
 - Release management
@@ -112,6 +114,7 @@ gh release create v1.0.0 \
 ### 1. Core Commands
 
 **Issues:**
+
 ```bash
 gh issue create --title "Title" --body "Description"
 gh issue list --state open --label "bug"
@@ -125,6 +128,7 @@ gh issue delete 123
 ```
 
 **Pull Requests:**
+
 ```bash
 gh pr create --title "Title" --body "Description"
 gh pr list --state open --draft false
@@ -137,6 +141,7 @@ gh pr checks 123
 ```
 
 **Releases:**
+
 ```bash
 gh release create v1.0.0
 gh release list
@@ -146,6 +151,7 @@ gh release delete v1.0.0
 ```
 
 **Repositories:**
+
 ```bash
 gh repo list
 gh repo view
@@ -158,12 +164,14 @@ gh repo fork owner/repo
 ### 2. Output Formats
 
 **Table Format (default):**
+
 ```bash
 gh pr list --state open
 # Shows: ID, Title, Branch, Updated, State
 ```
 
 **JSON Format:**
+
 ```bash
 gh pr list --state open --json number,title,author,state
 
@@ -179,6 +187,7 @@ gh pr list --state open --json number,title,author,state
 ```
 
 **Plain Text Format:**
+
 ```bash
 gh issue list --state open --json title --template '{{range .}}{{.title}}{{"\n"}}{{end}}'
 ```
@@ -186,6 +195,7 @@ gh issue list --state open --json title --template '{{range .}}{{.title}}{{"\n"}
 ### 3. Advanced Filtering
 
 **Search with Queries:**
+
 ```bash
 # Issues opened in last week
 gh issue list --search "created:>2026-01-26"
@@ -435,6 +445,7 @@ gh issue comment 42 -b "@team Release $VERSION is live!"
 ```
 
 **Usage:**
+
 ```bash
 ./scripts/release.sh 1.5.0 owner/repo
 ```
@@ -470,6 +481,7 @@ echo "Bulk issue creation complete!"
 ```
 
 **CSV File Format:**
+
 ```
 Add authentication,Implement JWT auth,feature,alice
 Fix login bug,Users can't login,bug,bob
@@ -477,6 +489,7 @@ Update docs,Add API documentation,docs,carol
 ```
 
 **Usage:**
+
 ```bash
 ./scripts/bulk-issues.sh issues.csv
 ```

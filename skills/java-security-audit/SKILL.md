@@ -23,6 +23,7 @@ description: Identify security vulnerabilities and apply secure coding practices
 ```
 
 **Example**:
+
 ```
 /java-security-audit AuthenticationController and its database layer
 ```
@@ -32,6 +33,7 @@ description: Identify security vulnerabilities and apply secure coding practices
 The skill performs comprehensive security analysis:
 
 ### 1. OWASP Top 10 Assessment
+
 - **A1**: Broken Access Control (authorization checks)
 - **A2**: Cryptographic Failures (encryption, hashing)
 - **A3**: Injection (SQL, command, LDAP injection)
@@ -44,6 +46,7 @@ The skill performs comprehensive security analysis:
 - **A10**: SSRF (server-side request forgery)
 
 ### 2. Spring Security Review
+
 - **Authentication**: OAuth2, JWT, session management
 - **Authorization**: Role-based, permission-based access control
 - **CORS**: Cross-origin request handling
@@ -51,12 +54,14 @@ The skill performs comprehensive security analysis:
 - **Security Headers**: CSP, X-Frame-Options, etc.
 
 ### 3. Credential Management
+
 - **Secret Storage**: No hardcoded credentials
 - **Environment Variables**: Proper use of .env files
 - **Secret Managers**: AWS Secrets Manager, HashiCorp Vault
 - **Key Rotation**: Regular key rotation procedures
 
 ### 4. Cryptography Validation
+
 - **Algorithm Selection**: Modern algorithms (AES-256, HMAC-SHA256)
 - **Random Generation**: Use SecureRandom, not Random
 - **Key Size**: Minimum 256-bit keys for symmetric encryption
@@ -64,6 +69,7 @@ The skill performs comprehensive security analysis:
 - **Password Hashing**: bcrypt, scrypt, Argon2, not MD5/SHA1
 
 ### 5. Input Validation
+
 - **Whitelist Validation**: Accept known-good input
 - **Type Checking**: Validate data types
 - **Range Checking**: Validate numeric ranges
@@ -71,6 +77,7 @@ The skill performs comprehensive security analysis:
 - **Sanitization**: Remove dangerous characters
 
 ### 6. Dependency Analysis
+
 - **Vulnerability Scanning**: Check for known CVEs
 - **Supply Chain**: Verify package sources
 - **Version Management**: Keep dependencies updated
@@ -79,6 +86,7 @@ The skill performs comprehensive security analysis:
 ## Configuration
 
 **Maven Security Scanning Plugin**:
+
 ```xml
 <plugin>
     <groupId>org.owasp</groupId>
@@ -91,6 +99,7 @@ The skill performs comprehensive security analysis:
 ```
 
 **Spring Security Configuration**:
+
 ```java
 @Configuration
 @EnableWebSecurity
@@ -306,6 +315,7 @@ public class UserRegistrationRequest {
 ## Best Practices
 
 ### 1. Principle of Least Privilege
+
 ```java
 // Give users minimum permissions needed
 @Configuration
@@ -323,11 +333,13 @@ public class SecurityConfig {
 ```
 
 ### 2. Defense in Depth
+
 - Multiple layers of security (authentication, authorization, encryption, logging)
 - Not relying on a single control
 - Compensating controls for weaknesses
 
 ### 3. Security Headers
+
 ```java
 @Configuration
 public class SecurityConfig {

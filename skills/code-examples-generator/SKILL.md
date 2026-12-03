@@ -8,6 +8,7 @@ description: Generate production-ready code examples for technical articles incl
 ## When to Use This Skill
 
 Use this skill when:
+
 - Creating runnable code examples for articles
 - Building sample projects demonstrating patterns
 - Generating before/after code comparisons
@@ -21,6 +22,7 @@ Use this skill when:
 ### Code Quality Standards
 
 #### Readability Over Cleverness
+
 ```java
 // ❌ Avoid: Clever but hard to understand
 return items.parallelStream()
@@ -36,6 +38,7 @@ long totalValue = items.stream()
 ```
 
 #### Proper Formatting & Structure
+
 - **Consistent indentation**: 4 spaces or 2 spaces, be consistent
 - **Line length**: 80-100 characters max
 - **Whitespace**: Blank lines between logical sections
@@ -44,6 +47,7 @@ long totalValue = items.stream()
 - **Versions**: State the language/runtime version each example targets explicitly (e.g. "Java 25", "Python 3.13", "Node 24"); prefer the current LTS release unless the article is about a newer feature
 
 #### Error Handling
+
 ```python
 # ❌ Avoid: Ignoring errors
 try:
@@ -65,6 +69,7 @@ except NetworkError as e:
 ### Complete vs. Snippet Code
 
 #### When to Show Complete Code
+
 - **New concepts**: Full context helps understanding
 - **Best practices**: Show proper setup and teardown
 - **Production concerns**: Include error handling, logging
@@ -72,6 +77,7 @@ except NetworkError as e:
 - **Key implementations**: Core algorithm/pattern
 
 **Complete code characteristics:**
+
 - Includes all imports/dependencies
 - Has a main() or entry point
 - Shows configuration setup
@@ -79,6 +85,7 @@ except NetworkError as e:
 - Ready to run with minimal changes
 
 #### When to Show Snippets
+
 - **Demonstrating specific pattern**: Show only relevant part
 - **Within larger explanation**: Snippet of larger file
 - **Comparing approaches**: Before/after snippets
@@ -86,6 +93,7 @@ except NetworkError as e:
 - **Building on previous example**: Show additions only
 
 **Snippet code characteristics:**
+
 - Focused on specific concept
 - Labeled with surrounding context
 - Often prefaced with explanation
@@ -94,6 +102,7 @@ except NetworkError as e:
 ### Example Organization
 
 #### Single Concept Example
+
 ```typescript
 // Show the specific feature being taught
 async function fetchUserWithRetry(
@@ -115,6 +124,7 @@ const user = await fetchUserWithRetry(42);
 ```
 
 #### Complete Working Project Example
+
 ```python
 """
 complete_example.py
@@ -171,6 +181,7 @@ if __name__ == "__main__":
 ### Java Code Examples
 
 #### Setup Pattern
+
 ```java
 // What to import
 import java.util.*;
@@ -180,6 +191,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 ```
 
 #### Best Practices
+
 - Always show proper package declaration
 - Include necessary imports
 - Use modern Java features (records, var, pattern matching)
@@ -188,6 +200,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 - Show exception handling
 
 #### Framework Integration
+
 ```java
 @SpringBootApplication
 public class Application {
@@ -217,6 +230,7 @@ public class Application {
 ### Python Code Examples
 
 #### Setup Pattern
+
 ```python
 """Module docstring explaining purpose."""
 
@@ -228,6 +242,7 @@ logger = logging.getLogger(__name__)
 ```
 
 #### Best Practices
+
 - Use modern type hints; state the Python version targeted (prefer a current release)
 - Include docstrings
 - Use dataclasses for simple data structures
@@ -235,6 +250,7 @@ logger = logging.getLogger(__name__)
 - Include error handling with specific exceptions
 
 #### FastAPI Framework
+
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -258,6 +274,7 @@ async def get_user(user_id: int) -> User:
 ### JavaScript/TypeScript Code Examples
 
 #### Setup Pattern
+
 ```typescript
 /**
  * Module description and exports.
@@ -270,6 +287,7 @@ const logger = new Logger(__filename);
 ```
 
 #### Best Practices
+
 - Always use TypeScript (even for JavaScript articles)
 - Include type definitions
 - Use async/await for promises
@@ -277,6 +295,7 @@ const logger = new Logger(__filename);
 - Include JSDoc comments
 
 #### Express Framework
+
 ```typescript
 interface User {
   id: number;
@@ -303,6 +322,7 @@ app.get('/api/users/:id', async (req: Request, res: Response) => {
 ### Before/After Comparison
 
 **Structure:**
+
 1. Problem code (what developers commonly do)
 2. Explanation of why it's problematic
 3. Improved solution
@@ -326,6 +346,7 @@ public List<User> getUsersWithPosts();
 ### Step-by-Step Implementation
 
 **Structure:**
+
 1. Start with basics
 2. Add each feature incrementally
 3. Show final complete version
@@ -356,6 +377,7 @@ def calculate_total(items):
 ### Real-World Example
 
 **Structure:**
+
 1. Problem statement
 2. Architecture overview
 3. Code implementation
@@ -392,6 +414,7 @@ public class OrderEventConsumer {
 ## Creating Runnable Examples
 
 ### Project Structure
+
 ```
 example-project/
 ├── src/
@@ -409,6 +432,7 @@ example-project/
 ```
 
 ### README for Running Examples
+
 ```markdown
 # Example: [Title]
 
@@ -434,6 +458,7 @@ This example demonstrates [concept].
 ```
 
 ### Testing Examples
+
 ```java
 @SpringBootTest
 public class UserServiceTest {
@@ -463,6 +488,7 @@ public class UserServiceTest {
 ## Code Snippets by Concept
 
 ### Exception Handling Pattern
+
 ```python
 try:
     result = perform_operation()
@@ -475,6 +501,7 @@ except Exception as e:
 ```
 
 ### Async/Concurrent Pattern
+
 ```javascript
 // Promise-based
 Promise.all([
@@ -553,30 +580,35 @@ Before including code in article:
 ## Platform-Specific Code Formatting
 
 ### Medium Code Blocks
+
 - Use markdown backticks with language
 - Full code preferred (links not emphasized)
 - Keep under 40 lines for readability
 - Show output after code
 
 ### Dev.to Code Blocks
+
 - Supports many language syntax highlights
 - Can create GitHub gists for longer examples
 - Code output often shown inline
 - Supports runnable embeds (CodePen, JSFiddle)
 
 ### LinkedIn Posts
+
 - Keep code snippets minimal (5-10 lines)
 - Focus on concept, not full implementation
 - Link to full repository
 - Screenshot of code sometimes better for mobile
 
 ### Substack Code
+
 - Text-based is most reliable
 - Code quality depends on email client
 - Usually link to GitHub for full examples
 - Explain over showing full code
 
 ### JavaPro Magazine
+
 - Publication-grade code examples
 - Production-ready implementations
 - Include supporting files (tests, config)

@@ -12,6 +12,7 @@ description: Master OAuth2, OpenID Connect, JWT, RBAC, API security, rate limiti
 Enterprise security requires sophisticated authentication and authorization patterns. This skill covers advanced Spring Security patterns.
 
 **What it does:**
+
 - Implements OAuth2 authorization flows
 - Configures OpenID Connect authentication
 - Manages JWT tokens and claims
@@ -22,6 +23,7 @@ Enterprise security requires sophisticated authentication and authorization patt
 - Manages API key authentication
 
 **Perfect for:**
+
 - Enterprise authentication
 - Multi-tenant systems
 - API security

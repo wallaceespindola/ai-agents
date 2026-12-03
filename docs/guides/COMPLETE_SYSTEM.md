@@ -22,18 +22,21 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 1. Language-Specific Content Skills (3)
 
 #### Skill 1: Java Content
+
 - **File**: `skills/java-content/SKILL.md`
 - **Focus**: Java 17+, Spring Boot, design patterns, concurrency, enterprise architecture
 - **Topics**: Records, virtual threads, microservices, performance tuning, SOLID principles
 - **Best for**: Enterprise developers, architects, Java ecosystem articles
 
 #### Skill 2: Python Content
+
 - **File**: `skills/python-content/SKILL.md`
 - **Focus**: Modern Python 3.9+, async/await, web frameworks, data science
 - **Topics**: FastAPI, Django, asyncio, type hints, Pydantic, async patterns
 - **Best for**: Backend developers, data scientists, full-stack developers
 
 #### Skill 3: JavaScript/TypeScript Content
+
 - **File**: `skills/javascript-content/SKILL.md`
 - **Focus**: Modern JavaScript ES2020+, TypeScript, React, Node.js
 - **Topics**: React hooks, async patterns, web performance, Node.js patterns, Typescript types
@@ -44,6 +47,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 2. Platform-Specific Formatting Skills (7)
 
 #### Skill 4: LinkedIn Pulse Formatter
+
 - **File**: `skills/linkedin-pulse-formatter/SKILL.md`
 - **Length**: 800-1,500 words
 - **Frequency**: 1-2 per week
@@ -53,6 +57,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Call-to-action**: Questions inviting engagement
 
 #### Skill 5: Medium Optimizer
+
 - **File**: `skills/medium-optimizer/SKILL.md`
 - **Length**: 2,000-7,000 words
 - **Frequency**: 1-2 per month
@@ -62,6 +67,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **SEO**: Strong domain authority
 
 #### Skill 6: Dev.to Formatter
+
 - **File**: `skills/devto-formatter/SKILL.md`
 - **Length**: 1,000-3,000 words
 - **Frequency**: 1-2 per week
@@ -71,6 +77,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Tone**: Friendly, conversational, inclusive
 
 #### Skill 7: Substack Newsletter
+
 - **File**: `skills/substack-newsletter/SKILL.md`
 - **Length**: 1,500-3,000 words
 - **Frequency**: Weekly (best for growth)
@@ -80,6 +87,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Monetization**: Subscription model, multiple revenue streams
 
 #### Skill 8: DZone Article Writer
+
 - **File**: `skills/dzone-article/SKILL.md`
 - **Length**: 1,500-4,000 words
 - **Frequency**: Flexible (editorial submission)
@@ -89,6 +97,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Positions**: Trusted platform with curated audience
 
 #### Skill 9: JavaPro Magazine
+
 - **File**: `skills/javapro-magazine/SKILL.md`
 - **Length**: 3,000-6,000 words
 - **Frequency**: 1-2 per month
@@ -98,6 +107,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Positions**: Professional credibility and authority
 
 #### Skill 10: Senior Tech Blog Writer
+
 - **File**: `skills/sr-tech-blog/SKILL.md`
 - **Length**: 2,000-10,000+ words (unlimited)
 - **Frequency**: Your pace (1-2/week recommended)
@@ -111,6 +121,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 3. Architecture & Software Design (1)
 
 #### Skill 11: Architecture & Software Design
+
 - **File**: `skills/architecture-design/SKILL.md`
 - **Topics**:
   - Architectural patterns (monolithic, microservices, event-driven, CQRS, event sourcing, hexagonal)
@@ -129,6 +140,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 4. Visual Content Skills (4)
 
 #### Skill 12: Image Generator for Blog
+
 - **File**: `skills/image-generator-blog/SKILL.md`
 - **Features**:
   - Featured image strategy (1200x628px specifications)
@@ -145,6 +157,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Best for**: Professional visuals for every article, sustainable pace
 
 #### Skill 13: Mermaid Diagrams
+
 - **File**: `skills/diagram-mermaid/SKILL.md`
 - **Type**: Diagram-as-code (text-based, Git-friendly)
 - **Diagram Types** (8):
@@ -165,6 +178,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Best for**: Quick diagrams, documentation, blog posts, when version control matters
 
 #### Skill 14: PlantUML Diagrams
+
 - **File**: `skills/diagram-plantuml/SKILL.md`
 - **Type**: Full UML 2.5 standard support
 - **Diagram Types** (8):
@@ -185,7 +199,9 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Best for**: Complex UML, enterprise architecture, detailed design specifications
 
 #### Skill 15: (Visual Skills Summary)
+
 **When to use which:**
+
 - **Mermaid**: Simple diagrams, quick creation, version control, GitHub
 - **PlantUML**: Complex UML, precision, enterprise, advanced customization
 
@@ -194,6 +210,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 5. Supporting/Cross-Platform Skills (2)
 
 #### Skill 16: SEO Optimizer
+
 - **File**: `skills/seo-optimizer/SKILL.md`
 - **Features**:
   - Keyword research methodology
@@ -209,6 +226,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Best for**: Long-term content discoverability and organic traffic
 
 #### Skill 17: Code Examples Generator
+
 - **File**: `skills/code-examples-generator/SKILL.md`
 - **Languages**: Java, Python, JavaScript/TypeScript, plus 50+ others
 - **Features**:
@@ -227,6 +245,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 6. Universal Format Skill (1)
 
 #### Skill 18: Markdown Formatter
+
 - **File**: `skills/markdown-formatter/SKILL.md`
 - **Features**:
   - YAML front matter (metadata, SEO, publishing)
@@ -250,6 +269,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ### 7. Editorial Review Skill (1)
 
 #### Skill 19: Article Review
+
 - **File**: `skills/article-review/SKILL.md`
 - **Purpose**: Pre-publication editorial review gate (PASS/FIX/POLISH verdict)
 - **Checks**: Fabricated statistics, AI-sounding prose, code correctness, platform compliance, banner image, links and metadata
@@ -305,6 +325,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ## Recommended Workflows
 
 ### Workflow 1: Quick Article (1-2 hours)
+
 1. Choose topic and platform (Dev.to or LinkedIn)
 2. Use language-content skill for expertise
 3. Write article (devto-formatter or linkedin-pulse-formatter)
@@ -315,6 +336,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 8. Publish
 
 ### Workflow 2: Deep Technical Article (3-4 hours)
+
 1. Plan article (medium-optimizer or dzone-article)
 2. Create diagrams (mermaid-diagrams or plantuml-diagrams)
 3. Generate code examples (code-examples-generator)
@@ -326,6 +348,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 9. Publish
 
 ### Workflow 3: Architecture Deep-Dive (4-5 hours)
+
 1. Choose architecture topic (architecture-design)
 2. Create detailed diagrams (plantuml-diagrams)
 3. Add real-world examples (architecture-design)
@@ -338,6 +361,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 10. Publish
 
 ### Workflow 4: Blog Archive Strategy (Ongoing)
+
 1. Write blog posts (sr-tech-blog)
 2. Format in Markdown (markdown-formatter)
 3. Commit to Git weekly
@@ -347,6 +371,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 7. Expand to 5-7 pillar topics over time
 
 ### Workflow 5: Multi-Platform Publishing (Adapt Strategy)
+
 1. Write one comprehensive article (sr-tech-blog or medium-optimizer)
 2. Export to Markdown (markdown-formatter)
 3. Adapt for each platform:
@@ -385,12 +410,14 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ## Total Content Capability
 
 ### Content Reach
+
 - **7 external platforms** (LinkedIn, Medium, Dev.to, Substack, DZone, JavaPro, Blog)
 - **Unlimited personal blog** content
 - **3 programming languages** (Java, Python, JavaScript)
 - **4 visual design approaches** (images, Mermaid, PlantUML, infographics)
 
 ### Monthly Content Output (Recommended)
+
 - **1-2 LinkedIn articles** (~2 hours each)
 - **1-2 Dev.to posts** (~2 hours each)
 - **1-2 Medium articles** (~3 hours each)
@@ -400,6 +427,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Total**: ~40-50 hours/month for 15-20 published pieces
 
 ### Annual Output (Sustainable Pace)
+
 - **24-30 LinkedIn articles**
 - **24-30 Dev.to posts**
 - **12-24 Medium articles**
@@ -409,6 +437,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - **Total**: 168-214 published pieces/year across all platforms
 
 ### Potential Revenue (Blog + Newsletter)
+
 - **Blog ads**: $1,000-5,000/month (with 100k+ readers)
 - **Newsletter subscriptions**: $500-2,000/month (with 1000+ subscribers)
 - **Sponsorships**: $500-2,000 per sponsorship
@@ -433,6 +462,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 | Blog | Organic traffic | Double monthly | Quarterly |
 
 ### Overall Success Indicators
+
 - **Consistency**: Publishing regularly (1-2/week minimum)
 - **Growth**: Audience growing 10-20% monthly
 - **Engagement**: Comments/feedback on articles
@@ -445,6 +475,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ## Getting Started (30-Day Plan)
 
 ### Week 1: Setup & Planning
+
 - [ ] Read CLAUDE.md and README.md
 - [ ] Choose primary language (Java, Python, or JavaScript)
 - [ ] Choose primary platform (LinkedIn or Dev.to for quick starts)
@@ -452,6 +483,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - [ ] Set up blog or Medium profile
 
 ### Week 2: Write First Article
+
 - [ ] Use language-content skill
 - [ ] Use platform-formatter skill
 - [ ] Add code examples (code-examples-generator)
@@ -461,12 +493,14 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 - [ ] Publish
 
 ### Week 3: Expand to Second Platform
+
 - [ ] Adapt first article for second platform
 - [ ] Write second article for primary platform
 - [ ] Create diagrams for article (mermaid-diagrams)
 - [ ] Publish on both platforms
 
 ### Week 4: Plan Long-Term Strategy
+
 - [ ] Start blog (if not done)
 - [ ] Plan 3-month content calendar
 - [ ] Identify architecture/design topics
@@ -478,6 +512,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 ## Complete System Summary
 
 **Total**: 19 Skills
+
 - 1 Main Agent (orchestrator)
 - 3 Language-specific skills
 - 7 Platform-specific skills

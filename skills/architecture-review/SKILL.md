@@ -23,6 +23,7 @@ description: Review and critique system architecture for scalability, maintainab
 ```
 
 **Example**:
+
 ```
 /architecture-review Multi-tier e-commerce platform with microservices and distributed database
 ```
@@ -32,6 +33,7 @@ description: Review and critique system architecture for scalability, maintainab
 The skill performs comprehensive architecture assessment:
 
 ### 1. Architecture Patterns
+
 - **Monolithic**: Single deployment unit
 - **Microservices**: Independent services
 - **Serverless**: Event-driven functions
@@ -39,6 +41,7 @@ The skill performs comprehensive architecture assessment:
 - **Event-Driven**: Async message-based
 
 ### 2. Quality Assessment
+
 - **Scalability**: Handle growth and load
 - **Reliability**: Fault tolerance and resilience
 - **Maintainability**: Code organization and clarity
@@ -46,6 +49,7 @@ The skill performs comprehensive architecture assessment:
 - **Security**: Data protection and access control
 
 ### 3. Technology Evaluation
+
 - **Language Fit**: Does language match problem?
 - **Framework Choice**: Appropriate for requirements?
 - **Database**: Correct data model and scale?
@@ -53,6 +57,7 @@ The skill performs comprehensive architecture assessment:
 - **Tools**: Testing, monitoring, deployment?
 
 ### 4. Design Review Areas
+
 - **API Design**: Endpoint structure and contracts
 - **Database Design**: Schema, indexing, partitioning
 - **Caching Strategy**: Where and what to cache
@@ -60,6 +65,7 @@ The skill performs comprehensive architecture assessment:
 - **Search**: Indexing and query performance
 
 ### 5. Anti-patterns Detection
+
 - **God Objects**: Classes doing too much
 - **Tight Coupling**: Hard to change independently
 - **Data Silos**: Isolated data stores
@@ -67,6 +73,7 @@ The skill performs comprehensive architecture assessment:
 - **Over-engineering**: Unnecessary complexity
 
 ### 6. Scalability Analysis
+
 - **Vertical Scaling**: CPU, memory, storage
 - **Horizontal Scaling**: Multiple servers
 - **Database Scaling**: Replication, sharding
@@ -74,6 +81,7 @@ The skill performs comprehensive architecture assessment:
 - **Load Balancing**: Traffic distribution
 
 ### 7. Risk Assessment
+
 - **Technical Debt**: Accumulated shortcuts
 - **Vendor Lock-in**: Technology dependencies
 - **Compliance**: Regulatory requirements
@@ -329,6 +337,7 @@ Total capacity after optimizations:
 ## Best Practices
 
 ### 1. Architecture Review Checklist
+
 - [ ] Scalability plan documented
 - [ ] Single points of failure identified
 - [ ] Data consistency strategy clear
@@ -339,6 +348,7 @@ Total capacity after optimizations:
 - [ ] Cost analysis performed
 
 ### 2. Documentation Requirements
+
 - Architecture Decision Records (ADRs)
 - System design diagrams
 - Data flow documentation
@@ -346,6 +356,7 @@ Total capacity after optimizations:
 - Deployment procedures
 
 ### 3. Red Flags
+
 - No documented architecture
 - Single point of failure
 - No monitoring or observability
@@ -358,4 +369,3 @@ Total capacity after optimizations:
 - **`scalability-analysis`**: Deep performance analysis
 - **`pattern-recommendation`**: Design pattern guidance
 - **`api-design`**: REST API design review
-

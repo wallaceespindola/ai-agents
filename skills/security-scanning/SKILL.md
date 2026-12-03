@@ -83,4 +83,3 @@ trufflehog filesystem . --json
 - **`cicd-pipeline-setup`**: Scan in CI/CD
 - **`infrastructure-as-code`**: Scan IaC files
 - **`docker-setup`**: Scan container images
-

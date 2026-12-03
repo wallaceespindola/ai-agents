@@ -22,6 +22,7 @@ Run tests and verify code quality before commits.
 ## Python Projects (hiddenbeer, skipy, flashcards-app, PythonRuns)
 
 ### Testing with pytest
+
 ```bash
 # Run all tests
 make test                    # or pytest
@@ -42,36 +43,43 @@ pytest --lf
 ### Code Quality Tools
 
 1. **black** - Code formatter (opinionated, no config needed)
+
    ```bash
    black .                   # Format all Python files
    black --check .           # Check without modifying
    ```
 
 2. **isort** - Import sorting
+
    ```bash
    isort .                   # Sort imports
    isort --check-only .      # Check without modifying
    ```
 
 3. **flake8** - Linting (PEP 8 compliance)
+
    ```bash
    flake8 .                  # Lint all files
    flake8 --max-line-length=100 .
    ```
 
 4. **mypy** - Type checking
+
    ```bash
    mypy app/                 # Type check specific directory
    mypy --strict .           # Strict mode
    ```
 
 5. **bandit** - Security linting
+
    ```bash
    bandit -r app/            # Scan for security issues
    ```
 
 ### Pre-commit Hooks
+
 All Python projects have `.pre-commit-config.yaml`:
+
 ```bash
 pre-commit run --all-files    # Run all hooks
 pre-commit install            # Install git hooks
@@ -80,6 +88,7 @@ pre-commit install            # Install git hooks
 ## JavaScript/TypeScript Projects (Next.js frontends, skipy monorepo)
 
 ### Testing
+
 ```bash
 # hiddenbeer frontend
 npm test                      # Run Jest tests
@@ -93,23 +102,27 @@ pnpm --filter @skipy/client test    # Specific workspace
 ### Code Quality Tools
 
 1. **ESLint** - Linting
+
    ```bash
    npm run lint              # Run ESLint
    npm run lint:fix          # Auto-fix issues
    ```
 
 2. **Prettier** - Code formatter
+
    ```bash
    npm run format            # Format all files
    npm run format:check      # Check without modifying
    ```
 
 3. **TypeScript** - Type checking
+
    ```bash
    npm run type-check        # tsc --noEmit
    ```
 
 ### Configuration
+
 - **ESLint**: `.eslintrc.json` or `eslint.config.js`
 - **Prettier**: `.prettierrc`
 - **TypeScript**: `tsconfig.json` (strict mode enabled)
@@ -117,6 +130,7 @@ pnpm --filter @skipy/client test    # Specific workspace
 ## Java Projects (fake-data-springboot)
 
 ### Testing with Maven
+
 ```bash
 make test                     # mvn -B test
 mvn test -Dtest=UserControllerTest    # Single test class
@@ -124,11 +138,13 @@ mvn verify                    # Integration tests + unit tests
 ```
 
 ### Code Quality
+
 - **Lombok** - Reduces boilerplate (@Data, @Builder, etc.)
 - **Maven** - Build and dependency management
 - **Spring Boot Test** - Testing framework
 
 ### Test Structure
+
 ```
 src/test/java/
 ├── com/example/
@@ -140,12 +156,14 @@ src/test/java/
 ## Quality Standards
 
 ### Before Every Commit
+
 ```bash
 # Run this in project root
 make lint && make format && make test
 ```
 
 ### Coverage Goals
+
 - **Python backend**: Aim for 80%+ coverage
 - **Spring Boot**: Aim for 70%+ coverage
 - **Frontend**: Focus on critical paths (auth, payments, etc.)
@@ -153,6 +171,7 @@ make lint && make format && make test
 ### Common Issues
 
 1. **Import order errors** (Python):
+
    ```bash
    isort .                   # Fix automatically
    ```
@@ -162,11 +181,13 @@ make lint && make format && make test
    - Use black formatter (handles most cases)
 
 3. **TypeScript errors**:
+
    ```bash
    npm run type-check        # See all type errors
    ```
 
 4. **Test failures**:
+
    ```bash
    pytest -vv --tb=short     # Verbose output, short traceback
    ```
@@ -174,6 +195,7 @@ make lint && make format && make test
 ## CI/CD Integration
 
 All projects run quality checks in GitHub Actions:
+
 - Linting must pass
 - Tests must pass
 - Type checking must pass (TS projects)
@@ -193,6 +215,7 @@ Check `.github/workflows/` for CI configuration.
 ## Pre-commit Hook Setup
 
 If pre-commit hooks fail:
+
 ```bash
 # Check what failed
 git commit -m "message"      # See the failure output

@@ -102,4 +102,3 @@ description: Create comprehensive project plans with timelines, milestones and r
 - **`sprint-planning`**: Detailed sprint planning
 - **`risk-assessment`**: Risk identification
 - **`status-report-generator`**: Progress reporting
-

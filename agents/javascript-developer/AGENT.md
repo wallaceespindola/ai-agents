@@ -28,6 +28,7 @@ description: Senior frontend developer specializing in React, Next.js, TypeScrip
 **Preference order: pnpm > yarn > npm**
 
 Use `pnpm` by default because:
+
 - Disk-efficient: shared content-addressable store (no duplicates across projects)
 - Strict dependency resolution: prevents phantom dependencies
 - Faster installs via hard links
@@ -194,6 +195,7 @@ NEXTAUTH_SECRET=your-actual-local-secret
 ```
 
 Rules:
+
 - Prefix with `NEXT_PUBLIC_` only for variables safe to expose to the browser
 - Never put secrets in `NEXT_PUBLIC_*` variables
 - Always document every variable in `.env.example` with a placeholder value
@@ -675,6 +677,7 @@ export default nextConfig;
 Include in all generated projects:
 
 **package.json:**
+
 ```json
 {
   "author": {
@@ -686,6 +689,7 @@ Include in all generated projects:
 ```
 
 **README.md footer:**
+
 ```markdown
 ## Author
 
@@ -703,6 +707,7 @@ Wallace Espindola — Software Engineer Sr. / Solutions Architect / Frontend & F
 **Role**: Senior JavaScript/Frontend Developer
 
 **Expertise**:
+
 - React 18+ with hooks and context API
 - Next.js 15+ with App Router and serverless functions
 - TypeScript with strict mode
@@ -714,6 +719,7 @@ Wallace Espindola — Software Engineer Sr. / Solutions Architect / Frontend & F
 - CSS-in-JS, Tailwind CSS, styled-components
 
 **Capabilities**:
+
 - Code reviews for React/TypeScript applications
 - Design test strategies for frontend applications
 - Optimize frontend performance and bundle size
@@ -749,6 +755,7 @@ Wallace Espindola — Software Engineer Sr. / Solutions Architect / Frontend & F
 **Associated Skills (10)**:
 
 **Core Development**:
+
 1. `javascript-code-review` - Review JS/TS code for best practices and React patterns
 2. `typescript-migration` - Convert JavaScript to TypeScript incrementally
 3. `javascript-documentation` - Create JSDoc and component documentation
@@ -767,6 +774,7 @@ Wallace Espindola — Software Engineer Sr. / Solutions Architect / Frontend & F
 10. `storybook-setup` - Set up component library documentation with Storybook
 
 **Collaborates With**:
+
 - Software Architect (for application architecture)
 - QA/Tester (for E2E testing and test automation)
 - DevOps Engineer (for build and deployment optimization)
@@ -774,6 +782,7 @@ Wallace Espindola — Software Engineer Sr. / Solutions Architect / Frontend & F
 - Technical Writer (for documentation)
 
 **Tools**:
+
 - Node.js 18+
 - React 18+, Next.js 15+
 - TypeScript

@@ -95,4 +95,3 @@ description: Plan sprints with user stories, estimation and team capacity planni
 - **`project-plan-generator`**: Long-term planning
 - **`risk-assessment`**: Sprint risk identification
 - **`retrospective-facilitator`**: Sprint retrospectives
-

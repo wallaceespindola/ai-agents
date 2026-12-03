@@ -23,6 +23,7 @@ description: Set up and configure Storybook for component library documentation 
 ```
 
 **Example**:
+
 ```
 /storybook-setup React component library with TypeScript, Tailwind CSS and accessibility testing
 ```
@@ -32,23 +33,27 @@ description: Set up and configure Storybook for component library documentation 
 The skill sets up complete Storybook configuration:
 
 ### 1. Storybook Installation
+
 - **Initialize**: npx sb init command
 - **Framework Setup**: React, Vue, Angular, Svelte configurations
 - **Webpack/Vite**: Modern bundler configuration
 - **TypeScript**: Full TypeScript support
 
 ### 2. Story Structure
+
 - **Component Story Format (CSF)**: Modern story format
 - **Argon Control**: Interactive prop manipulation
 - **Decorators**: Global and story-level decorators
 - **Subcomponents**: Document related components
 
 ### 3. Add-ons
+
 - **Essentials**: Docs, Controls, Actions, Viewport
 - **Custom Add-ons**: Accessibility, Visual regression, Interaction
 - **Third-party**: Figma, Chromatic, Percy integration
 
 ### 4. Documentation
+
 - **MDX**: Write stories with markdown
 - **DocsPage**: Auto-generated documentation
 - **Description**: Component and prop descriptions
@@ -57,6 +62,7 @@ The skill sets up complete Storybook configuration:
 ## Configuration
 
 **Storybook Setup (main.ts)**:
+
 ```typescript
 import type { StorybookConfig } from "@storybook/react-webpack5";
 
@@ -362,6 +368,7 @@ export const ConfirmationFlow: Story = {
 ## Best Practices
 
 ### 1. Story Organization
+
 ```
 src/
 ├── components/
@@ -374,11 +381,13 @@ src/
 ```
 
 ### 2. Naming Convention
+
 - Title: `Components/ComponentName`
 - Exported names: `Primary`, `Secondary`, `Disabled`, etc.
 - Stories reflect prop variations
 
 ### 3. Controls Documentation
+
 ```typescript
 argTypes: {
   size: {
@@ -393,6 +402,7 @@ argTypes: {
 ```
 
 ### 4. Default Props
+
 ```typescript
 const meta = {
   component: Button,
@@ -406,12 +416,14 @@ const meta = {
 ## Add-ons Configuration
 
 **Essential Add-ons** (automatic):
+
 - Docs: Component documentation
 - Controls: Interactive prop editor
 - Actions: Event logging
 - Viewport: Responsive testing
 
 **Recommended Add-ons**:
+
 ```typescript
 addons: [
   "@storybook/addon-essentials",

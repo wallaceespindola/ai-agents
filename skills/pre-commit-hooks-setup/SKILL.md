@@ -12,6 +12,7 @@ description: Master pre-commit framework, hook chaining, custom hooks, linting i
 Pre-commit hooks automate code quality checks before committing. This skill covers framework setup, hook configuration and integration.
 
 **What it does:**
+
 - Configures pre-commit framework
 - Chains multiple linting tools
 - Implements custom hooks
@@ -22,6 +23,7 @@ Pre-commit hooks automate code quality checks before committing. This skill cove
 - Documents team standards
 
 **Perfect for:**
+
 - Enforcing code quality
 - Preventing bad commits
 - Automating formatting

@@ -23,6 +23,7 @@ description: Design React components using best patterns, composition, rendering
 ```
 
 **Example**:
+
 ```
 /react-component-patterns Form component with validation, error handling and auto-save
 ```
@@ -32,6 +33,7 @@ description: Design React components using best patterns, composition, rendering
 The skill covers comprehensive React component design patterns:
 
 ### 1. Component Composition Patterns
+
 - **Presentational Components**: UI-focused, receive props, no state
 - **Container Components**: Logic and state management
 - **Compound Components**: Parent and child work together (Dialog, Tabs, Form)
@@ -40,6 +42,7 @@ The skill covers comprehensive React component design patterns:
 - **Custom Hooks**: Logic extraction and reuse
 
 ### 2. Props Architecture
+
 - **Single Responsibility**: Each prop has one purpose
 - **Prop Types**: TypeScript interfaces for type safety
 - **Default Props**: Sensible defaults for optional props
@@ -47,6 +50,7 @@ The skill covers comprehensive React component design patterns:
 - **Controlled vs Uncontrolled**: Component control strategy
 
 ### 3. State Management Patterns
+
 - **useState**: Simple component state
 - **useReducer**: Complex state with multiple transitions
 - **useContext**: Shared state across components
@@ -54,6 +58,7 @@ The skill covers comprehensive React component design patterns:
 - **Lifting State**: Shared state between siblings
 
 ### 4. Performance Optimization
+
 - **React.memo**: Skip re-renders when props don't change
 - **useMemo**: Memoize expensive calculations
 - **useCallback**: Memoize function references
@@ -61,6 +66,7 @@ The skill covers comprehensive React component design patterns:
 - **Virtual Lists**: Render only visible items
 
 ### 5. Accessibility (a11y)
+
 - **Semantic HTML**: Proper element selection
 - **ARIA Attributes**: Accessibility tree annotations
 - **Keyboard Navigation**: Full keyboard support
@@ -70,6 +76,7 @@ The skill covers comprehensive React component design patterns:
 ## Configuration
 
 **TypeScript Component Template**:
+
 ```typescript
 interface ComponentProps {
   // Define all props with types
@@ -88,6 +95,7 @@ export const Component: React.FC<ComponentProps> = ({
 ```
 
 **ESLint Rules for Components**:
+
 ```json
 {
   "rules": {
@@ -345,11 +353,13 @@ const LoginForm = () => {
 ## Best Practices
 
 ### 1. Component Size
+
 - **Target**: 100-200 lines max
 - **Too Large?**: Extract sub-components
 - **Example**: Form component → Input, Button, ErrorMessage sub-components
 
 ### 2. Prop Drilling Avoidance
+
 ```typescript
 // ❌ Bad: Props drilled through many levels
 <Parent value={value}>
@@ -370,6 +380,7 @@ const ValueContext = createContext(null);
 ```
 
 ### 3. Render Props vs Hooks
+
 ```typescript
 // Old Pattern (still valid)
 <DataFetcher
@@ -382,6 +393,7 @@ const data = useDataFetcher();
 ```
 
 ### 4. Naming Conventions
+
 - **Components**: PascalCase (Button, UserCard)
 - **Hooks**: camelCase starting with "use" (useForm, useLocalStorage)
 - **Props**: camelCase (isActive, onSubmit)

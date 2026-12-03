@@ -101,6 +101,7 @@ pip install python-pptx pyyaml markdown
 ```
 
 **Optional** (for Google Slides support):
+
 ```bash
 pip install google-auth google-api-python-client google-auth-oauthlib
 ```
@@ -321,6 +322,7 @@ presentations/my-talk/my-talk.pptx
 ### 1. Structure Articles for Better Slides
 
 **Good:**
+
 ```markdown
 ## Key Concepts
 [Brief intro paragraph]
@@ -430,6 +432,7 @@ Error: Could not find article: docs/articles/my-file.md
 ```
 
 **Solution:**
+
 - Check file path is correct
 - Articles should be in `docs/articles/` folder
 - Use full path in command: `docs/articles/my-file.md`
@@ -441,6 +444,7 @@ Generated slides have code as plain text
 ```
 
 **Solution:**
+
 - Code blocks need language specifier: \`\`\`python (not just \`\`\`)
 - Supported: java, python, javascript, go, rust, sql, bash, etc.
 - Check code block is closed with \`\`\`
@@ -452,6 +456,7 @@ PPTX has broken image links
 ```
 
 **Solution:**
+
 - Image paths must be relative: `![alt](./images/diagram.png)`
 - Store images in same folder as article or in `docs/images/`
 - Ensure images exist before generating slides
@@ -478,6 +483,7 @@ Error: Authentication failed
 ```
 
 **Solution:**
+
 - Download Google service account JSON
 - Set path in .env: `GOOGLE_SLIDES_SERVICE_ACCOUNT_JSON=./path/to/credentials.json`
 - Ensure credentials file is not in .gitignore (or use .env variable)
@@ -597,22 +603,26 @@ slides-creator convert docs/articles/my-talk.md --output pptx
 ## Next Steps
 
 ### First Time?
+
 1. ✅ Copy `docs/ARTICLE_TEMPLATE.md` to `docs/articles/`
 2. ✅ Write your article content
 3. ✅ Run: `slides-creator convert docs/articles/your-article.md --output pptx`
 4. ✅ Open the PowerPoint file and present!
 
 ### Want to Publish?
+
 1. Generate slides: `slides-creator convert ...`
 2. Upload PowerPoint to Speaker Deck manually, or
 3. Set up Speaker Deck API key for automatic publishing
 
 ### Want to Collaborate?
+
 1. Generate Google Slides: `slides-creator convert ... --output google-slides`
 2. Share the link with your team
 3. Collaborate in browser
 
 ### Want More Control?
+
 1. Edit `skills/slides-creator/config/slide_config.yaml` for themes
 2. Customize `.env` for presentation settings
 3. Use command-line options for one-off customizations

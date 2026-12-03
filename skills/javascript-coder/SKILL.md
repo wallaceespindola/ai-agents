@@ -10,6 +10,7 @@ Generate production-ready JavaScript and TypeScript projects that complement tec
 ## When to Use This Skill
 
 Use this skill when:
+
 - Writing a JavaScript/TypeScript tutorial and want readers to access complete working code
 - Demonstrating a design pattern with a full implementation
 - Building a case study with actual running code
@@ -83,6 +84,7 @@ project-name/
 ### 1. Project Configuration
 
 **package.json Setup:**
+
 - Project metadata (name, version, description)
 - Scripts for dev, build, test
 - Dependencies with versions
@@ -91,6 +93,7 @@ project-name/
 - Testing configuration
 
 **Example package.json:**
+
 ```json
 {
   "name": "project-name",
@@ -118,6 +121,7 @@ project-name/
 ```
 
 **TypeScript Configuration:**
+
 - Strict mode enabled
 - Modern target (ES2020+)
 - Module resolution
@@ -141,6 +145,7 @@ project-name/
 ### 2. Code Organization
 
 **Components (React):**
+
 - Functional components with hooks
 - TypeScript interfaces for props
 - Clear component responsibilities
@@ -148,17 +153,20 @@ project-name/
 - Proper error boundaries
 
 **Services/Business Logic:**
+
 - Separation from components
 - Pure functions
 - Type-safe implementations
 - Error handling
 
 **Utilities:**
+
 - Helper functions
 - Constants
 - Configuration
 
 **Types:**
+
 - Centralized type definitions
 - Interface definitions
 - Type guards
@@ -167,22 +175,26 @@ project-name/
 ### 3. Testing Strategy
 
 **Unit Tests:**
+
 - Service/utility function tests
 - Hook tests with react-hooks-testing-library
 - Pure function testing
 
 **Component Tests:**
+
 - Render testing with React Testing Library
 - User interaction testing
 - Props validation
 - State changes
 
 **Integration Tests:**
+
 - Multiple components working together
 - Data flow testing
 - User workflows
 
 **Test Organization:**
+
 ```
 src/
 ├── hooks/
@@ -205,6 +217,7 @@ tests/
 ### 4. Documentation
 
 **README.md should include:**
+
 - Project description and purpose
 - Prerequisites (Node version, npm/pnpm)
 - Setup instructions (git clone, npm install)
@@ -216,6 +229,7 @@ tests/
 - Article reference
 
 **SETUP.md should include:**
+
 - Development environment setup
 - IDE configuration (VS Code, WebStorm)
 - Debugging setup
@@ -223,6 +237,7 @@ tests/
 - Troubleshooting
 
 **Inline code documentation:**
+
 - JSDoc comments for functions
 - Type definitions are documentation
 - Complex logic explanations
@@ -231,6 +246,7 @@ tests/
 ### 5. Linking to Articles
 
 **In article (/docs/ARTICLE.md):**
+
 ```markdown
 ## Running the Example
 
@@ -246,9 +262,11 @@ npm run dev
 Then follow the instructions in README.md.
 
 Key files:
+
 - `src/hooks/useHook.ts` - Custom hook implementation
 - `src/components/Component.tsx` - Component using the hook
 - `src/components/Component.test.tsx` - Tests demonstrating usage
+
 ```
 
 **In code (README.md):**
@@ -266,6 +284,7 @@ For detailed explanation of design decisions, see the article.
 ### React Component Project
 
 **Files to generate:**
+
 - Functional components with React hooks
 - Custom hooks (useState, useEffect, useContext, etc.)
 - Props interfaces with TypeScript
@@ -275,6 +294,7 @@ For detailed explanation of design decisions, see the article.
 - Integration tests
 
 **Key features:**
+
 - TypeScript strict mode
 - React 18+ with hooks
 - Functional components only
@@ -285,6 +305,7 @@ For detailed explanation of design decisions, see the article.
 ### Node.js Backend Project
 
 **Files to generate:**
+
 - Express or Fastify application
 - Route handlers
 - Service/business logic layer
@@ -296,6 +317,7 @@ For detailed explanation of design decisions, see the article.
 - Integration tests
 
 **Key features:**
+
 - Async/await throughout
 - Type-safe with TypeScript
 - Error handling patterns
@@ -305,6 +327,7 @@ For detailed explanation of design decisions, see the article.
 ### Design Pattern Implementation
 
 **Example: Observer Pattern**
+
 ```
 Files:
 - observer.ts (Observer and Subject types)
@@ -314,6 +337,7 @@ Files:
 ```
 
 **Example: Factory Pattern**
+
 ```
 Files:
 - factory.ts (Factory implementation)
@@ -325,6 +349,7 @@ Files:
 ### Async/Promise Patterns
 
 **Files to generate:**
+
 - Promise handling examples
 - Async/await patterns
 - Error handling in async code
@@ -334,6 +359,7 @@ Files:
 - Comprehensive tests
 
 **Key features:**
+
 - Modern async/await
 - Error handling
 - Type-safe promise handling
@@ -403,6 +429,7 @@ my-repo/
 ### Code Quality
 
 ✅ **Do:**
+
 - Use TypeScript in strict mode
 - Name variables and functions clearly
 - Keep functions small and focused
@@ -414,6 +441,7 @@ my-repo/
 - Use destructuring for cleaner code
 
 ❌ **Avoid:**
+
 - Using `any` type
 - Long functions doing multiple things
 - var (use const/let)
@@ -427,6 +455,7 @@ my-repo/
 ### React Specific
 
 ✅ **Do:**
+
 - Use functional components with hooks
 - Custom hooks for reusable logic
 - Proper dependency arrays in useEffect
@@ -437,6 +466,7 @@ my-repo/
 - Split components into smaller pieces
 
 ❌ **Avoid:**
+
 - Class components (unless necessary)
 - Missing or wrong dependency arrays
 - State in props
@@ -448,6 +478,7 @@ my-repo/
 ### Testing
 
 ✅ **Do:**
+
 - Test user behavior, not implementation
 - Use React Testing Library patterns
 - Test error cases
@@ -458,6 +489,7 @@ my-repo/
 - Test accessibility
 
 ❌ **Avoid:**
+
 - Over-mocking (mock at boundaries)
 - Testing implementation details
 - Snapshots as primary assertion
@@ -469,6 +501,7 @@ my-repo/
 ### TypeScript
 
 ✅ **Do:**
+
 - Use strict mode
 - Define types for parameters and returns
 - Use interfaces for objects
@@ -477,6 +510,7 @@ my-repo/
 - Avoid type assertions (let types flow)
 
 ❌ **Avoid:**
+
 - Using `any` everywhere
 - Loose types (implicit any)
 - Over-typing simple things
@@ -497,6 +531,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - react
 - react-dom
 - typescript
@@ -518,6 +553,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - express or fastify
 - typescript
 - jest
@@ -534,6 +570,7 @@ Key files:
 ```
 
 **Dependencies:**
+
 - typescript
 - jest
 
@@ -549,12 +586,14 @@ Key files:
 ```
 
 **Dependencies:**
+
 - typescript
 - jest
 
 ## File Generation Checklist
 
 ### Configuration Files
+
 - [ ] package.json with scripts and dependencies
 - [ ] tsconfig.json with strict mode
 - [ ] jest.config.js with TypeScript support
@@ -564,6 +603,7 @@ Key files:
 - [ ] .env.example with environment variables
 
 ### Source Code
+
 - [ ] src/index.ts or main entry point
 - [ ] src/types/ with TypeScript definitions
 - [ ] src/services/ with business logic
@@ -574,6 +614,7 @@ Key files:
 - [ ] Configuration management
 
 ### Tests
+
 - [ ] tests/setup.ts with test configuration
 - [ ] tests/fixtures.ts with test data
 - [ ] Unit tests for each module
@@ -582,6 +623,7 @@ Key files:
 - [ ] Test configuration and helpers
 
 ### Documentation
+
 - [ ] README.md with complete setup
 - [ ] SETUP.md with development guide
 - [ ] JSDoc comments for public functions
@@ -589,6 +631,7 @@ Key files:
 - [ ] Links to article
 
 ### Quality
+
 - [ ] All tests pass
 - [ ] No TypeScript errors
 - [ ] No ESLint errors
@@ -626,6 +669,7 @@ npm start               # Run production build
 ## Dependency Management
 
 **Modern approach with package.json:**
+
 ```json
 {
   "dependencies": {
@@ -640,6 +684,7 @@ npm start               # Run production build
 ```
 
 **Version specifications:**
+
 - `^` - allow minor/patch updates
 - `~` - allow patch updates only
 - Exact version - no updates
@@ -647,6 +692,7 @@ npm start               # Run production build
 ## Code Style & Formatting
 
 **ESLint + Prettier:**
+
 ```json
 // .eslintrc.json
 {
@@ -686,6 +732,7 @@ npm start               # Run production build
 Article shows how to build component. Code shows complete working implementation.
 
 Reader can:
+
 - Follow article step by step
 - See complete working code
 - Run and test locally
@@ -697,6 +744,7 @@ Reader can:
 Article explains pattern. Code shows real, working implementation.
 
 Reader can:
+
 - Learn pattern from article
 - See production-ready code
 - Run tests to see pattern work
@@ -707,6 +755,7 @@ Reader can:
 Article explains async concepts. Code shows real examples running.
 
 Reader can:
+
 - Understand async patterns
 - See practical implementations
 - Run and modify examples
@@ -730,6 +779,7 @@ Reader can:
 ---
 
 This skill works best combined with:
+
 - **javascript-content** for JavaScript expertise and guidance
 - **code-examples-generator** for snippet generation
 - **markdown-formatter** for documentation formatting

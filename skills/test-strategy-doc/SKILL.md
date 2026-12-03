@@ -22,6 +22,7 @@ description: Create comprehensive testing strategies covering unit, integration,
 ```
 
 **Example**:
+
 ```
 /test-strategy-doc Web application with critical payment processing
 ```
@@ -235,4 +236,3 @@ description: Create comprehensive testing strategies covering unit, integration,
 - **`test-case-generator`**: Test case creation
 - **`cicd-pipeline-setup`**: Automated testing in CI/CD
 - **`bug-report-generator`**: Defect documentation
-
