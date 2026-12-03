@@ -68,7 +68,7 @@ For code-heavy topics, generate the examples with `java-coder`, `python-coder` o
 
 ## Phase 2: outline the series
 
-Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all nine. Adding Hashnode or HackerNoon to an existing series is the same job at smaller scale: outline the two new angles against the seven existing articles, then draft, banner, diagram, photo, glossary and review only those two.
+Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all nine plus the Speaker Deck talk. Adding Hashnode or HackerNoon to an existing series is the same job at smaller scale: outline the two new angles against the seven existing articles, then draft, banner, diagram, photo, glossary and review only those two.
 
 ## Phase 3: per-platform drafts
 
@@ -145,7 +145,7 @@ Owned by `slides-creator` (its "Speaker Deck, PowerPoint and Google Slides deliv
 
 - `docs/presentations/slides.md` in Marp, speaker notes as HTML comments, title slide with "Wallace Espindola, Solution Architect", closing slide with the repo link. Title in Title Case, matching the Speaker Deck title.
 - `make slides` exports the PDF (Speaker Deck takes PDF only) and the Marp PPTX. For an editable deck that imports cleanly into Google Slides and Keynote, build the PPTX with python-pptx (Arial, Courier New, real speaker notes) and apply slides-creator's notes-master fix, then run its Keynote open test.
-- Write `docs/presentations/GOOGLE_SLIDES.md` from the reference repo's: get the file, open or import in Google Slides, Keynote, Speaker Deck PDF upload.
+- Write `docs/presentations/GOOGLE_SLIDES.md` from the reference repo's: get the file, open or import in Google Slides, Keynote, Speaker Deck PDF upload. Its Speaker Deck section holds the upload fields ready to paste: `- **Title:** <title slide text>`, `- **Category:** Technology`, `- **Language:** English`, `- **Visibility:** Only me ...`, then `**Description:**` and a `text` block (what and why, what the talk covers, `Code and examples: <repo URL>`; blank line between paragraphs). `check_series.py` checks it.
 
 ## Phase 5b: glossary
 
@@ -164,6 +164,6 @@ Commit the drafts to the series repo (ask before pushing if the repo is new), th
 - [ ] **Drafts:** matrix requirements met, identical snippets, "Examples repository" line and footer
 - [ ] **Humanizer:** `humanizer` agent (or `humanizer`, `avoid-ai-writing`, `ai-check`) run on every draft, facts/code/links/headings/footer unchanged, final `ai-check` score recorded
 - [ ] **Images:** banner per platform at verified size, at least one diagram each with alt text, sources next to PNGs, one credited Unsplash photo mid-article (free license, not Unsplash+)
-- [ ] **Slides:** Marp source, PDF and PPTX exported, PPTX opens in Keynote, GOOGLE_SLIDES.md written
+- [ ] **Slides:** Marp source, PDF and PPTX exported, PPTX opens in Keynote, GOOGLE_SLIDES.md written with the Speaker Deck title and description
 - [ ] **Glossary:** `docs/glossary.md` defines every acronym used in the repo docs, articles and slides (run after the last draft lands)
 - [ ] **Hand off:** drafts committed, `article-cross-review` run, nothing posted

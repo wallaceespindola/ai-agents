@@ -457,6 +457,9 @@ markdown-formatter (archive issues)
 | DZone | dzone-article | 1500-4000 | Enterprise patterns |
 | JavaPro | javapro-magazine | 3000-6000 | Advanced Java only |
 | InfoQ | infoq-article | 2000-3000 | Research-informed patterns |
+| Hashnode | hashnode-formatter | 1500-3000 | Deep dives, build logs |
+| HackerNoon | hackernoon-formatter | 1000-2500 | Story-driven opinion |
+| Speaker Deck | slides-creator | One deck (PDF) | Talk for the series |
 | Blog | sr-tech-blog | 2000-10k+ | Full creative control |
 
 ### By Language (Choose 1)
@@ -570,7 +573,7 @@ markdown-formatter (archive issues)
 | **Architecture/Design** | 1 |
 | **Visual Skills** | 3 |
 | **Supporting Skills** | 4 |
-| **Platforms Supported** | 8 (LinkedIn, Medium, Dev.to, Substack, DZone, JavaPro, InfoQ, Blog) |
+| **Platforms Supported** | 11 (LinkedIn, Medium, Dev.to, Substack, DZone, JavaPro, InfoQ, Hashnode, HackerNoon, Speaker Deck, Blog) |
 | **Languages Supported** | 3 |
 | **Coder Project Types** | 3 (Maven/Spring, Poetry/FastAPI, npm/React) |
 | **Diagram Types** | 16+ (Mermaid + PlantUML combined) |

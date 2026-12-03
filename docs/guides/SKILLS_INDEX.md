@@ -476,7 +476,7 @@ The primary agent for this system. Orchestrates multiple skills to create profes
 ### Tech Content Series (pipeline: write)
 
 **Location**: `skills/article-cross-writing/SKILL.md`
-**Purpose**: Turn one idea or repo into a series around one shared GitHub repo (single source of truth for examples, diagrams and docs): seven platform articles with different angles, titles and lengths, banners, diagrams and a Marp deck exported to PPTX/PDF for Google Slides and Speaker Deck. Writes local drafts only
+**Purpose**: Turn one idea or repo into a series around one shared GitHub repo (single source of truth for examples, diagrams and docs): nine platform articles (Hashnode and HackerNoon included) with different angles, titles and lengths, banners, diagrams and a Marp deck exported to PPTX/PDF for Google Slides and Speaker Deck. Writes local drafts only
 
 ---
 
@@ -490,7 +490,7 @@ The primary agent for this system. Orchestrates multiple skills to create profes
 ### Article Cross-Posting (pipeline: post)
 
 **Location**: `skills/article-cross-posting/SKILL.md`
-**Purpose**: Only on the user's explicit per-platform command, post a finished article series to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ and JavaPro via browser automation (HTML clipboard pipeline, image placeholders, publish-vs-draft policy) and keep local and posted versions aligned
+**Purpose**: Only on the user's explicit per-platform command, post a finished article series to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode, HackerNoon and Speaker Deck via browser automation (HTML clipboard pipeline, image placeholders, publish-vs-draft policy) and keep local and posted versions aligned
 
 ---
 
@@ -729,7 +729,7 @@ The primary agent for this system. Orchestrates multiple skills to create profes
 
 **Best For**:
 
-- Final gate before submitting to Medium, Dev.to, DZone, InfoQ, JavaPro, LinkedIn, Substack or a blog
+- Final gate before submitting to Medium, Dev.to, DZone, InfoQ, JavaPro, LinkedIn, Substack, Hashnode, HackerNoon or a blog
 - Catching problems before editors or readers do
 
 ### MarkItDown
@@ -786,6 +786,10 @@ The primary agent for this system. Orchestrates multiple skills to create profes
 - **Substack**: substack-newsletter
 - **DZone**: dzone-article
 - **JavaPro**: javapro-magazine
+- **InfoQ**: infoq-article
+- **Hashnode**: hashnode-formatter
+- **HackerNoon**: hackernoon-formatter
+- **Speaker Deck**: slides-creator
 - **Personal/Company Blog**: sr-tech-blog
 - **All platforms**: markdown-formatter, seo-optimizer, code-examples-generator, article-review
 

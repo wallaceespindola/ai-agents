@@ -140,10 +140,15 @@ Don't:
 
 | Platform | Opening | Voice | Typical sections | Close |
 | --- | --- | --- | --- | --- |
-| Dev.to | The uneven situation in 2-3 short paragraphs, repo link, "This article covers the hands-on part" | Practical, "you" heavy, files and commands | the files, the loop, troubleshooting, Recap, Try it yourself | question CTA, AI disclosure, footer |
+| Dev.to | The uneven situation in 2-3 short paragraphs, repo link, "This article covers the hands-on part" | Practical, "you" heavy, files and commands | the files, the loop, troubleshooting, Recap, Try it yourself | question CTA, footer |
 | Medium | A scene ("Two people sit next to each other...") and his position | Reflective essay, most "I", says what he thinks and doesn't | the gap, why the obvious fix fails, what changes, Wrapping up (bulleted views) | several questions in one short paragraph |
 | LinkedIn | The business situation, paid capacity sitting idle | Leader angle: what a lead decides, measures and pilots; no tables | the problem leaders see, principle, roles, ownership, what to measure, how to pilot | "Let me know your thoughts", hashtag line |
 | Substack | "Hey folks," then "Some team economics first." | Coffee-length, most conversational, "This issue is the coffee-length version" | one habit, what it looks like, where it doesn't pay off, "Try this on Monday" | "Hit reply or drop a comment. I read every one." |
 | DZone | Analytical statement of the problem, author block first | Governance and process, roles, gates, metrics; states it is a proposal | the model in one paragraph, roles, gates, trade-offs, takeaways | "I'm curious whether..." |
-| InfoQ | "Key Takeaways", then where current practice stops | Editorial, neutral, cited, fewer contractions, no "Hey" | history of the idea with dated sources, the pattern, risks, References | About the author, AI disclosure, exclusivity note |
+| InfoQ | "Key Takeaways", then where current practice stops | Editorial, neutral, cited, fewer contractions, no "Hey" | history of the idea with dated sources, the pattern, risks, References | About the author, exclusivity note |
 | JavaPro | Abstract, then the situation in one paragraph | Technical walkthrough for "the people who will read the diff" | design choice and why, listings, test mapping, References | author bio, footer |
+| Hashnode | The goal he set himself and what he built, repo link, what the log covers and doesn't | Build log, first person, developer to developer: first version, what broke, the fix | one section per dead end with the code and the test that pins it, what still isn't covered | short summary, one question, footer |
+| HackerNoon | One concrete scene or file he opened, then the opinion it changed | Story first, then a contrarian take argued with code and samples; most opinionated, still no hype | the scene, the evidence, where the view doesn't fit, what to do | one question, footer; TL;DR in front matter only |
+| Speaker Deck | Title slide, then the situation in plain words | Short slide text, spoken first-person notes; description in 2 prose paragraphs plus the repo link | problem, map, walkthrough, code, pitfalls, Wrapping up | question slide, then repo link and profiles |
+
+The Hashnode, HackerNoon and Speaker Deck rows come from the matrix in `SKILL.md` and the `demystify-banking-formats` drafts, not from a published, author-approved series. Refresh them once one is approved.

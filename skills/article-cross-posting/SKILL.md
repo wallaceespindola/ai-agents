@@ -99,7 +99,7 @@ steps for both modes live in `hashnode-formatter` and `hackernoon-formatter`.
 
 ## Speaker Deck (talk PDF)
 
-On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, upload the deck PDF from `docs/presentations/` (Speaker Deck takes PDF only, exported by `make slides`), set the title (same as the deck's title slide), description and category, and leave it unpublished for the author to review and publish.
+On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, upload the deck PDF from `docs/presentations/` (Speaker Deck takes PDF only, exported by `make slides`), set the title (same as the deck's title slide), description and category (all ready in the Speaker Deck section of `docs/presentations/GOOGLE_SLIDES.md`), and leave it unpublished for the author to review and publish.
 
 - **Visibility first.** The form defaults to "Anyone now", and selecting the PDF creates the deck at once (URL jumps to `/<user>/<slug>/edit`). Set `talk[view_policy]` to `private` ("Only me") *before* choosing the file, then fill `#talk_name`, `#talk_description`, `talk[category_id]` (Technology) and `talk[language_id]` (English) and click "Save this deck". The deck page then shows a "Draft" badge. If the PDF went up first, switch to "Only me" and save immediately, and tell the author it was briefly public.
 - **Title:** exactly the title slide's text, punctuation included (no comma the slide doesn't have).

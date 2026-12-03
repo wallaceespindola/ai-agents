@@ -34,7 +34,7 @@ The AI Agents system provides specialized agents for every major software engine
 
 ### Associated Skills (22)
 **Language Skills**: Java content, Python content, JavaScript content
-**Platform Skills**: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ, Blog
+**Platform Skills**: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ, Hashnode, HackerNoon, Blog
 **Generator Skills**: Java coder, Python coder, JavaScript coder
 **Supporting Skills**: Slides creator, Image generator, Diagram creator, Markdown formatter, Code examples, Architecture & patterns, SEO optimizer
 

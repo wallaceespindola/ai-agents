@@ -155,6 +155,9 @@ Choose your platform and use the relevant formatter skill to optimize for that p
 | **DZone** | Enterprise patterns | 1500-4000 | Flexible |
 | **JavaPro** | Enterprise Java | 3000-6000 | 1-2/month |
 | **InfoQ** | Research-informed | 2000-3000 | Flexible |
+| **Hashnode** | Deep dives, build logs | 1500-3000 | Per series |
+| **HackerNoon** | Story-driven opinion | 1000-2500 | Per series |
+| **Speaker Deck** | Talk PDF (slides-creator) | One deck | Per series |
 | **Blog** | Full control | 2000-10k+ | Your pace |
 
 ---
@@ -176,7 +179,7 @@ Each has expertise skills with best practices and patterns.
 - python-content
 - javascript-content
 
-### Platform Skills (8)
+### Platform Skills (10)
 - linkedin-pulse-formatter
 - medium-optimizer
 - devto-formatter
@@ -184,6 +187,8 @@ Each has expertise skills with best practices and patterns.
 - dzone-article
 - javapro-magazine
 - infoq-article
+- hashnode-formatter
+- hackernoon-formatter
 - sr-tech-blog
 
 ### Coder Skills (3)

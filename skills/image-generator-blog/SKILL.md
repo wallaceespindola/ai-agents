@@ -41,6 +41,8 @@ Use this skill when:
 | Personal blog | 1200x630px (OG standard) |
 | DZone | 1200x628px (DZone standard) |
 | InfoQ | 1024x768px (4:3) proposed — editors control final art |
+| Hashnode (cover) | 1600x840px |
+| HackerNoon (featured image) | 1400x600px, max 5 MB |
 | JavaPro | 1200x630px proposed — editors control final art |
 
 #### File Format

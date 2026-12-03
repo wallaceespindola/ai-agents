@@ -929,6 +929,14 @@ After 4 weeks exclusivity:
 
 ---
 
+## 🔹 Hashnode, HackerNoon and Speaker Deck
+
+- **Hashnode**: deep dive or build log, first person, 1,500-3,000 words, cover 1600x840. Rules: `skills/hashnode-formatter`.
+- **HackerNoon**: story-driven opinion, 1,000-2,500 words, TL;DR in settings, featured image 1400x600, editorial review. Rules: `skills/hackernoon-formatter`.
+- **Speaker Deck**: the series talk as PDF, title identical to the title slide, prose description with the repo link. Rules: `skills/slides-creator` and `skills/article-cross-posting`.
+
+---
+
 ## Platform Comparison Table
 
 | Aspect | LinkedIn | Medium | Dev.to | Substack | DZone | InfoQ | JavaPro |
@@ -1056,7 +1064,7 @@ Start with **Medium** or **sr-tech-blog** as your comprehensive version.
 🎯 **For Subscribers**: Substack + Blog
 🎯 **For Broad Reach**: Medium + LinkedIn + Blog
 🎯 **For Research/Analysis**: InfoQ + Medium + Substack
-🎯 **Complete coverage**: All 7 platforms + Blog (requires discipline but highest reach)
+🎯 **Complete coverage**: All 9 platforms + Speaker Deck + Blog (requires discipline but highest reach)
 
 **Recommended starter combinations:**
 - **Quick start** (1-2 hours/week): LinkedIn + Dev.to

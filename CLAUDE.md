@@ -360,7 +360,7 @@ my-agent/
 
 ### Article Publishing Rules
 
-- Every article written for a publishing platform (Dev.to, Medium, LinkedIn, DZone, InfoQ, JavaPro, Substack, blog) ships with a **banner/featured image** — created via `skills/image-generator-blog` (per-platform dimensions table inside). Not optional.
+- Every article written for a publishing platform (Dev.to, Medium, LinkedIn, DZone, InfoQ, JavaPro, Substack, Hashnode, HackerNoon, blog) ships with a **banner/featured image** — created via `skills/image-generator-blog` (per-platform dimensions table inside). Not optional.
 - Every finished draft passes through `skills/article-review` (pre-publication editorial gate: fabricated stats, AI-isms, code correctness, platform compliance, banner, links/metadata → PASS/FIX/POLISH) before delivery.
 
 Full details: `AGENTS.md` · `docs/AGENTS_GUIDE.md` · `docs/guides/SKILLS_INDEX.md`

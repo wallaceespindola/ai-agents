@@ -1,6 +1,6 @@
 ---
 name: article-review
-description: Use when a technical article draft is complete and needs a pre-publication editorial review — before submitting to Medium, Dev.to, DZone, InfoQ, JavaPro, LinkedIn, Substack or a blog. Catches fabricated statistics, AI-sounding prose, broken code, missing platform requirements and weak structure.
+description: Use when a technical article draft is complete and needs a pre-publication editorial review — before submitting to Medium, Dev.to, DZone, InfoQ, JavaPro, LinkedIn, Substack, Hashnode, HackerNoon or a blog, or uploading a talk to Speaker Deck. Catches fabricated statistics, AI-sounding prose, broken code, missing platform requirements and weak structure.
 ---
 
 # Article Review — Pre-Publication Editorial Checklist
@@ -94,6 +94,9 @@ Check only the gates for the target platform(s):
 | Dev.to | Max 4 frontmatter tags; 1500-3000 words; no AI-assistance sentence or `#abotwrotethis` (the editor's AI selector covers it); cover 1000x420 |
 | Substack | Conversational voice; flowing prose, light headers; cover at least 1200x630 |
 | JavaPro | 15,000-25,000 characters including code (JavaPro counts characters, not words); full code listings with explanation; not republished from elsewhere |
+| Hashnode | Original: 1,500-3,000 words, deep dive or build log, no canonical URL; adapted republish: new title, opening and closing plus canonical URL. 5 tags; subheading and SEO description up to 150 characters each; cover 1600x840; no "Originally published" line |
+| HackerNoon | Original: 1,000-2,500 words, story-driven opinion, marked original; adapted republish: source URL set. TL;DR of 1-2 sentences in story settings; meta description up to 160 characters; up to 8 tags; featured image 1400x600 (max 5 MB); AI question in the settings is the author's call |
+| Speaker Deck | PDF only; title identical to the title slide; description in separate prose paragraphs ending with the repo URL; repo link on the closing slide; same facts as the articles; no AI-assistance statement |
 | Blog | Flexible 1500-4000 words; practitioner voice |
 
 Every platform:
@@ -165,6 +168,6 @@ Rules for the verdict:
 
 - seo-optimizer — run before this review so metadata issues surface here, not after publishing
 - markdown-formatter — clean, portable Markdown for the final draft
-- Platform formatters: devto-formatter, medium-optimizer, dzone-article, infoq-article, javapro-magazine, substack-newsletter, linkedin-pulse-formatter, sr-tech-blog
+- Platform formatters: devto-formatter, medium-optimizer, dzone-article, infoq-article, javapro-magazine, substack-newsletter, linkedin-pulse-formatter, hashnode-formatter, hackernoon-formatter, sr-tech-blog; slides-creator for the deck
 - article-writer agent — drafts the article; its workflow calls this skill as step 4 self-review
 - article-cross-review — runs this skill on every draft of a series, plus series-level checks and local vs posted alignment

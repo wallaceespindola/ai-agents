@@ -16,7 +16,7 @@ python3 ~/git/ai-agents/skills/article-cross-review/scripts/check_series.py <ser
   --repo-url https://github.com/wallaceespindola/<repo> --forbid "<employer>" "<internal tool>"
 ```
 
-Per `docs/articles/<platform>/article.md` it checks: the repo URL and the "Examples repository" line, author line, footer (InfoQ and JavaPro need an author bio instead; footer is a warning there), no em dashes, forbidden words, banner present, at least one diagram, a mid-article photo in `images/` (WARN if missing) with its `*Photo by [Name](https://unsplash.com/@user) on [Unsplash](https://unsplash.com/photos/<id>)*` credit line (FAIL if a photo has none), every image exists with alt text, a `.mmd`/`.puml`/`.svg` source next to each diagram, length against the `article-cross-writing` matrix (words; characters for JavaPro), no AI-assistance statement in any article body, no tables on LinkedIn, no "Originally published on ..." line (Hashnode and HackerNoon use the canonical URL setting), a TL;DR warning for HackerNoon, exactly 5 InfoQ key takeaways and JPEG images, duplicate titles, prose paragraphs copied from another platform's article (FAIL: every platform, Hashnode and HackerNoon included, needs its own text; footer link lists are ignored), and code blocks not found verbatim in the repo. It then checks `docs/glossary.md`: missing is a FAIL, and each acronym used in any repo Markdown file (outside code) but not defined in the glossary table is a WARN. Exit 1 on any FAIL. Ask the user for the employer and internal-tool names to forbid; never write them into the repo.
+Per `docs/articles/<platform>/article.md` it checks: the repo URL and the "Examples repository" line, author line, footer (InfoQ and JavaPro need an author bio instead; footer is a warning there), no em dashes, forbidden words, banner present, at least one diagram, a mid-article photo in `images/` (WARN if missing) with its `*Photo by [Name](https://unsplash.com/@user) on [Unsplash](https://unsplash.com/photos/<id>)*` credit line (FAIL if a photo has none), every image exists with alt text, a `.mmd`/`.puml`/`.svg` source next to each diagram, length against the `article-cross-writing` matrix (words; characters for JavaPro), no AI-assistance statement in any article body, no tables on LinkedIn, no "Originally published on ..." line (Hashnode and HackerNoon use the canonical URL setting), a TL;DR warning for HackerNoon, exactly 5 InfoQ key takeaways and JPEG images, duplicate titles, prose paragraphs copied from another platform's article (FAIL: every platform, Hashnode and HackerNoon included, needs its own text; footer link lists are ignored), and code blocks not found verbatim in the repo. Any of the nine platforms without an article is listed as MISSING (WARN). The `speakerdeck` row checks `docs/presentations/`: `slides.md` (repo URL, author, em dashes, forbidden words, no AI statement), a PDF, a PPTX with the same slide count, and `GOOGLE_SLIDES.md` with the Speaker Deck title (same as the title slide) and description. It then checks `docs/glossary.md`: missing is a FAIL, and each acronym used in any repo Markdown file (outside code) but not defined in the glossary table is a WARN. Exit 1 on any FAIL. Ask the user for the employer and internal-tool names to forbid; never write them into the repo.
 
 WARN items need judgment: a code block not in the repo is either drift (fix the article or add the code to the repo) or a deliberate illustration (file tree, command line). Word counts include Markdown syntax, so a count a few words over is fine.
 
@@ -33,7 +33,7 @@ Then, in the series repo: `make lint` and `make links` (CI runs both), and `make
 - Banners belong to one family (`docs/articles/BANNER_DESIGN.md`); view them on one contact sheet.
 - Voice matches `article-cross-writing/references/AUTHOR_STYLE.md`; the humanizer and `ai-check` pass is recorded for every draft (score per platform).
 - Glossary: `docs/glossary.md` exists, is linked from the README, and every glossary WARN is either added to it or is an all-caps identifier rather than an acronym (table names, constants).
-- Deck: `make slides` runs, the PPTX opens in Keynote (`slides-creator` test), the closing slide links the repo.
+- Speaker Deck: the description in `GOOGLE_SLIDES.md` matches what the slides cover, and the dated facts in `slides.md` match the articles; `make slides` runs, the PPTX opens in Keynote (`slides-creator` test), the closing slide links the repo.
 
 ## 3. Per-article editorial gate
 
@@ -41,13 +41,16 @@ Run `article-review` on each draft (factual integrity, AI-pattern scrub, code, s
 
 ## 4. Report
 
-One table, then the fix list per platform:
+One table, always ten rows (nine platforms, Hashnode and HackerNoon included, plus Speaker Deck; a missing one is a row marked MISSING), then the fix list per platform. When only some platforms change, still say in one line that the others were checked:
 
 ```text
 | Platform | Size        | Script | article-review | Notes                       |
 |----------|-------------|--------|----------------|-----------------------------|
 | devto    | 2212 words  | PASS   | PASS           |                             |
 | javapro  | 31738 chars | PASS   | FIX            | over 25k chars; trim        |
+| hashnode | 2656 words  | PASS   | PASS           | original, no canonical      |
+| hackernoon | 1890 words | PASS  | PASS           | original, TL;DR set         |
+| speakerdeck | 24 slides | PASS  | n/a            | PDF and PPTX current        |
 ```
 
 Fix only what the user asks for. Fixes go to the repo first (snippet, diagram source), then to every article that embeds it.
@@ -77,6 +80,7 @@ Wrap console snippets in an IIFE to avoid `const` redeclaration errors on re-run
 - [ ] `docs/glossary.md` present and covers every acronym in the repo docs, articles and slides
 - [ ] `make lint`, `make links` clean; diagrams re-rendered if sources changed
 - [ ] Manual series checks done (voice vs AUTHOR_STYLE.md and humanizer/ai-check pass recorded); DZone authorship flagged
-- [ ] `article-review` PASS for every platform
+- [ ] `article-review` PASS for every platform, Hashnode and HackerNoon included
+- [ ] Speaker Deck: `speakerdeck` row PASS, title and description ready in `GOOGLE_SLIDES.md`
 - [ ] Report table delivered; nothing fixed without the user asking
 - [ ] After posting: block-signature and tag-aware compare clean, `md_leftovers.py` (or its `--js` snippet) reports none, local file updated for any forced change

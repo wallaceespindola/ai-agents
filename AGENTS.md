@@ -29,7 +29,7 @@ Complete listing of all 10 specialized AI agents and their 95 associated skills 
 
 **Skills (24 total):**
 - Content creation: Java content, Python content, JavaScript content
-- Platform-specific: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ
+- Platform-specific: Dev.to, LinkedIn, Medium, Substack, DZone, JavaPro, InfoQ, Hashnode, HackerNoon (talks: Speaker Deck via Slides creator)
 - Code generation: Java coder, Python coder, JavaScript coder
 - Visual & design: Slides creator, Image generator, Diagram creator (Mermaid, PlantUML)
 - Publishing & optimization: Markdown formatter, Code examples generator, Architecture & patterns, SEO optimizer

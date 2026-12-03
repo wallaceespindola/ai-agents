@@ -2,13 +2,15 @@
 """Series-level checks for docs/articles/<platform>/article.md in one series repo.
 
 Usage: python3 check_series.py [series-repo, default cwd] [--repo-url URL] [--forbid WORD ...]
-Prints one row per platform, then the docs/glossary.md check; exit 1 if any FAIL. WARN items need a human look.
+Prints one row per platform (and one per missing platform), the Speaker Deck row (docs/presentations) and the
+docs/glossary.md check; exit 1 if any FAIL. WARN items need a human look.
 Stdlib only.
 """
 
 import argparse
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 # (unit, min, max) from the article-cross-writing matrix
@@ -20,8 +22,8 @@ LIMITS = {
     "substack": ("words", 1500, 2200),
     "infoq": ("words", 1500, 4000),
     "javapro": ("chars", 15000, 25000),
-    "hashnode": ("words", 700, 5000),
-    "hackernoon": ("words", 700, 5000),
+    "hashnode": ("words", 1500, 3200),
+    "hackernoon": ("words", 1000, 2700),
 }
 EDITORIAL = {"infoq", "javapro"}
 # The author doesn't want AI-assistance statements in article bodies (platform settings and forms cover it).
@@ -144,6 +146,54 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
     return fails, warns, f"{size} {unit}"
 
 
+def deck_check(root: Path, args) -> tuple[list[str], list[str], str]:
+    """docs/presentations: Marp source, PDF (what Speaker Deck takes), PPTX, and the Speaker Deck title/description."""
+    d = root / "docs" / "presentations"
+    src = d / "slides.md"
+    if not src.exists():
+        return ["docs/presentations/slides.md missing (the talk deck for Speaker Deck)"], [], "-"
+    fails, warns = [], []
+    md = src.read_text(encoding="utf-8")
+    body = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.DOTALL)
+    visible = re.sub(r"<!--.*?-->", "", FENCE.sub("", body), flags=re.DOTALL)
+    slides = len(re.findall(r"^---\s*$", visible, re.MULTILINE)) + 1
+    if args.repo_url and args.repo_url.removeprefix("https://") not in visible:
+        fails.append("slides.md: repo URL missing")
+    if "Wallace Espindola" not in visible or "Solution Architect" not in visible:
+        fails.append("slides.md: author or title missing")
+    if "speakerdeck.com/wallacese" not in visible:
+        warns.append("slides.md: speakerdeck.com/wallacese missing on the closing slide")
+    if "\u2014" in body:
+        fails.append(f"slides.md: {body.count(chr(0x2014))} em dash(es)")
+    if AI_NOTE.search(body):
+        fails.append("slides.md: AI-assistance statement")
+    for word in args.forbid:
+        if re.search(rf"\b{re.escape(word)}\b", body, re.IGNORECASE):
+            fails.append(f"slides.md: forbidden word '{word}'")
+    if not list(d.glob("*.pdf")):
+        fails.append("no PDF (Speaker Deck takes PDF only: make slides)")
+    pptx = list(d.glob("*.pptx"))
+    if not pptx:
+        fails.append("no PPTX")
+    # ponytail: slide count is the only staleness check; compare text if a deck ever drifts with the same count
+    for p in pptx:
+        n = sum(bool(re.fullmatch(r"ppt/slides/slide\d+\.xml", f)) for f in zipfile.ZipFile(p).namelist())
+        if n != slides:
+            warns.append(f"{p.name} has {n} slides, slides.md has {slides} (rebuild it)")
+    guide = d / "GOOGLE_SLIDES.md"
+    text = guide.read_text(encoding="utf-8") if guide.exists() else ""
+    if not text:
+        fails.append("GOOGLE_SLIDES.md missing")
+    else:
+        title = re.search(r"^- \*\*Title:\*\* (.+)$", text, re.MULTILINE)
+        h1 = re.search(r"^# (.+)$", visible, re.MULTILINE)
+        if not title or "**Description:**" not in text:
+            warns.append("GOOGLE_SLIDES.md: no Speaker Deck title and description ready to paste")
+        elif h1 and title.group(1).strip() != h1.group(1).strip():
+            fails.append("Speaker Deck title differs from the title slide")
+    return fails, warns, f"{slides} slides"
+
+
 def glossary_check(root: Path) -> tuple[list[str], list[str]]:
     """docs/glossary.md must exist and define every acronym used in the repo's Markdown docs."""
     gpath = root / "docs" / "glossary.md"
@@ -216,6 +266,16 @@ def main() -> int:
             print(f"{'':25}FAIL {item}")
         for item in warns:
             print(f"{'':25}WARN {item}")
+    for platform in sorted(LIMITS.keys() - {p.parent.name for p in articles}):
+        print(f"{platform:10} {'-':>12}  MISSING")
+        print(f"{'':25}WARN no docs/articles/{platform}/article.md")
+    dfails, dwarns, dsize = deck_check(args.root, args)
+    bad |= bool(dfails)
+    print(f"{'speakerdeck':11}{dsize:>12}  {'FAIL' if dfails else 'PASS'}")
+    for item in dfails:
+        print(f"{'':25}FAIL {item}")
+    for item in dwarns:
+        print(f"{'':25}WARN {item}")
     gfails, gwarns = glossary_check(args.root)
     bad |= bool(gfails)
     print(f"{'glossary':10} {len(gwarns):>6} undef  {'FAIL' if gfails else 'PASS'}")

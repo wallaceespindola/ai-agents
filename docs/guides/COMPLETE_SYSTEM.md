@@ -292,6 +292,10 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 | Substack | substack-newsletter |
 | DZone | dzone-article |
 | JavaPro | javapro-magazine |
+| InfoQ | infoq-article |
+| Hashnode | hashnode-formatter |
+| HackerNoon | hackernoon-formatter |
+| Speaker Deck | slides-creator |
 | Personal Blog | sr-tech-blog |
 | GitHub Docs | markdown-formatter |
 | All Platforms | seo-optimizer, code-examples-generator, image-generator, architecture-design |
