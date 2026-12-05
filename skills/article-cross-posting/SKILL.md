@@ -61,6 +61,10 @@ Then focus the editor body and press Cmd+V.
 
 Where an editor won't take images from pasted HTML, put a placeholder paragraph (e.g. `IMGMARK-process-flow`) in the HTML at each image position. After pasting, select each placeholder, delete it and insert the image through the editor's own image button and file input, typing the same alt text as the local Markdown.
 
+## Every post carries the TL;DR
+
+The `**TL;DR:** ...` paragraph stays in the body, right after the banner and byline, with the bold label, on every platform. Where the platform also has a TL;DR field, type the same text there: HackerNoon story settings (from `tldr:`), DZone's TL;DR field (from the metadata comment, 120-170 characters). Medium and Substack: keep it as the first body paragraph, not as the subtitle or preview text.
+
 ## Every post carries every image
 
 The banner plus every diagram and the mid-article Unsplash photo, with the same alt text as the local `article.md`. The photo's "Photo by NAME on Unsplash" credit goes with it, with both links:
@@ -141,6 +145,7 @@ Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles t
 
 - [ ] Clipboard set immediately before paste; no other agent using the browser
 - [ ] Title, subtitle/meta, tags set (and actually persisted: reload and check)
+- [ ] TL;DR paragraph present in the body after the banner (and in the TL;DR field on HackerNoon and DZone)
 - [ ] Banner/cover plus every diagram and the Unsplash photo present, alt text matches local, photo credit with both links
 - [ ] Code blocks intact (line breaks, no splits)
 - [ ] Block-signature + tag-aware compare clean

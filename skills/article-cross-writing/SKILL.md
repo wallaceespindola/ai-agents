@@ -91,6 +91,7 @@ Each platform skill owns its format and its "Verified platform rules" block; rea
 Every article:
 
 - Banner at the top with alt text, at least one diagram with descriptive alt text, sources next to PNGs.
+- A TL;DR right after the title, banner and byline, as its own paragraph: `**TL;DR:** ...`, one or two plain sentences (about 25-50 words) that state the article's main claim or outcome. Written fresh per platform, no new facts, no hype. HackerNoon also keeps it as `tldr:` in the front matter and DZone in the metadata comment (120-170 characters), with the same text. Count it in the platform's length budget (JavaPro's 25k characters included).
 - One credited Unsplash photo in the middle of the article (Phase 4b).
 - Author line "Wallace Espindola, Solution Architect" with GitHub and LinkedIn.
 - Ends with the "Examples repository" line, then the footer:

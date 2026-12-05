@@ -16,7 +16,7 @@ A senior engineer explaining a practical idea to peers. Plain, concrete, first p
 
 ### Openings
 
-- Start with the concrete situation, in normal-length sentences. No TL;DR line, no rhetorical question hook.
+- After the `**TL;DR:**` paragraph (required in every article, see the skill), start with the concrete situation, in normal-length sentences. No rhetorical question hook.
   - "Most teams get Copilot through a company contract, and each developer works against a personal limit"
   - "Here is a situation I suspect plenty of teams are in, even if nobody says it out loud."
 - Name the problem in a short beat after the setup: "Usage is uneven." / "Then real life happens."
@@ -107,7 +107,7 @@ He does not use (none in the 2026 series): delve, leverage, landscape, unlock, g
 | --- | --- | --- |
 | Em dashes | "faster, it should help us understand them" written with a dash | commas, periods, parentheses |
 | Emojis in titles and bios | coffee cup in Substack titles, briefcase and laptop icons in "About the Author" | none |
-| TL;DR line as opener | "**TL;DR:** AI should not help us rewrite legacy systems faster" | situation-first opening |
+| TL;DR used as the hook, or a slogan | "**TL;DR:** AI should not help us rewrite legacy systems faster" as the opening line, with no summary of the article | a plain one- or two-sentence summary of the article's claim, then a situation-first opening |
 | One-sentence-per-line staccato | "New framework. / New cloud platform. / New architecture." | 2-5 sentence paragraphs |
 | Bold one-line reveals | "**A map of the existing system.**" | the point stated in a normal sentence |
 | Title Case and numbered headings | "Enter Spec-Driven Development", "##1. Learning at a Different Speed" | sentence case, no numbers |

@@ -123,9 +123,12 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
         fails.append("AI-assistance statement in the text (remove it; use the platform's AI setting or form)")
     if re.search(r"originally published (on|at|in)\b", prose, re.IGNORECASE):
         fails.append("'Originally published on ...' line in the body (use the canonical URL setting instead)")
-    # The TL;DR goes in front matter (`tldr:`) for story settings; AUTHOR_STYLE keeps it out of the body.
-    if platform == "hackernoon" and not re.search(r"^\**TL;?DR", md, re.MULTILINE | re.IGNORECASE):
-        warns.append("HackerNoon: no TL;DR (add `tldr:` to the front matter and set it in story settings)")
+    # Every article opens with a visible TL;DR paragraph (before the first prose paragraph).
+    if not re.search(r"^\*\*TL;DR:\*\* \S", body, re.MULTILINE):
+        fails.append("no '**TL;DR:** ...' paragraph in the body")
+    # HackerNoon and DZone also have a TL;DR field in story settings: keep it in the front matter or metadata comment.
+    if platform == "hackernoon" and not re.search(r"^tldr:", md, re.MULTILINE):
+        warns.append("HackerNoon: no `tldr:` in the front matter for the story settings field")
     if platform == "dzone":
         warns.append("DZone: author must write or fully rewrite the text before submitting")
     if platform == "linkedin" and re.search(r"^\s*\|.*\|\s*$", prose, re.MULTILINE):
