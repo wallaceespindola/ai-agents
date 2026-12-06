@@ -46,7 +46,15 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
 
 1. `hackernoon.com/new`, "Blank Draft With Editor 3.0" > **Start Draft** (not "Import Story": that copies the source
    unchanged). The draft opens at `app.hackernoon.com/mobile/<draftId>`.
-2. Title: focus `textarea.draft-title`, type.
+   **Verified 2026-12-06:** loading any `app.hackernoon.com/mobile/<id>` or `/drafts/<id>` URL directly (or the
+   redirect after Start Draft) lands on `/reader`, and each Start Draft click still creates an empty draft. Open
+   drafts in-app instead: load `app.hackernoon.com/writer` and click the draft's link, or from `/writer` (no editor
+   mounted) run `history.pushState({}, '', '/mobile/<id>'); dispatchEvent(new PopStateEvent('popstate'))`. Never
+   pushState from inside an open editor: the URL changes but the old draft stays loaded. Check that the title and
+   body are empty before pasting.
+2. Title: focus `textarea.draft-title`, type. Pasting the body into an empty draft fills the title from the first
+   lines: after the paste, select all in the title, delete and type it again. Remove the empty first paragraph the
+   paste leaves. The `#` before each heading is the editor's `span.heading-actions`, not text.
 3. Body (ProseMirror): convert the Markdown to HTML and **wrap every code block as
    `<div class="code-block" data-language="bash"><pre><code>...</code></pre></div>`** before putting it on the clipboard
    as HTML (`hn_html.py` pattern). Plain `marked` output turns every block into JavaScript, and the per-block language
@@ -62,7 +70,8 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
    - Meta description (`textarea.excerpt`, max 160) and TL;DR: click, then type for real.
    - Category: one of Web3, AI and ML, Cybersecurity, Software Engineering, Business, General Tech.
    - Tags (max 8): set the `input.react-autosuggest__input` value with the native setter plus an input event, wait
-     for `.react-autosuggest__suggestion`, then mousedown and click the exact match.
+     for `.react-autosuggest__suggestion`, then mousedown and click the exact match. Multi-word tags are suggested
+     with spaces ("legacy systems", "data quality"); type them that way and they are stored hyphenated.
    - "Is this story original on HackerNoon?" Original mode: **Yes**, nothing else. Republish mode: **No**, then
      type the first-published URL into
      `www.example.com/yourstory`. That field can't be cleared by keys or the setter: to fix a typo, click Yes and

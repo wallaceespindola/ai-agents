@@ -50,6 +50,8 @@ Rich editors take pasted HTML far better than Markdown or typed text.
 npx marked --gfm -i article.md -o /tmp/a.html
 # post-process (python/sed):
 #  - soft newlines inside <p> -> <br>  (LinkedIn: emit each line as its own <p> instead)
+#  - drop the newline after every <br> (re.sub(r'<br>\s*\n', '<br>', h)): Medium and HackerNoon keep it as a
+#    leading space on the next line (" Check out my GitHub..." in the footer)
 #  - blank lines inside <pre> -> a line holding a single space (Medium/Froala split code blocks at blank lines)
 hex=$(xxd -p /tmp/a.html | tr -d '\n')
 osascript -e "set the clipboard to «data HTML${hex}»"
