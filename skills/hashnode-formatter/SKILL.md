@@ -72,6 +72,9 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
    together with tags and SEO in the Publish dialog, leave the tab open, and tell the author to publish from that
    tab without reloading, then check `img[src*="uploads/covers"]` on the live post. If the cover is missing after
    publishing, re-add it on the live post's edit page and Update.
+   Verified 2026-12-06: publishing from the draft tab did NOT keep the cover. On the live post's edit page
+   (`hashnode.com/edit/<postId>`) the same DataTransfer upload does go to `cdn.hashnode.com/uploads/covers`; then
+   click **Update** twice (toolbar, then dialog). So: publish first, then add the cover on the edit page.
 5. **Publish** (top right) opens "Draft settings". Click the **Discovery** tab with a real click (a JS click on the
    tab does nothing).
 6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
