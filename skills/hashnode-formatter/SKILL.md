@@ -67,8 +67,11 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
    `img[src*="uploads/covers"]` is on the page** before opening Publish. Opening the dialog while the upload runs
    publishes the post without a cover, silently.
    **Verified 2026-12-06: setting the file by automation now only shows a local `blob:` preview; no upload request
-   is sent and the cover is gone after a reload.** Check the network log for an upload; if none, ask the author to
-   click Cover and pick `banner.png` himself, then reload to confirm.
+   is sent and the cover is gone after a reload.** `GET /api/drafts/<id>` has no cover field at all, so a draft
+   cannot hold a cover; it lives only in the open tab. Set it (DataTransfer on the input the Cover button creates)
+   together with tags and SEO in the Publish dialog, leave the tab open, and tell the author to publish from that
+   tab without reloading, then check `img[src*="uploads/covers"]` on the live post. If the cover is missing after
+   publishing, re-add it on the live post's edit page and Update.
 5. **Publish** (top right) opens "Draft settings". Click the **Discovery** tab with a real click (a JS click on the
    tab does nothing).
 6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
