@@ -40,7 +40,9 @@ No public feed (DZone: Cloudflare 403 to curl; LinkedIn: login wall on the list)
 new tab, run JS (returning URLs with query strings gets blocked; return `pathname` only):
 
 - DZone `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a` whose `pathname` starts
-  with `/articles/` (ignore "How to Post to DZone", "Submission Guidelines" and the trailing "related" ones).
+  with `/articles/` (ignore "How to Post to DZone", "Submission Guidelines" and the trailing "related" ones). The profile also lists other
+  authors' articles he liked or bookmarked (2018 Hibernate 5 / Spring Boot 2, Top 5 Spring Boot Features): check
+  the author name in each card and keep only his own.
 - LinkedIn `https://www.linkedin.com/in/wallaceespindola/recent-activity/articles/`, wait ~4s, collect
   `/pulse/` links.
 

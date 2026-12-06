@@ -35,9 +35,9 @@ for e in E.fromstring(sys.stdin.read()).findall('a:entry',ns):
 
 DZone (Cloudflare 403 on curl) and LinkedIn (login wall) need the browser (claude-in-chrome). Open a new tab, then run JS:
 
-- DZone: `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a[href*="/articles/"]` (skip "How to Post to DZone" / "Submission Guidelines").
+- DZone: `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a[href*="/articles/"]` (skip "How to Post to DZone" / "Submission Guidelines"). The profile also lists other authors' articles he liked or bookmarked (e.g. Hibernate 5 / Spring Boot 2 by Anghel Leonard, Top 5 Spring Boot Features by Javin Paul): check the author name in each card and keep only his own.
 - LinkedIn: `https://www.linkedin.com/in/wallaceespindola/recent-activity/articles/`, wait ~4s, collect `a[href*="/pulse/"]`.
-- HackerNoon: `https://hackernoon.com/u/wallace-espindola`, wait ~3s, collect the story links (only stories that passed review are listed).
+- HackerNoon: `https://hackernoon.com/u/wallace-espindola`, wait ~3s, collect the story links (only stories that passed review are listed). The page also has nav, trending and sponsor links: keep only story cards with his byline (each story link appears twice, image + title).
 
 ```js
 await new Promise(r=>setTimeout(r,4000));
@@ -49,7 +49,13 @@ Close the tab when done.
 
 ## 2. Diff against the README
 
-A post is missing if its URL (strip query string) is not in the README. `grep -F` each URL. Skip non-articles and anything on the exclusion list.
+A post is missing if its URL (strip query string) is not in the README. `grep -F` each URL. Skip non-articles and anything on the exclusion list. Hashnode and HackerNoon are always in scope, same as the other six platforms.
+
+No duplicates: every URL appears exactly once. After editing, this must print nothing:
+
+```bash
+grep -o '](http[^)]*)\*\*' README.md | sort | uniq -d
+```
 
 Exclusion list (never add, never report as missing):
 
@@ -73,7 +79,7 @@ Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), 
 Hashnode and HackerNoon originals from a series are their own entries in that series' topic group. Adapted republishes of an older Dev.to article go right after that Dev.to entry.
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
-- Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group.
+- Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group. Order inside a group: LinkedIn Pulse, Substack, Dev Community, Medium, DZone, Hashnode, HackerNoon, then Speaker Deck last.
 - Keep the closing `- More available on ...` line listing every platform.
 
 ## 4. Commit and push
