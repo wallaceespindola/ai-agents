@@ -41,6 +41,12 @@ window.__m = id => new Promise(res => {
 await Promise.all([111, 222, 333].map(__m));   // batches of about 6
 ```
 
+**Verified 2026-12-06:** the group page no longer shows a member count, so the iframe above returns nothing (or
+another group's number when run in parallel). Read the count from group search instead, one group at a time in a
+background loop (a long `await` loop hits the 45 s script timeout): load
+`/search/results/groups/?keywords=<group name>` in a hidden iframe, find `a[href*="/groups/<id>"]` and walk up its
+parents until the text matches `([\d,]+) members`. Store results on `window` and read them after about a minute.
+
 Save the ranked list with its texts to the scratchpad (`groups.json`: id, name, members, text, lang).
 
 ## 3. Post, one group per step
