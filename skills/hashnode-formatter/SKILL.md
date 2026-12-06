@@ -66,6 +66,9 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
 4. Cover: set the file on the hidden file input next to "Cover", then **wait about 10 s and confirm an
    `img[src*="uploads/covers"]` is on the page** before opening Publish. Opening the dialog while the upload runs
    publishes the post without a cover, silently.
+   **Verified 2026-12-06: setting the file by automation now only shows a local `blob:` preview; no upload request
+   is sent and the cover is gone after a reload.** Check the network log for an upload; if none, ask the author to
+   click Cover and pick `banner.png` himself, then reload to confirm.
 5. **Publish** (top right) opens "Draft settings". Click the **Discovery** tab with a real click (a JS click on the
    tab does nothing).
 6. Tags: focus `#editor-tags`, type one tag, wait 2 s, press Return; repeat for 5 tags. Never send synthetic Enter
