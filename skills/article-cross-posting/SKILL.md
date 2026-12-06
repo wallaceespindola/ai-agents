@@ -126,7 +126,7 @@ Only after the author says a post is live. Open the public URL and confirm it is
 
 ## Footer convention
 
-In the local `article.md` the footer uses backslash hard breaks (see `article-cross-writing`); in the editor each line must show on its own line:
+In the local `article.md` the footer uses `<br>` line breaks (see `article-cross-writing`; Dev.to prints a trailing backslash literally); in the editor each line must show on its own line:
 
 ```text
 Need more tech insights?

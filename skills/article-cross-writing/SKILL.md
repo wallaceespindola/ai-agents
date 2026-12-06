@@ -97,20 +97,20 @@ Every article:
 - Ends with the "Examples repository" line, then the footer:
 
 ```markdown
-Need more tech insights?\
-Check out my GitHub, LinkedIn, and Speaker Deck.\
+Need more tech insights?<br>
+Check out my GitHub, LinkedIn, and Speaker Deck.<br>
 Happy coding!
 
 Wallace Espindola, Solution Architect
 
-GitHub: <https://github.com/wallaceespindola/>\
-LinkedIn: <https://www.linkedin.com/in/wallaceespindola/>\
+GitHub: <https://github.com/wallaceespindola/><br>
+LinkedIn: <https://www.linkedin.com/in/wallaceespindola/><br>
 Speaker Deck: <https://speakerdeck.com/wallacese>
 ```
 
-Each footer line ends with a backslash (Markdown hard break) except the last of its block; without it GitHub and Markdown editors run the lines together into one paragraph. The same applies to any other multi-line block meant as separate lines (bylines, contact lines).
+Each footer line ends with `<br>` except the last of its block; without it GitHub and Markdown editors run the lines together into one paragraph. Don't use a trailing backslash: Dev.to's Markdown prints it literally. The same applies to any other multi-line block meant as separate lines (bylines, contact lines).
 
-- When the article shows the author's email (byline, front matter or contact line), the footer ends with one more line in the same style as the links above it: `Email: <wallace.espindola@gmail.com>` (and the Speaker Deck line above it then ends with a backslash). Articles without the email get no Email line.
+- When the article shows the author's email (byline, front matter or contact line), the footer ends with one more line in the same style as the links above it: `Email: <wallace.espindola@gmail.com>` (and the Speaker Deck line above it then ends with `<br>`). Articles without the email get no Email line.
 - Sentence-case headings (InfoQ title excepted), no em dashes, no emojis, never name the author's employer or internal tools.
 - Use `seo-optimizer` for titles, descriptions and tags.
 - Parallel drafting is fine: give each agent its own output folder and its own scratch folder.

@@ -130,8 +130,8 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
     if platform == "hackernoon" and not re.search(r"^tldr:", md, re.MULTILINE):
         warns.append("HackerNoon: no `tldr:` in the front matter for the story settings field")
     # Footer and contact lines are separate lines only with a hard break; soft newlines render as one paragraph.
-    if re.search(r"^(Need more tech insights\?|(GitHub|LinkedIn|Speaker Deck): [^\n]*[^\\\n])[ \t]*\n(?=\S)", body, re.MULTILINE):
-        fails.append("footer lines without hard breaks (end each line but the last with a backslash)")
+    if re.search(r"^(Need more tech insights\?|(GitHub|LinkedIn|Speaker Deck): [^\n]*)(?<!<br>)(?<!\\)[ \t]*\n(?=[A-Za-z])", body, re.MULTILINE):
+        fails.append("footer lines without hard breaks (end each line but the last with <br>)")
     if platform == "dzone":
         warns.append("DZone: author must write or fully rewrite the text before submitting")
     if platform == "linkedin" and re.search(r"^\s*\|.*\|\s*$", prose, re.MULTILINE):
