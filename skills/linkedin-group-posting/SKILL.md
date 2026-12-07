@@ -13,6 +13,7 @@ Shares one live article to N of the author's LinkedIn groups through Claude-in-C
 - **Choose groups by topic relevance first, then member count.** Topic groups (for example Java/Spring for a
   Java article) come first, largest to smallest. Then large general dev/architecture/IT groups.
   Skip groups that are off topic, about jobs or recruiting, startups, BI or QA only, or mobile/telecom.
+- **Never post to IT jobs groups** (job boards, recruiting, "IT jobs in ..."), whatever the article.
 - **Never post to JUG groups** (Java User Groups, for example BeJUG) or to any group the author excludes.
 - **Brazilian groups get the text in Portuguese** ("Artigo (em inglês): <url>"). All other groups get English.
 - **Vary the text for each group.** Mix openers, middle paragraphs, link labels and closing questions so no
@@ -96,7 +97,9 @@ if (!b) 'no start button'; else {
 - **Weekly limit:** LinkedIn caps group posts per week (the exact number is not published). When it is hit, the
   composer fills normally, Post leaves the dialog open, and a red line reads "You've reached your weekly limit for
   posting in LinkedIn Groups" for only a few seconds. Include `weekly limit` in the confirmation regex and poll right
-  after the click, or screenshot within 2 s. Stop at the first hit, discard the draft (Dismiss, then Discard) and
+  after the click, or screenshot within 2 s. The limit is per account, across all groups (verified 2026-12-07: hit at the first post the day after a
+  20-group run, in a finance group and then a Java group), and the message adds "This limit doesn't apply to posting
+  publicly". Stop at the first hit, discard the draft (Dismiss, then Discard) and
   resume when the week has passed. Test with one group before preparing a long run.
 - Before a run, check which articles already went to which groups (past session transcripts or the group feed shows
   your own posts with "Only visible to members of ..."), so no group gets the same article twice.
