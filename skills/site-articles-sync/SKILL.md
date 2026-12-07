@@ -6,8 +6,14 @@ description: Import Wallace's latest articles and talks from Dev.to, Medium, Sub
 # Site Articles Sync (W-Tech blog)
 
 Repo: `~/git/wtech-website` (Next.js; read its `CLAUDE.md` first). Importer: `scripts/sync-articles.mjs`
-(`npm run sync:articles`). Every publication becomes its own post in `content/posts/<slug>.md` with
-`external: true`; images land in `public/images/articles/`. Local (non-external) posts are never touched.
+(`npm run sync:articles`). Each piece becomes one post in `content/posts/<slug>.md` with `external: true`; images land in
+`public/images/articles/`. Local (non-external) posts are never touched.
+
+**One post per title** (`tests/content.test.ts` fails otherwise). A cross-post whose normalized title matches a
+local post or an earlier import is skipped: local post wins, then articles before decks, oldest first. When a
+run drops a published slug, add a 301 to the kept slug in `LEGACY_REDIRECTS` (`next.config.ts`) and delete its
+orphaned images. A post that aged out of a feed window (Medium RSS ~10 items) or whose source failed (e.g. a 504)
+is kept, so a deletion in `git status` is either a title duplicate or a real removal: check which.
 
 ## 1. Feed platforms (automatic)
 
@@ -28,11 +34,17 @@ cd ~/git/wtech-website && git pull && node scripts/sync-articles.mjs
 
 ## 1b. Hashnode and HackerNoon
 
-Hashnode (`https://wallaceespindola.hashnode.dev/rss.xml`, curl needs `-A Mozilla/5.0`) and HackerNoon
-(`https://hackernoon.com/u/wallace-espindola`) carry two kinds of posts. Adapted republishes of older Dev.to
-articles (a canonical link points elsewhere) are not imported: the site keeps one post per piece. Originals
-(written for that platform, no canonical) are separate pieces and get imported like any other source (add a source to `scripts/sync-articles.mjs` for Hashnode RSS the first
-time that happens).
+Both carry originals and adapted republishes of older dev.to pieces (often retitled). Only originals are
+imported; the series repos' `docs/articles/SERIES_OUTLINE.md` says which pieces are written for which platform.
+
+- **Hashnode** (`wallaceespindola.hashnode.dev/rss.xml`, also Luis's `luiseduardoge.hashnode.dev`): automatic.
+  Sources have `originalsOnly: true`, so posts whose page canonical points to another site (dev.to) are skipped.
+- **HackerNoon** (`https://hackernoon.com/u/wallace-espindola/feed`, curl with a desktop User-Agent): the feed
+  holds summaries only, and republishes keep a self canonical, so there is no automatic filter. Compare each item
+  with the series outlines and existing posts (same topic, retitled = republish, skip). For an original, save the
+  body from the page (`__NEXT_DATA__` or the browser) to `content/imports/hackernoon-<short>.html`, add a
+  `{ author: "wallace", platform: "HackerNoon", type: "static" }` source once, and a `STATIC_ARTICLES` entry.
+  As of 2026-12-06 both live HackerNoon posts (COBOL modernising, Copilot capacity) are republishes.
 
 ## 2. DZone and LinkedIn (manual, browser)
 
