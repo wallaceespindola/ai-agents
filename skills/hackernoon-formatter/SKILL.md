@@ -1,6 +1,6 @@
 ---
 name: hackernoon-formatter
-description: Write and submit Wallace's articles to HackerNoon (profile hackernoon.com/u/wallace-espindola) for editorial review. New series get an original HackerNoon story (story-driven opinion angle, marked original, no Republished badges); older back-catalog pieces get an adapted republish (own title, opening and closing, canonical link). Covers featured image, every image, TL;DR and up to 8 tags, through the HackerNoon editor. Use when asked to "post on HackerNoon", "submit to HackerNoon", "adapt my article for HackerNoon" or when article-cross-writing/-posting covers HackerNoon.
+description: Write and submit Wallace's articles to HackerNoon (profile hackernoon.com/u/wallace-espindola) for editorial review. New series get an original HackerNoon story (story-driven opinion angle in HackerNoon's younger, funnier, visual-heavy voice, marked original, no Republished badges); older back-catalog pieces get an adapted republish (own title, opening and closing, canonical link). Covers featured image, every image, TL;DR and up to 8 tags, through the HackerNoon editor. Use when asked to "post on HackerNoon", "submit to HackerNoon", "adapt my article for HackerNoon" or when article-cross-writing/-posting covers HackerNoon.
 ---
 
 # HackerNoon (adapted republish, editor-reviewed)
@@ -9,11 +9,40 @@ Profile: <https://hackernoon.com/u/wallace-espindola> (handle `wallace-espindola
 `app.hackernoon.com`. Every story goes through HackerNoon's editorial review before it is published, so "submit"
 is the last step Claude takes; the story goes live when an editor approves it.
 
+## Voice and visuals (HackerNoon house feel)
+
+HackerNoon reads younger and looser than Medium, DZone or InfoQ. Both modes, original and adapted republish, write
+for that crowd:
+
+- **Talk like a dev to a dev.** Contractions, short punchy sentences, second person ("you've seen this PR"), plain
+  modern words. Current dev culture references are fine (on-call pages at 3 a.m., "works on my machine", merge
+  conflicts, yak shaving, the PR with 47 comments). No corporate register: "stakeholders", "leverage",
+  "enterprise-grade", "it is important to note" read as a press release here.
+- **Humor on purpose.** One or two light jokes per section: a wry aside, a self-aware parenthetical, a punchline
+  heading. Joke about the situation and the tech, never about people, companies or a reader's skill. Humor never
+  replaces substance: every section still makes a technical point, and the facts stay exact (no invented
+  anecdotes, numbers or quotes for a laugh; a clearly hypothetical "picture this" scene is fine).
+- **Punchy structure.** Hook title with attitude (a contrarian claim, a confession, a "stop doing X" or a
+  "your X is lying to you"), sentence case or title case, about 60 characters. Opening is a scene or a gut-punch
+  line, not background. Headings can be playful but must still tell a skimmer the section's point. Paragraphs of 1-3
+  sentences; break walls of text into lists, callouts (a quoted one-liner) or a table.
+- **More visuals than the other platforms.** Aim for a visual every 300-400 words: diagrams (Mermaid/PlantUML/SVG,
+  rendered to PNG), simple charts, before/after code side by side, a comparison table, an annotated screenshot or a
+  hand-drawn-style sketch made with `diagram-design`/`article-image-generator`. A meme-style image is welcome when it
+  is our own creation (generated or drawn, no copyrighted characters, film stills or stock meme templates) and it
+  lands a real point. Every image gets alt text that describes what it shows; a caption may carry the joke.
+- **Emojis**: sparing, at most one in a heading or callout where it adds tone. None in the title or TL;DR.
+- **Adapted republish**: the new title, opening and closing are written in this voice, and the body gets at least
+  one added visual (a diagram of the main flow, a comparison table) on top of the original's images. Light
+  tightening of stiff sentences in the body is fine; changing facts, code or claims is not.
+- The `article-review` and humanizer gates still apply: the voice is casual, not AI-cute. Cut forced jokes, stacked
+  puns and "buckle up"/"let's dive in" openers.
+
 ## Two modes
 
 **Original (default for every new series).** `article-cross-writing` writes `docs/articles/hackernoon/article.md`
-as its own story: a scene or incident first, then the lesson and a contrarian take, 1,000-2,500 words, first
-person, own hook title, own banner (1400x600), no paragraph shared with any other platform. In story settings
+as its own story in the voice above: a scene or incident first, then the lesson and a contrarian take,
+1,000-2,500 words, first person, own hook title, own banner (1400x600), no paragraph shared with any other platform. In story settings
 answer **Yes** to "Is this story original on HackerNoon?": no canonical link, and HackerNoon shows none of the
 Republished, Blogging, Personal Site or source-URL badges above the title. Post it on HackerNoon before (or
 instead of) any other copy of the same text, or the "original" answer is false.
