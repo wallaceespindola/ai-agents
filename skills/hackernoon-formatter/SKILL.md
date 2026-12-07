@@ -91,6 +91,8 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
    objectivec java javascript json perl php powershell python ruby rust sql typescript yaml, or empty for none (map
    dockerfile/ini to bash, text to none). To replace a body, select all inside the editor and paste once, then
    count characters, images and blocks.
+   Text taken from a Medium import carries hair spaces (U+200A) around old em dashes; a blind dash-to-comma pass
+   leaves "decision\u200a, \u200adatabase". Search for `\u200a` and rewrite those sentences by hand first.
    Before converting, turn `##Title` into `## Title` (Dev.to accepts the first, `marked` prints it literally).
 4. Remote images (Dev.to uploads, raw GitHub) paste fine and keep their alt text.
 5. **Save** (toolbar), then **Story Settings**:
