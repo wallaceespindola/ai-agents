@@ -51,10 +51,13 @@ Close the tab when done.
 
 A post is missing if its URL (strip query string) is not in the README. `grep -F` each URL. Skip non-articles and anything on the exclusion list. Hashnode and HackerNoon are always in scope, same as the other six platforms.
 
-No duplicates: every URL appears exactly once. After editing, this must print nothing:
+No duplicates: no title appears twice in the list (compare case-insensitive, ignoring punctuation and the `[Label]`). Platforms with distinct titles get their own entries. When a new post reuses the exact title of an entry already in the list (typically a Speaker Deck talk named like its article), do not add a new line: append ` Talk slides on [Speaker Deck](<url>).` (or `Also on [<Platform>](<url>).`) to the existing entry, so the URL is still in the README and later runs do not report it as missing. After editing, this must print nothing:
 
 ```bash
-grep -o '](http[^)]*)\*\*' README.md | sort | uniq -d
+python3 -c "
+import re,collections
+c=collections.Counter(re.sub(r'[^a-z0-9]','',m.lower()) for m in re.findall(r'^- \*\*\[\[[^\]]+\] (.+?)\]\(http',open('README.md').read(),re.M))
+[print(k) for k,n in c.items() if n>1]"
 ```
 
 Exclusion list (never add, never report as missing):
