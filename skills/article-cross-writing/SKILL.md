@@ -25,6 +25,7 @@ Everything in a series lives in **one GitHub repo**: all code and runnable examp
 | --- | --- | --- |
 | Series repo scaffold, README with its own banner and badges | repo root, `docs/images/banner.png` | `make lint` passes |
 | Code, examples, docs (spec/PRD, guides) | `docs/`, example folders | examples run or copy-paste cleanly |
+| Tests, CI and Dependabot (whenever the repo has Java or Python code) | `src/test/`, `tests/`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | tests pass locally; CI builds and runs them (CI only, no CD); Dependabot covers every build file plus `github-actions`; `check_series.py` code row PASS |
 | Glossary of every acronym in the repo docs | `docs/glossary.md` | one table row (acronym, expansion, how the project uses it) per acronym found in any Markdown file, articles and slides included; `check_series.py` reports none undefined |
 | 7 platform articles (Dev.to, DZone, Medium, LinkedIn, Substack, InfoQ, JavaPro) | `docs/articles/<platform>/article.md` | each meets its matrix row below, matches `references/AUTHOR_STYLE.md`, and has a recorded humanizer and `ai-check` pass |
 | 2 original platform articles (Hashnode, HackerNoon) | `docs/articles/hashnode/article.md`, `docs/articles/hackernoon/article.md` | written fresh like the other seven: own angle, title and text, no paragraph shared with any other platform, no canonical URL (they are first-published there); HackerNoon has a TL;DR and is marked original (see `hashnode-formatter`, `hackernoon-formatter`) |
@@ -47,6 +48,8 @@ README.md                    title, banner, badges, content, ## Support, ## Auth
 Makefile                     diagrams, lint, links, slides, check (copy from reference repo)
 .markdownlint.json           copy; docs/presentations/.markdownlint.json disables MD025 for Marp
 .github/workflows/docs.yml   markdownlint + offline lychee link check
+.github/workflows/ci.yml     Java/Python code only: build + tests (mvn verify, pytest...), no deploy steps
+.github/dependabot.yml      Java/Python code only: maven/pip per build dir + github-actions, weekly, grouped
 CLAUDE.md                    what the repo is, layout, commands, prose conventions
 docs/spec/                   PRD-style definition of the idea
 docs/images/banner.png       README banner, 1280x400, about the idea (never an article banner)
@@ -57,7 +60,7 @@ docs/articles/BANNER_DESIGN.md   the series' banner philosophy
 docs/presentations/          slides.md, <deck>.pptx, <deck>.pdf, GOOGLE_SLIDES.md, diagrams/
 ```
 
-For code-heavy topics, generate the examples with `java-coder`, `python-coder` or `javascript-coder` (or `code-examples-generator` for snippets) and make sure they run. README layout and Support badges follow the global CLAUDE.md; the reference repo's README is the template. Banner: `article-image-generator` (`ledger_light.py --platform readme`, or `generate_banner.py --size 1280x400`).
+For code-heavy topics, generate the examples with `java-coder`, `python-coder` or `javascript-coder` (or `code-examples-generator` for snippets) and make sure they run. **Whenever the repo holds Java or Python code** it also gets real tests (JUnit 5 under `src/test`, pytest `tests/`; a single-file tool may use a `--self-test` mode that CI runs), a minimal CI workflow that builds and runs them on push and pull request (CI only: no deploy, release or publish job unless the author asks), and `.github/dependabot.yml` with weekly grouped minor/patch updates for each build directory (`maven`, `pip`/`uv`, `docker` for the service's own Dockerfile, never for deliberately pinned demo images) plus `github-actions`. README layout and Support badges follow the global CLAUDE.md; the reference repo's README is the template. Banner: `article-image-generator` (`ledger_light.py --platform readme`, or `generate_banner.py --size 1280x400`).
 
 ## Phase 1: research
 
@@ -162,6 +165,7 @@ Commit the drafts to the series repo (ask before pushing if the repo is new), th
 ## Checklist
 
 - [ ] **Repo:** exists, README per global layout with its own banner and no article links, Makefile, lint and link CI, spec and examples in place
+- [ ] **Code health (Java/Python):** tests pass, CI runs them (no CD), Dependabot covers build files and `github-actions`
 - [ ] **Research:** sources linked, drifting facts verified once for the whole series, no invented numbers
 - [ ] **Outline:** nine different titles and angles (seven plus Hashnode and HackerNoon), snippet and diagram subset per platform
 - [ ] **Voice:** `references/AUTHOR_STYLE.md` read before drafting; each draft matches it, including after the humanizer pass

@@ -3,7 +3,7 @@
 
 Usage: python3 check_series.py [series-repo, default cwd] [--repo-url URL] [--forbid WORD ...]
 Prints one row per platform (and one per missing platform), the Speaker Deck row (docs/presentations) and the
-docs/glossary.md check; exit 1 if any FAIL. WARN items need a human look.
+docs/glossary.md check and the code row (tests, CI, Dependabot for Java/Python); exit 1 if any FAIL. WARN items need a human look.
 Stdlib only.
 """
 
@@ -238,6 +238,58 @@ def paragraphs(md: str) -> set[str]:
     return out
 
 
+SKIP_DIRS = {".git", "node_modules", "target", "build", "dist", ".venv", "venv", "__pycache__", "docs"}
+TEST_RUN = re.compile(r"\b(mvn|mvnw|gradle|gradlew|pytest|unittest|tox|nox|make (test|check|verify))\b|--self-test")
+DEPLOY = re.compile(r"docker push|kubectl (apply|rollout)|helm (upgrade|install)|gh-pages|\bdeploy\b|scp |rsync ", re.I)
+
+
+def repo_files(root: Path, pattern: str) -> list[Path]:
+    return [p for p in root.rglob(pattern) if not SKIP_DIRS & set(p.relative_to(root).parts[:-1])]
+
+
+def code_check(root: Path) -> tuple[list[str], list[str], str]:
+    """Java or Python code outside docs/ needs tests, a CI workflow that runs them and Dependabot. CI only, no CD."""
+    java, py = repo_files(root, "*.java"), repo_files(root, "*.py")
+    if not java and not py:
+        return [], [], "none"
+    fails: list[str] = []
+    warns: list[str] = []
+    rel = lambda p: p.relative_to(root).as_posix()  # noqa: E731
+    workflows = "\n".join(p.read_text(encoding="utf-8", errors="ignore")
+                          for p in (root / ".github" / "workflows").glob("*.y*ml"))
+    tests = [p for p in java if "/src/test/" in "/" + rel(p) or p.stem.endswith("Test")]
+    tests += [p for p in py if p.name.startswith("test_") or p.stem.endswith("_test") or "tests" in p.parts]
+    if not tests and "--self-test" not in workflows:
+        fails.append("Java/Python code but no tests (src/test, *Test.java, test_*.py, tests/, or a --self-test CI runs)")
+    if not workflows:
+        fails.append("no .github/workflows: add a minimal CI that builds and runs the tests (CI only, no CD)")
+    elif not TEST_RUN.search(workflows):
+        fails.append("CI workflow never runs the tests (mvn verify, gradle test, pytest, make test or --self-test)")
+    if DEPLOY.search(workflows):
+        warns.append("a workflow looks like it deploys; series repos get CI only, no CD, unless the author asked")
+    dep = next((p for p in (root / ".github").glob("dependabot.y*ml")), None)
+    size = f"{len(tests)} tests" if tests else "self-test"
+    if dep is None:
+        fails.append(".github/dependabot.yml missing (build ecosystem + github-actions, weekly)")
+        return fails, warns, size
+    entries: dict[str, set[str]] = {}
+    for block in re.split(r"^\s*-\s*package-ecosystem:", dep.read_text(encoding="utf-8"), flags=re.MULTILINE)[1:]:
+        eco = block.split("\n", 1)[0].strip().strip("\"'")
+        dirs = set(re.findall(r"^\s*(?:directory:|-)\s*[\"']?(/[^\"'\s]*)", block, re.MULTILINE))
+        entries.setdefault(eco, set()).update(d.rstrip("/") or "/" for d in dirs)
+    if "github-actions" not in entries:
+        fails.append("dependabot.yml has no github-actions ecosystem")
+    builds = {"maven": "pom.xml", "pip": "pyproject.toml", "gradle": "build.gradle*"}
+    for eco, pattern in builds.items():
+        manifests = repo_files(root, pattern) + (repo_files(root, "requirements*.txt") if eco == "pip" else [])
+        tops = {"/" + rel(p.parent) if p.parent != root else "/" for p in manifests}
+        tops = {d for d in tops if not any(d != o and d.startswith(o.rstrip("/") + "/") for o in tops)}
+        covered = entries.get(eco, set()) | (entries.get("uv", set()) if eco == "pip" else set())
+        for d in sorted(tops - covered):
+            fails.append(f"dependabot.yml does not cover {eco} in {d}")
+    return fails, warns, size
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path, nargs="?", default=Path.cwd(), help="series repo (default: current dir)")
@@ -281,6 +333,13 @@ def main() -> int:
     for item in dfails:
         print(f"{'':25}FAIL {item}")
     for item in dwarns:
+        print(f"{'':25}WARN {item}")
+    cfails, cwarns, csize = code_check(args.root)
+    bad |= bool(cfails)
+    print(f"{'code':10} {csize:>12}  {'FAIL' if cfails else 'PASS'}")
+    for item in cfails:
+        print(f"{'':25}FAIL {item}")
+    for item in cwarns:
         print(f"{'':25}WARN {item}")
     gfails, gwarns = glossary_check(args.root)
     bad |= bool(gfails)
