@@ -9,8 +9,9 @@ Repo: `~/git/wtech-website` (Next.js; read its `CLAUDE.md` first). Importer: `sc
 (`npm run sync:articles`). Each piece becomes one post in `content/posts/<slug>.md` with `external: true`; images land in
 `public/images/articles/`. Local (non-external) posts are never touched.
 
-**One post per title** (`tests/content.test.ts` fails otherwise). A cross-post whose normalized title matches a
-local post or an earlier import is skipped: local post wins, then articles before decks, oldest first. When a
+**One post per title** (`tests/content.test.ts` fails otherwise), except Speaker Deck: slides are a different
+piece, so a deck keeps its own post (`-speakerdeck` slug) next to a same-title article. A cross-post whose
+normalized title matches a local post or an earlier import is skipped: local post wins, then oldest first. When a
 run drops a published slug, add a 301 to the kept slug in `LEGACY_REDIRECTS` (`next.config.ts`) and delete its
 orphaned images. A post that aged out of a feed window (Medium RSS ~10 items) or whose source failed (e.g. a 504)
 is kept, so a deletion in `git status` is either a title duplicate or a real removal: check which.
