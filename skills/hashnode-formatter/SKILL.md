@@ -38,7 +38,7 @@ series repo. For the back catalog, build adapted bodies from the Dev.to API (`GE
 ## Images
 
 - **Banner becomes the cover** (editor "Cover" button, hidden file input). Recommended 1600x840; the Dev.to
-  1000x420 banner also works. Upload the original PNG/JPEG, not the `media2.dev.to` resized URL (that one is WebP).
+  Dev.to banner (2000x840) also works. Upload the original PNG/JPEG, not the `media2.dev.to` resized URL (that one is WebP).
 - If the body opens with the banner image, **remove that first image line** so the banner is not shown twice.
 - Body images stay as Markdown `![alt](url)` with their original alt text; remote URLs (Dev.to uploads, raw GitHub)
   render fine.

@@ -247,7 +247,7 @@ public class Example {
 - **The featured image is a required deliverable** — a Medium article is not deliverable without one
 - Design should reflect the article's actual content (diagram, code diff, comparison — not generic stock art)
 - Render it with the `article-image-generator` skill (house style, verified sizes)
-- **Size**: 1200x627px (Medium standard)
+- **Size**: 1200x627px (Medium standard). Medium's feed thumbnail is a centred crop of about 3:2 (11% off each side of 1200x627; square on mobile): keep text and focus inside the 3:2 crop. `article-image-generator --platform medium` places text there; check the 3:2 crop before uploading.
 - **Quality**: High-resolution, professional
 - **Content**: Related to article topic
 - **Copyright**: Use own images or Unsplash/Pexels

@@ -91,7 +91,7 @@ Check only the gates for the target platform(s):
 | InfoQ | 1,500-4,000 words; exactly 5 key takeaways, each one complete sentence; AI use disclosed; images as JPEG; 4-week exclusivity noted; title case title (60-80 characters is fine here) |
 | LinkedIn Pulse | 1000-1500 words; short scannable paragraphs; no Markdown tables (the editor drops them); cover 1920x1080 |
 | Medium | 2000-5000 words; clear H2/H3 hierarchy; max 5 topics; no AI-assistance sentence in the text; subtitle about 140 characters or fewer |
-| Dev.to | Max 4 frontmatter tags; 1500-3000 words; no AI-assistance sentence or `#abotwrotethis` (the editor's AI selector covers it); cover 1000x420 |
+| Dev.to | Max 4 frontmatter tags; 1500-3000 words; no AI-assistance sentence or `#abotwrotethis` (the editor's AI selector covers it); cover 2000x840 (1000x420 ratio at 2x), text inside the 1200x627 social crop |
 | Substack | Conversational voice; flowing prose, light headers; cover at least 1200x630 |
 | JavaPro | 15,000-25,000 characters including code (JavaPro counts characters, not words); full code listings with explanation; not republished from elsewhere |
 | Hashnode | Original: 1,500-3,000 words, deep dive or build log, no canonical URL; adapted republish: new title, opening and closing plus canonical URL. 5 tags; subheading and SEO description up to 150 characters each; cover 1600x840; no "Originally published" line |

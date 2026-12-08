@@ -36,7 +36,7 @@ Use this skill when:
 
 | Platform | Banner size |
 |----------|-------------|
-| Dev.to (cover) | 1000x420px |
+| Dev.to (cover) | 2000x840px (1000x420 ratio at 2x; Dev.to serves 1000x420) |
 | Medium | 1200x627px |
 | LinkedIn Pulse | 1920x1080px (16:9, verified 2026-10) |
 | Substack | 1200x630px minimum (verified 2026-10) |

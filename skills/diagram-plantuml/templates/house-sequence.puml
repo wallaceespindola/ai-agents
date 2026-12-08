@@ -1,0 +1,17 @@
+@startuml
+!include house-style.puml
+title Hybrid envelope, simplified
+
+participant "Sender" as S
+participant "X25519\n(DHKEM)" as X <<accent>>
+participant "ML-KEM-768" as K <<accent>>
+participant "HKDF-SHA256" as H
+participant "Recipient" as R <<dark>>
+
+S -> X : encapsulate(recipient X25519 key)
+S -> K : encapsulate(recipient ML-KEM key)
+S -> H : combine(classical, post-quantum)
+H --> S : AES-256 key
+S -> R : ecdhEnc + mlKemEnc + iv + ciphertext
+note right of R : A tampered ML-KEM half\nfails later in AES-GCM
+@enduml

@@ -37,7 +37,7 @@ uv run --with pillow python $G --self-test   # renders every size, asserts dimen
 
 | Option | Values |
 |--------|--------|
-| `--platform` | `devto` 1000x420, `medium` 1200x627, `linkedin` 1920x1080, `substack` 1200x630, `dzone` 1200x628, `infoq` 1024x768, `javapro` 1200x630, `blog`/`og` 1200x630, `slide` 1920x1080, `readme` 1280x400, `hashnode` 1600x840 (cover), `hackernoon` 1400x600 (featured image) |
+| `--platform` | `devto` 2000x840 (served at 1000x420), `medium` 1200x627, `linkedin` 1920x1080, `substack` 1200x630, `dzone` 1200x628, `infoq` 1024x768, `javapro` 1200x630, `blog`/`og` 1200x630, `slide` 1920x1080, `readme` 1280x400, `hashnode` 1600x840 (cover), `hackernoon` 1400x600 (featured image) |
 | `--size` | Override, e.g. `1600x900`, when a platform's verified size differs from the table |
 | `--topic` | What the piece is about. Seeds the layout and the palette choice (defaults to `--text`) |
 | `--text` | 0 to 3 words; omit for a text-free banner |
@@ -81,7 +81,7 @@ Kept so older series can be regenerated; don't use them for new work.
 - Pillow only (no numpy). A 1920x1080 banner renders in about a second.
 - Fonts: Outfit from the canvas-design plugin's `canvas-fonts` when installed, else Avenir Next, Helvetica Neue or SF on macOS, DejaVu on Linux.
 - PNG banners land around 0.6-3 MB (the grain resists compression); JPEG around 100-250 KB. DZone suggests 100-200 KB, so use `.jpg` there too.
-- Sizes were checked against platform help pages on 2026-10-18 (LinkedIn articles 1920x1080, Substack at least 1200x630). Dev.to previews can crop to about 800x418, which the centred safe area survives.
+- Sizes were checked against platform help pages on 2026-10-18 (LinkedIn articles 1920x1080, Substack at least 1200x630). Feed crops (verified 2026-12-08 on live posts): Medium's list thumbnail is a centred ~3:2 crop, so 7-10% left margins got cut; Dev.to serves the cover at 1000x420 through a recompressing proxy and builds the social card as a 1200x627 crop. `SAFE_CROP` in the script keeps the words inside those crops (Medium text starts ~16% in, Dev.to ~15%), Dev.to renders at 2000x840 with softer grain (`GRAIN`) so the proxy has a crisp source. When reviewing, look at the banner and at its crop for the platform, not only the full image.
 - A project README banner is about the project's idea, not the articles: render it separately (`docs/images/banner.png`, 1280x400) instead of reusing an article banner.
 - Diagrams are a separate job: use `diagram-mermaid` or `diagram-plantuml`. This skill only makes the banner.
 - Keep one-off helper scripts outside the repository.

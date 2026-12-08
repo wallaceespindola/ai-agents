@@ -5,6 +5,19 @@ description: Generate professional UML and architecture diagrams using PlantUML 
 
 # PlantUML Diagrams for Technical Content
 
+## House style (default for every article and deck diagram)
+
+Copy `templates/house-style.puml` next to the diagram and put `!include house-style.puml` right after `@startuml`
+(see `templates/house-sequence.puml`). It sets `!theme plain`, Arial, rounded corners, no shadows, dpi 160, slate
+arrows and the `slides-creator` deck palette: indigo primary `#6366f1` on `#eef2ff`, packages on `#f8fafc`, amber
+notes. Tag elements by role with stereotypes, which stay hidden: `<<accent>>` (teal), `<<dark>>` (navy, white
+text), `<<muted>>`, `<<warn>>` (risk, amber), `<<danger>>`, `<<ok>>`. Rules:
+
+- No per-element `#color` one-offs or the old yellow/red default look; at most three roles per diagram plus warn.
+- Don't add `skinparam padding` (PlantUML prints a warning banner into the PNG); comma lists in `skinparam a,b {}`
+  are a syntax error, one block per element.
+- Render `plantuml -tpng x.puml` and look at the PNG (a banner at the top means a deprecated skinparam).
+
 ## When to Use This Skill
 
 Use this skill when:

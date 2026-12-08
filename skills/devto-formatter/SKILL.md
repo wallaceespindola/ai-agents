@@ -30,7 +30,7 @@ description: Format technical articles for Dev.to platform, optimizing for commu
 These override any conflicting numbers further down. Re-check the platform's help pages if they look stale.
 
 - Max 4 tags.
-- Cover image 1000x420; social previews can crop to about 800x418, so keep the focal point and any text centred-left.
+- Cover image: Upload 2000x840 (the 1000x420 ratio at 2x): Dev.to's proxy always serves covers at 1000x420 recompressed (`format=auto`) and retina screens stretch that about 1.75x, so a 1000px upload looks soft. Its social card is a 1200x627 `fit=cover` crop, about 10% off each side: keep text inside that crop (`article-image-generator --platform devto` does both).
 - Dev.to asks for AI-assisted posts to be disclosed: use the editor's "AI" disclosure selector (the author picks it). Never add an AI-assistance sentence or `#abotwrotethis` to the body: the author finds it unnecessary.
 - `canonical_url` front matter is supported for cross-posts.
 
@@ -144,7 +144,7 @@ Result: All versions link to IDENTICAL code in same repo
 HEADLINE
 SUMMARY (preview text)
 
-[Cover image - 1000x420px]
+[Cover image - 2000x840px, served at 1000x420]
 
 Introduction (100-200 words)
 - Greeting to community
@@ -276,7 +276,7 @@ Example series:
 - **The cover image is a required deliverable** — a Dev.to article is not deliverable without one
 - Design should reflect the article's actual content (diagram, code diff, comparison — not generic stock art)
 - Render it with the `article-image-generator` skill (house style, verified sizes)
-- **Size**: 1000x420px (Dev.to recommended cover size)
+- **Size**: Upload 2000x840 (the 1000x420 ratio at 2x): Dev.to's proxy always serves covers at 1000x420 recompressed (`format=auto`) and retina screens stretch that about 1.75x, so a 1000px upload looks soft. Its social card is a 1200x627 `fit=cover` crop, about 10% off each side: keep text inside that crop (`article-image-generator --platform devto` does both).
 - **Quality**: Clear, professional
 - **Content**: Related to topic
 - **Source**: Unsplash, Pexels, own images
@@ -459,7 +459,7 @@ Structure:
 ### Publishing Checklist
 
 - [ ] Title is action-oriented and specific
-- [ ] Banner image created and attached (1000x420px, reflects article content — required)
+- [ ] Banner image created and attached (2000x840px, the 1000x420 ratio at 2x; reflects article content — required)
 - [ ] Introduction hooks reader immediately
 - [ ] Article is 1,000-3,000 words
 - [ ] Code examples are complete and runnable
@@ -476,6 +476,6 @@ Structure:
 - seo-optimizer — keyword and discoverability pass before publishing
 - markdown-formatter — clean, portable Markdown for the final draft
 - code-examples-generator — runnable code snippets the article links to
-- image-generator-blog — cover image (1000x420px) and in-article visuals
+- image-generator-blog — cover image (2000x840px) and in-article visuals
 - article-review — pre-publish editorial checklist
 - article-writer agent — drafts the article this skill then formats for Dev.to

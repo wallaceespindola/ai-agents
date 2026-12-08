@@ -20,7 +20,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 # Cover sizes (w, h), checked 2026-10. Re-check platform help pages before relying on them; see SKILL.md.
 PLATFORMS = {
-    "devto": (1000, 420),
+    # Dev.to serves every cover through its proxy at 1000x420 (format=auto) and retina screens stretch it ~1.75x;
+    # uploading 2x the ratio gives the proxy a crisp source instead of a recompressed 1000px image.
+    "devto": (2000, 840),
     "medium": (1200, 627),
     "linkedin": (1920, 1080),
     "substack": (1200, 630),
@@ -71,6 +73,20 @@ SS = 2  # aurora supersampling factor
 
 
 # ---------------------------------------------------------------- legacy styles
+
+
+# Feeds that show a centred crop of the cover: platform -> width/height of the crop. Text must sit inside it.
+# Medium's desktop list thumbnail is about 3:2 (cut 11% per side of a 1200x627 cover); 7-10% margins got cut.
+SAFE_CROP = {"medium": 1.5, "devto": 1200 / 627}  # Dev.to social card: 1200x627 fit=cover crop of the cover
+# Fine grain turns to blotches after a proxy recompress and upscale: softer grain where that happens (divisor).
+GRAIN = {"devto": 14}
+
+
+def text_left(w, h, base, crop=None):
+    """Left edge for the words, as a fraction of width: the base margin, or inside the platform's crop + 5%."""
+    if not crop:
+        return base
+    return max(base, max(0.0, (1 - crop * h / w) / 2) + 0.05)
 
 
 def gradient(w, h, c1, c2):
@@ -175,7 +191,7 @@ def load_font(px):
     return ImageFont.load_default()
 
 
-def render_legacy(w, h, style, pal, seed, text):
+def render_legacy(w, h, style, pal, seed, text, crop=None):
     rnd = random.Random(seed)
     # ponytail: per-pixel gradient is O(w*h) in Python, fine for banner sizes
     img = gradient(w, h, pal[0], pal[1]).convert("RGBA")
@@ -199,7 +215,7 @@ def render_legacy(w, h, style, pal, seed, text):
         img = Image.alpha_composite(img, shade)
         font = load_font(int(h * 0.11))
         d = ImageDraw.Draw(img)
-        x, y = int(w * 0.07), int(h * 0.5)  # left-aligned, vertically centred: survives centre crops
+        x, y = int(w * text_left(w, h, 0.07, crop)), int(h * 0.5)  # left-aligned, inside the feed crop
         bbox = d.textbbox((x, y), text, font=font, anchor="lm")
         if bbox[2] > w * 0.62:  # shrink to stay inside the safe area
             font = load_font(int(h * 0.11 * w * 0.55 / (bbox[2] - x)))
@@ -247,7 +263,7 @@ def aurora_font(px):
     return load_font(px)
 
 
-def render_aurora(w, h, pal, seed, text):
+def render_aurora(w, h, pal, seed, text, crop=None, grain=6):
     rnd = random.Random(seed)
     W, H = w * SS, h * SS
     deep, mid, cols = pal
@@ -344,7 +360,7 @@ def render_aurora(w, h, pal, seed, text):
 
     if text:
         # one short phrase, large, light weight, plenty of air; shadow keeps contrast on any palette
-        tx, ty = W * 0.1, H * 0.5
+        tx, ty = W * text_left(W, H, 0.1, crop), H * 0.5
         size = int(min(H * 0.17, W * 0.085))
         font = aurora_font(size)
         tw = ImageDraw.Draw(img).textlength(text, font=font)
@@ -359,7 +375,7 @@ def render_aurora(w, h, pal, seed, text):
 
     out = img.resize((w, h), Image.LANCZOS)
     # fine grain after downscale, so it survives and breaks up gradient banding
-    noise = Image.effect_noise((w, h), 40).point(lambda v: 128 + (v - 128) // 6)
+    noise = Image.effect_noise((w, h), 40).point(lambda v: 128 + (v - 128) // grain)
     return ImageChops.overlay(out, Image.merge("RGB", (noise, noise, noise)))
 
 
@@ -372,12 +388,12 @@ def pick_palette(names, topic, platform):
     return names[(zlib.crc32(topic.lower().encode()) + list(PLATFORMS).index(platform)) % len(names)]
 
 
-def render(w, h, style, palette, seed, text):
+def render(w, h, style, palette, seed, text, crop=None, grain=6):
     if style == "aurora":
         pal = VIVID.get(palette) or (lambda p: (p[0], p[1], (p[2], p[3], p[4])))(PALETTES[palette])
-        return render_aurora(w, h, pal, seed, text)
+        return render_aurora(w, h, pal, seed, text, crop, grain)
     pal = PALETTES.get(palette) or (lambda v: (v[0], v[1], *v[2]))(VIVID[palette])
-    return render_legacy(w, h, style, pal, seed, text)
+    return render_legacy(w, h, style, pal, seed, text, crop)
 
 
 def save(img, out):
@@ -392,13 +408,16 @@ def self_test():
         for name, (w, h) in PLATFORMS.items():
             ext = "jpg" if name == "infoq" else "png"
             out = Path(tmp, f"{name}.{ext}")
-            save(render(w, h, "aurora", pick_palette(VIVID, "self test", name), 1, "Spec first"), out)
+            save(render(w, h, "aurora", pick_palette(VIVID, "self test", name), 1, "Spec first", SAFE_CROP.get(name),
+                        GRAIN.get(name, 6)), out)
             with Image.open(out) as im:
                 assert im.size == (w, h), (name, im.size)
                 assert im.format == ("JPEG" if ext == "jpg" else "PNG"), (name, im.format)
         save(render(1200, 630, "tiles", "midnight", 1, "Legacy"), Path(tmp, "legacy.png"))
         assert Image.open(Path(tmp, "legacy.png")).size == (1200, 630)
-    print(f"self-test ok: {len(PLATFORMS)} platform sizes + legacy style")
+    w, h = PLATFORMS["medium"]
+    assert text_left(w, h, 0.1, SAFE_CROP["medium"]) > (1 - 1.5 * h / w) / 2, "Medium text would be cropped"
+    print(f"self-test ok: {len(PLATFORMS)} platform sizes + legacy style + Medium crop margin")
 
 
 def main():
@@ -424,7 +443,7 @@ def main():
     palette = a.palette if a.palette != "auto" else pick_palette(
         VIVID if a.style == "aurora" else PALETTES, topic, a.platform)
     seed = a.seed if a.seed is not None else zlib.crc32(topic.lower().encode()) % 10000
-    save(render(w, h, a.style, palette, seed, a.text), a.out)
+    save(render(w, h, a.style, palette, seed, a.text, SAFE_CROP.get(a.platform), GRAIN.get(a.platform, 6)), a.out)
     print(f"{a.out} {w}x{h} style={a.style} palette={palette} seed={seed}")
 
 

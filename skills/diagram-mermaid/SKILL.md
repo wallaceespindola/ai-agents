@@ -5,6 +5,20 @@ description: Generate software architecture, flow, and UML diagrams using Mermai
 
 # Mermaid Diagrams for Technical Content
 
+## House style (default for every article and deck diagram)
+
+Start every `.mmd` from `templates/house-flowchart.mmd`: copy its front matter (`theme: base` plus `themeVariables`)
+and the `classDef` lines. It matches the `slides-creator` deck palette: indigo primary `#6366f1`, teal accent
+`#14b8a6`, navy `#0b1530`, slate lines `#64748b`, amber `#f59e0b` for risk, light tinted fills, 2px borders, rounded
+nodes (`id("label")`), curved edges (`curve: basis`), white background. Classes: `primary`, `accent`, `dark`,
+`muted`, `warn`, `danger`, `ok`. Rules:
+
+- `fontFamily: arial`, one unquoted name (a quoted list renders serif and clips labels).
+- Never the default theme's purple/yellow boxes, `style X fill:#90EE90` one-offs or saturated fills with black
+  text: colour by role through the classes, at most three roles per diagram plus `warn`/`danger`.
+- Short labels (2-5 words, `<br/>` for a second line), quoted edge labels, subgraphs for boundaries.
+- Render `npx -y @mermaid-js/mermaid-cli -i x.mmd -o x.png -b white -s 2` and look at the PNG.
+
 ## When to Use This Skill
 
 Use this skill when:
