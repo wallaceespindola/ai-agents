@@ -33,7 +33,8 @@ AI_NOTE = re.compile(
     re.IGNORECASE,
 )
 IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
-FENCE = re.compile(r"^(`{3,}|~{3,})[^\n]*\n(.*?)^\1\s*$", re.MULTILINE | re.DOTALL)
+# Fences may be indented (code blocks inside list items).
+FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(.*?)^[ \t]*\1\s*$", re.MULTILINE | re.DOTALL)
 SOURCES = (".mmd", ".puml", ".svg")
 # Acronyms: 2+ capitals/digits starting with a capital, optional plural "s". Inline code is stripped first.
 ACRONYM = re.compile(r"\b([A-Z][A-Z0-9]{1,})s?\b")
@@ -205,7 +206,12 @@ def glossary_check(root: Path) -> tuple[list[str], list[str]]:
     gpath = root / "docs" / "glossary.md"
     if not gpath.exists():
         return ["docs/glossary.md missing (every series repo keeps a glossary of all acronyms in docs/)"], []
-    defined = set(re.findall(r"^\|\s*\**([A-Za-z0-9;&./-]+?)\**\s*\|", gpath.read_text(encoding="utf-8"), re.MULTILINE))
+    gtext = gpath.read_text(encoding="utf-8")
+    defined = set(re.findall(r"^\|\s*\**([A-Za-z0-9;&./-]+?)\**\s*\|", gtext, re.MULTILINE))
+    # The closing note lists look-alikes that are not acronyms (names, sample data): treat those as handled.
+    for note in re.findall(r"[^\n]*(?:not (?:an )?acronyms?|acronyms? but (?:are|is) not)[^\n]*(?:\n(?!\s*\n)[^\n]*)*", gtext, re.IGNORECASE):
+        if not note.lstrip().startswith("|"):
+            defined |= set(ACRONYM.findall(note))
     skip = {".git", "node_modules", "target", "build", "dist", ".venv"}
     # Defined terms with punctuation (TL;DR, B2B/B2C) would split into fake acronyms (TL, DR): blank them first.
     compound = re.compile("|".join(re.escape(d) for d in sorted(defined, key=len, reverse=True)
