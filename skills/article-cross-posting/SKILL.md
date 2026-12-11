@@ -171,6 +171,7 @@ Only after the author says a post is live. Open the public URL and confirm it is
 
 - Commit the aligned local articles to the series repo.
 - `profile-articles-sync`: add the new posts and deck to `~/git/wallaceespindola/README.md`.
+- `profile-links-sync` (when a new platform or profile appears): add its link to Linktree, solo.to, Gravatar, Sessionize and the GitHub profile.
 - `site-articles-sync` (optional): import into the W-Tech blog. Its deploy step runs only if the user asks for a deploy.
 
 ## Footer convention
