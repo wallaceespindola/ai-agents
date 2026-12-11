@@ -119,7 +119,7 @@ On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, up
 Do it together with Speaker Deck: every talk that goes to Speaker Deck also goes to the author's Google Slides.
 
 1. **Account first.** Run a Drive search with `owner = 'me'` and read the `owner` email in the results. It must be
-   the author's own Google account (the one he names; ask once and record it here). If it is any other account,
+   the author's own Google account, `wallace.espindola@gmail.com`. If it is any other account,
    stop and tell him which account the Drive connector is signed in to. Never upload his decks to someone
    else's Drive.
 2. **No duplicates.** Search `title contains '<deck title>'` with the presentation mime type; if a copy exists,
@@ -129,9 +129,12 @@ Do it together with Speaker Deck: every talk that goes to Speaker Deck also goes
    (same as Speaker Deck), `contentMimeType` =
    `application/vnd.openxmlformats-officedocument.presentationml.presentation`, `base64Content` as a file
    reference (`sha256:<hex>:<absolute path>`, hash from `shasum -a 256`), conversion on (the default), so Drive
-   turns it into a Google Slides presentation. Put it in a `Talks` folder in his My Drive (create it once).
-4. **Check** with Google Slides `read_presentation` (fields `slides.objectId`, `title`): slide count equals the PPTX
-   slide count, then look at the first slide thumbnail (`read_slide_page_thumbnail`).
+   turns it into a Google Slides presentation. `parentId` = his talks folder "Meus Artigos - My Articles" (`1JIMCaFetyg2MM-PWnnpZfALHcaVD1YE8`), where his other decks live.
+4. **Check** the slide count: Drive `get_file_metadata` with `snippetVerbosity: BRIEF` starts the snippet with
+   `# 1 of N`; N must equal the PPTX count (`unzip -l deck.pptx | grep -c 'ppt/slides/slide[0-9]*.xml$'`) and the
+   speaker notes appear after each slide's text. `create_file` reports `fileSize: "1"` while converting; ignore it.
+   (The Google Slides connector can be signed in to another account and answer "Permission denied"; the Drive
+   check is enough.) Verified 2026-12-11 on six decks.
 5. **Private by default.** Leave sharing as is. Sharing the link (anyone with the link can view) is publishing:
    only when the author asks, with `share_file`. Put the resulting link in `GOOGLE_SLIDES.md` only if he shares it.
 
