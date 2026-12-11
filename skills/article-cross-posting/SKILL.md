@@ -135,6 +135,10 @@ Do it together with Speaker Deck: every talk that goes to Speaker Deck also goes
    speaker notes appear after each slide's text. `create_file` reports `fileSize: "1"` while converting; ignore it.
    (The Google Slides connector can be signed in to another account and answer "Permission denied"; the Drive
    check is enough.) Verified 2026-12-11 on six decks.
+   Then open each deck in the browser (`docs.google.com/presentation/d/<id>/edit`, grid view via the bottom-left
+   grid icon) and look at every slide: Google Slides wraps text but never grows or shrinks boxes, so a layout that
+   looks fine in Keynote can overlap there. Fix overlaps in `build_pptx.py`, re-upload, then trash the old copy
+   (Drive trash, recoverable).
 5. **Private by default.** Leave sharing as is. Sharing the link (anyone with the link can view) is publishing:
    only when the author asks, with `share_file`. Put the resulting link in `GOOGLE_SLIDES.md` only if he shares it.
 
