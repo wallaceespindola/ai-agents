@@ -118,6 +118,15 @@ Same rules as `hashnode-formatter`, with a title and opening different from the 
    That is the author's statement: click "Yes. I'm ready to submit." only when he has said so for these stories.
    The page then moves to `/writer/tracksubmissions` (can take 5-10 s) with a "Draft submitted!" toast.
 
+**No submit button (verified 2026-12-12):** the editor's Story Settings renders **Submit Story for Review!** only
+when the signed-in user has `isAuthor: true` and the draft is not already submitted. In the bundle the submit handler
+says "You have been banned" when `isAuthor` is false. Check it before hunting for the button: from any
+`app.hackernoon.com` page walk the React fibers from `#root` for the object with `handle === 'wallace-espindola'` and
+read `isAuthor`, `isAuthorOnboarded`. On 2026-12-12 both were false while "Path to Submission" read 7/7: the button was
+absent on every draft, `/drafts/<id>` redirected to `/mobile/<id>`, and Preview had only "Edit Story". That is an
+account-level flag set by HackerNoon: don't call the submit API directly to get around it; tell the author to contact
+HackerNoon support (Settings > Contact Support, or "Message an Editor" in Story Settings).
+
 Batch tips (verified 2026-12-01, 9 stories): the browser `wait` action is capped at 10 s, so chain two for a new
 draft; give the featured-image upload 6-15 s for files of 2-5 MB, and check a `cdn.hackernoon.com/images` img
 before submitting; the toolbar button reads "Saving..." mid-save, so match "Save" exactly and wait, or the click
