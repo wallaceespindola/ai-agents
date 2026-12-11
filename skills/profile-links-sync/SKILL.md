@@ -1,6 +1,6 @@
 ---
 name: profile-links-sync
-description: Keep Wallace's link-in-bio and identity profiles in sync - Linktree, solo.to, Gravatar, Sessionize, Buy Me a Coffee and the GitHub profile README "Connect with Me" list - so every profile links every other one and every writing/speaking platform, with the same Solution Architect headline and bio. Use when asked to "update my profiles", "add my new X link everywhere", "put my sessionize/hashnode link in linktree, gravatar, solo.to, buy me a coffee", "sync my links", or "improve my profiles".
+description: Keep Wallace's link-in-bio and identity profiles in sync - Linktree, solo.to, Gravatar, Sessionize, Buy Me a Coffee, Speaker Deck and the GitHub profile README "Connect with Me" list - so every profile links every other one and every writing/speaking platform, with the same Solution Architect headline and bio. Use when asked to "update my profiles", "add my new X link everywhere", "put my sessionize/hashnode link in linktree, gravatar, solo.to, buy me a coffee", "sync my links", or "improve my profiles".
 ---
 
 # Profile links sync
@@ -74,8 +74,25 @@ Social links. "What are you creating?" is shown as "<name> is <text>" in the pag
 empty row under the last one; icons are detected from the URL. Current set: W-Tech, LinkedIn, GitHub, X,
 Sessionize, Speaker Deck, Linktree (Linktree covers the rest). **Save** top right; verify on the public page.
 
-**solo.to** (`solo.to/wallace.espindola`): editing needs a sign-in at `solo.to/login` behind a Cloudflare check.
-If the sign-in page shows, stop and ask the author to log in; never fill it.
+**solo.to** (`solo.to/wallace.espindola`, editor at `solo.to/page`): sign-in is at `solo.to/login` behind a
+Cloudflare check; if it shows, stop and ask the author to log in, never fill it. The editor tabs are `div.editor-menu-item`
+(click the parent of `.editor-menu-item-title` "Profile", "Links & Embeds", "Buttons"); state set in one tab is lost on
+reload, so save per tab.
+- Profile: bio max 200 characters, **Save** at the bottom.
+- Links & Embeds: **Add New** > Link (not Section: that adds an empty "——" divider) > URL and Title > Done, then Save.
+  Current set covers every canonical link.
+- Buttons (icon row): click a chip (Social: X, LinkedIn, GitHub, Substack; Payment: Buy Me a Coffee) to add an
+  `input#soc-<name>`, set its value with the native setter plus `input`/`change`/`blur` events, then the panel's
+  **Save** (`a.save-button`). Verified 2026-12-11.
+- The banner "verify your email" is the author's to clear.
+
+**Speaker Deck** (`speakerdeck.com/wallacese`, settings at `speakerdeck.com/account/edit`): Display Name, Title/Headline
+(use the canonical headline), Company (W-Tech IT Solutions), Location, URL (W-Tech), Bio (plain text, blank lines
+between paragraphs) and exactly four Social Accounts: LinkedIn, GitHub, Sessionize, Linktree. **Update profile**
+shows "Your information has been updated." Deck descriptions follow the layout in `article-cross-posting`
+("Speaker Deck", Description), contact block included. Check the public page logged out
+(`fetch(url, {credentials: 'omit'})`): on 2026-12-11 it showed "0 Decks" and no bio while every deck was "Only me" and
+Public would not save; report that to the author instead of retrying.
 
 ## Report
 
