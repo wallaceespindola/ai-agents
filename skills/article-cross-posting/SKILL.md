@@ -1,6 +1,6 @@
 ---
 name: article-cross-posting
-description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, upload the talk PDF to Speaker Deck and the editable PPTX to the author's Google Slides, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon, speaker deck or google slides", or to fill a platform draft from a local Markdown article.
+description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, upload the talk PDF to Speaker Deck, the editable PPTX to the author's Google Slides and the talk as a Sessionize session, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon, speaker deck, google slides or sessionize", or to fill a platform draft from a local Markdown article.
 ---
 
 # Article Cross-Posting (browser editors)
@@ -113,6 +113,25 @@ On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, up
 - Wait for "Processing slide N of M" to finish, reload, and check the first slide renders.
 - **Updating the deck:** open `/<user>/<slug>/edit`, click "Reupload", set the new PDF on the file input. Title, description and visibility are kept; check the visibility still reads "Only me" until the author publishes. Several reuploads in a row can sit at "Processing slide 1 of N" for minutes: wait, then reload the deck page. Upload Marp's native-size PDF; never upscale it (see `slides-creator`).
 - The deck itself follows the house style in `slides-creator` ("House deck style").
+
+## Sessionize (talk as a session on the speaker profile)
+
+On command only, after the talk is on Speaker Deck. Profile: <https://sessionize.com/wallace-espindola/>; signing
+in is the author's. A profile session is reusable: Sessionize pastes it into CFP submissions, it is not submitted to
+any event. Verified 2026-12-11 on six talks.
+
+1. `https://sessionize.com/app/speaker/sessions` lists them; skip a talk whose title is already there.
+2. **Add Session** opens `https://sessionize.com/app/speaker/session/profile/edit`. Fields (ids):
+   `SessionsProfile_0__Title` (max 100 characters: the deck's title slide text, same as Speaker Deck),
+   `SessionsProfile_0__Description` (the Speaker Deck description from `GOOGLE_SLIDES.md`, or the live deck's
+   `.deck-description`; blank line between paragraphs, repo link last),
+   `SessionsProfile_0__PublicNotes` = "Small print": `Slides (<N>): <speakerdeck URL>` and the repo line, plus any
+   audience note the deck states. No invented duration, level or past events.
+3. Leave **Show in my public speaker profile** (`SessionsProfile_0__IsPublic`) unchecked: that toggle is publishing,
+   the author turns it on in the list's "In Profile?" column. Profile order follows the time each one is made
+   public, so add (and publish) oldest first.
+4. Set the values with the native setter plus `input`/`change` events, click **Save changes**, and check the list
+   shows the title with "Changes saved".
 
 ## Google Slides (talk PPTX)
 
