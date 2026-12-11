@@ -1,6 +1,6 @@
 ---
 name: profile-links-sync
-description: Keep Wallace's link-in-bio and identity profiles in sync - Linktree, solo.to, Gravatar, Sessionize and the GitHub profile README "Connect with Me" list - so every profile links every other one and every writing/speaking platform, with the same Solution Architect headline and bio. Use when asked to "update my profiles", "add my new X link everywhere", "put my sessionize/hashnode link in linktree, gravatar, solo.to", "sync my links", or "improve my profiles".
+description: Keep Wallace's link-in-bio and identity profiles in sync - Linktree, solo.to, Gravatar, Sessionize, Buy Me a Coffee and the GitHub profile README "Connect with Me" list - so every profile links every other one and every writing/speaking platform, with the same Solution Architect headline and bio. Use when asked to "update my profiles", "add my new X link everywhere", "put my sessionize/hashnode link in linktree, gravatar, solo.to, buy me a coffee", "sync my links", or "improve my profiles".
 ---
 
 # Profile links sync
@@ -66,6 +66,13 @@ expertise, topics), Badges, Links. Links tab shows 6 fixed fields plus one empty
 appears only after **Save changes**, so add one custom link, save, reload, repeat. Topics: type in the tag box and
 pick the existing topic (press Down if the highlighted row is "Add ..."). Badges need Open Badges image files
 (Credly etc.); plain images are rejected. Sessions: see `article-cross-posting`, "Sessionize".
+
+**Buy Me a Coffee** (`buymeacoffee.com/wallace.espindola`, signed in shows "Edit page"): **Edit page** opens a
+modal with Full name, "What are you creating?", About me (rich text: click, select all, type), Featured video and
+Social links. "What are you creating?" is shown as "<name> is <text>" in the page title, so start it with a verb
+("writing tech articles and talks with runnable Java & Python examples"). Social links: "+ Add social link" adds an
+empty row under the last one; icons are detected from the URL. Current set: W-Tech, LinkedIn, GitHub, X,
+Sessionize, Speaker Deck, Linktree (Linktree covers the rest). **Save** top right; verify on the public page.
 
 **solo.to** (`solo.to/wallace.espindola`): editing needs a sign-in at `solo.to/login` behind a Cloudflare check.
 If the sign-in page shows, stop and ask the author to log in; never fill it.
