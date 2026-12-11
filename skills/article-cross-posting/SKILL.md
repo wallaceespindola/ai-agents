@@ -1,6 +1,6 @@
 ---
 name: article-cross-posting
-description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, and upload the talk PDF to Speaker Deck, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon or speaker deck", or to fill a platform draft from a local Markdown article.
+description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, upload the talk PDF to Speaker Deck and the editable PPTX to the author's Google Slides, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon, speaker deck or google slides", or to fill a platform draft from a local Markdown article.
 ---
 
 # Article Cross-Posting (browser editors)
@@ -112,7 +112,28 @@ On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, up
 - **Description:** descriptive prose in separate paragraphs (blank line between them), never one block. Paragraph 1: what the topic is and why it matters. Paragraph 2: what the talk covers. Last line: `Code and examples: <series repo URL>`. Set it with `\n\n` between paragraphs in `#talk_description`.
 - Wait for "Processing slide N of M" to finish, reload, and check the first slide renders.
 - **Updating the deck:** open `/<user>/<slug>/edit`, click "Reupload", set the new PDF on the file input. Title, description and visibility are kept; check the visibility still reads "Only me" until the author publishes. Several reuploads in a row can sit at "Processing slide 1 of N" for minutes: wait, then reload the deck page. Upload Marp's native-size PDF; never upscale it (see `slides-creator`).
-- The deck itself follows the house style in `slides-creator` ("House deck style"). Google Slides import is the author's step, documented in the repo's `docs/presentations/GOOGLE_SLIDES.md`.
+- The deck itself follows the house style in `slides-creator` ("House deck style").
+
+## Google Slides (talk PPTX)
+
+Do it together with Speaker Deck: every talk that goes to Speaker Deck also goes to the author's Google Slides.
+
+1. **Account first.** Run a Drive search with `owner = 'me'` and read the `owner` email in the results. It must be
+   the author's own Google account (the one he names; ask once and record it here). If it is any other account,
+   stop and tell him which account the Drive connector is signed in to. Never upload his decks to someone
+   else's Drive.
+2. **No duplicates.** Search `title contains '<deck title>'` with the presentation mime type; if a copy exists,
+   tell the author and replace it only on his say-so.
+3. **Upload** the editable deck built by `build_pptx.py` (`docs/presentations/<deck>.pptx`, not the
+   `-marp.pptx` image export) with the Google Drive connector's `create_file`: `title` = the title slide text
+   (same as Speaker Deck), `contentMimeType` =
+   `application/vnd.openxmlformats-officedocument.presentationml.presentation`, `base64Content` as a file
+   reference (`sha256:<hex>:<absolute path>`, hash from `shasum -a 256`), conversion on (the default), so Drive
+   turns it into a Google Slides presentation. Put it in a `Talks` folder in his My Drive (create it once).
+4. **Check** with Google Slides `read_presentation` (fields `slides.objectId`, `title`): slide count equals the PPTX
+   slide count, then look at the first slide thumbnail (`read_slide_page_thumbnail`).
+5. **Private by default.** Leave sharing as is. Sharing the link (anyone with the link can view) is publishing:
+   only when the author asks, with `share_file`. Put the resulting link in `GOOGLE_SLIDES.md` only if he shares it.
 
 ## Keep local and posted aligned
 
