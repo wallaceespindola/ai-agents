@@ -25,6 +25,14 @@ description: Write curated technical articles for DZone publication platform, op
 
 **Violation of this rule undermines credibility and trust. When in doubt, leave it out.**
 
+## Default angle: technical, solution-architect oriented
+
+The author wants DZone pieces technical and architecture-first (feedback 2026-12-21: a governance-led article read
+as "too oriented to governance"). Lead with the system: components and boundaries, where the change lands in each
+layer, interfaces and data flows, concrete design patterns, trade-offs per layer, measured sizes or latencies,
+failure modes and how to detect them, a CI or runtime check in code, and a sequenced rollout. Process, ownership and
+metrics get one short section at most, only when the architecture needs them.
+
 ## Verified platform rules (checked 2026-10-18)
 
 These override any conflicting numbers further down. Re-check the platform's help pages if they look stale.
