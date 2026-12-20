@@ -103,6 +103,14 @@ if (!b) 'no start button'; else {
   resume when the week has passed. Test with one group before preparing a long run.
 - Before a run, check which articles already went to which groups (past session transcripts or the group feed shows
   your own posts with "Only visible to members of ..."), so no group gets the same article twice.
+- **Verified 2026-12-21 (20 groups, no weekly limit hit):** an async `javascript_exec` now often returns `{}`
+  instead of its result, and the "Post successful" / "submitted ... for approval" toast is not in
+  `document.body.innerText`. Start the fill-and-post IIFE without awaiting it, have it write its status to
+  `window.__r` (and `LIMIT` when the dialog shows "weekly limit"), then read `window.__r` and take a small
+  screenshot to see the toast. One `browser_batch` per group: wait 10 s, navigate, wait 5 s, click Start, wait 3 s,
+  start the IIFE, wait 9 s, read `window.__r`, screenshot.
+- Group names in the list are cut off: read the full `document.title` before posting. A name that ends in
+  "Developer Jobs & Careers" is a jobs group, so skip it.
 - localStorage is not usable on LinkedIn for carrying texts between navigations: embed each text in its own call.
 - If `navigate` is blocked by a "Leave site?" dialog, a composer is still open: discard it before navigating,
   never type the next group's text into it.
