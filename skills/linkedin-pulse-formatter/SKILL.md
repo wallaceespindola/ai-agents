@@ -38,8 +38,16 @@ These override any conflicting numbers further down. Re-check the platform's hel
 Shared workflow (clipboard HTML, image placeholders, local-vs-posted alignment check, publish-vs-draft policy): see `article-cross-posting`.
 
 - Policy: stop at draft (`/article/new/` autosaves, shows "Draft - saved"); the author publishes.
-- Pasted `<br>` soft breaks collapse into spaces: emit each footer line as its own `<p>`.
-- Shift+Enter and JS-set selections are unreliable. To fix a region, select it with click + shift-click and paste replacement HTML.
+- The editor has no soft line break: pasted `<br>` collapses into a space and Shift+Enter does nothing. Every `<p>`
+  gets a full paragraph gap, so one `<p>` per footer line leaves the footer spread over half a screen (verified
+  2026-12-21). Paste the footer compact instead, and write the local `article.md` footer the same way so both stay
+  aligned: one paragraph `Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck. Happy coding!`,
+  then `Wallace Espindola, Solution Architect`, then the links as a `- ` list (GitHub, LinkedIn, Speaker Deck, Email
+  when the article shows it). Lists render tight. Treat any other multi-line block (bylines, contact lines) the same.
+- Strip the YAML front matter before running `marked`: it renders `---` plus the keys as a rule and a heading at the
+  top of the body.
+- To fix a region, select it (click + shift-click, or a JS `Range` over the block's text nodes after focusing the
+  editor, which worked on 2026-12-21) and paste replacement HTML.
 - Inline images: put a placeholder paragraph (e.g. `IMGMARK-name`) in the pasted HTML, then triple-click it, Delete, toolbar image button, file input, ALT, Add, Next.
 - The first paste into a new article can do nothing while the URL switches to `/article/edit/<id>/`: click the body again and re-paste.
 - The image button is the picture icon in the editor toolbar, next to the embed button; check the dialog title before uploading.

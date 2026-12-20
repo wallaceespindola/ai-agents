@@ -49,7 +49,9 @@ Rich editors take pasted HTML far better than Markdown or typed text.
 ```bash
 npx marked --gfm -i article.md -o /tmp/a.html
 # post-process (python/sed):
-#  - soft newlines inside <p> -> <br>  (LinkedIn: emit each line as its own <p> instead)
+#  - strip YAML front matter first: marked renders it as an <hr> plus a heading at the top of the body
+#  - soft newlines inside <p> -> <br>  (LinkedIn has no soft break: the footer goes in compact, see
+#    linkedin-pulse-formatter, and never one <p> per line, which spreads it over half a screen)
 #  - drop the newline after every <br> (re.sub(r'<br>\s*\n', '<br>', h)): Medium and HackerNoon keep it as a
 #    leading space on the next line (" Check out my GitHub..." in the footer)
 #  - blank lines inside <pre> -> a line holding a single space (Medium/Froala split code blocks at blank lines)
