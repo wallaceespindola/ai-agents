@@ -41,8 +41,8 @@ Shared workflow (clipboard HTML, image placeholders, local-vs-posted alignment c
 - The editor has no soft line break: pasted `<br>` collapses into a space and Shift+Enter does nothing. Every `<p>`
   gets a full paragraph gap, so one `<p>` per footer line leaves the footer spread over half a screen (verified
   2026-12-21). Paste the footer compact instead, and write the local `article.md` footer the same way so both stay
-  aligned: one paragraph `Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck. Happy coding!`,
-  then `Wallace Espindola, Solution Architect`, then the links as a `- ` list (GitHub, LinkedIn, Speaker Deck, Email
+  aligned: one paragraph `Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck.`, then
+  `Happy coding!` as its own paragraph (the author wants it on its own line, 2026-12-21), then `Wallace Espindola, Solution Architect`, then the links as a `- ` list (GitHub, LinkedIn, Speaker Deck, Email
   when the article shows it). Lists render tight. Treat any other multi-line block (bylines, contact lines) the same.
 - Strip the YAML front matter before running `marked`: it renders `---` plus the keys as a rule and a heading at the
   top of the body.

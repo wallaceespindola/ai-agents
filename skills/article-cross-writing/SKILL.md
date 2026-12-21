@@ -114,7 +114,9 @@ Speaker Deck: <https://speakerdeck.com/wallacese>
 **Dev.to and LinkedIn use the compact footer instead** (same words, no `<br>`):
 
 ```markdown
-Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck. Happy coding!
+Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck.
+
+Happy coding!
 
 Wallace Espindola, Solution Architect
 

@@ -484,5 +484,5 @@ Structure:
 
 Dev.to's Markdown treats the newline after `<br>` as another line break, so a `<br>`-per-line footer renders with a
 blank line under every line. Write the footer as one paragraph ("Need more tech insights? Check out my GitHub,
-LinkedIn, and Speaker Deck. Happy coding!"), the byline paragraph, then the links as a `- ` list. Same for any other
+LinkedIn, and Speaker Deck."), "Happy coding!" as its own paragraph (never run on at the end of the sentence), the byline paragraph, then the links as a `- ` list. Same for any other
 multi-line block (bylines, contact lines): a list or separate paragraphs, never `<br>` lines.
