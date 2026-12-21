@@ -176,6 +176,11 @@ After each post, run the alignment step in `article-cross-review` (block-signatu
 
 ## After the author publishes: sync live posts
 
+**Checking status** (verified 2026-12-21): Dev.to `https://dev.to/api/articles?username=<user>` lists only live posts.
+HackerNoon `app.hackernoon.com/writer#submissions` shows a SUBMITTED label per story (the editor still shows the
+submit button after submission, so don't read that as a draft). DZone `https://dzone.com/users/<id>/drafts.html`
+(profile menu, "Manage My Drafts") lists every piece with In Moderation / Published and the submit date.
+
 Only after the author says a post is live. Open the public URL and confirm it is (not a draft, not pending review), then:
 
 - Commit the aligned local articles to the series repo.
