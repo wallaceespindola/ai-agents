@@ -111,8 +111,21 @@ LinkedIn: <https://www.linkedin.com/in/wallaceespindola/><br>
 Speaker Deck: <https://speakerdeck.com/wallacese>
 ```
 
-LinkedIn is the exception: its editor has no soft line break, so the LinkedIn `article.md` writes the first block as
-one paragraph and the links as a `- ` list (see `linkedin-pulse-formatter`).
+**Dev.to and LinkedIn use the compact footer instead** (same words, no `<br>`):
+
+```markdown
+Need more tech insights? Check out my GitHub, LinkedIn, and Speaker Deck. Happy coding!
+
+Wallace Espindola, Solution Architect
+
+- GitHub: <https://github.com/wallaceespindola/>
+- LinkedIn: <https://www.linkedin.com/in/wallaceespindola/>
+- Speaker Deck: <https://speakerdeck.com/wallacese>
+```
+
+LinkedIn's editor has no soft line break, and Dev.to's Markdown keeps the newline after `<br>` as a second break, so
+every `<br>` line there renders with a blank line under it (`<br><br>` in the HTML, verified 2026-12-21). Use the
+compact form in the local Dev.to and LinkedIn `article.md` (see `linkedin-pulse-formatter`, `devto-formatter`).
 
 Each footer line ends with `<br>` except the last of its block; without it GitHub and Markdown editors run the lines together into one paragraph. Don't use a trailing backslash: Dev.to's Markdown prints it literally. The same applies to any other multi-line block meant as separate lines (bylines, contact lines).
 

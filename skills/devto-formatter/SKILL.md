@@ -479,3 +479,10 @@ Structure:
 - image-generator-blog — cover image (2000x840px) and in-article visuals
 - article-review — pre-publish editorial checklist
 - article-writer agent — drafts the article this skill then formats for Dev.to
+
+## Footer: compact form (verified 2026-12-21)
+
+Dev.to's Markdown treats the newline after `<br>` as another line break, so a `<br>`-per-line footer renders with a
+blank line under every line. Write the footer as one paragraph ("Need more tech insights? Check out my GitHub,
+LinkedIn, and Speaker Deck. Happy coding!"), the byline paragraph, then the links as a `- ` list. Same for any other
+multi-line block (bylines, contact lines): a list or separate paragraphs, never `<br>` lines.

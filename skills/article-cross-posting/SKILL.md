@@ -198,6 +198,10 @@ LinkedIn: https://www.linkedin.com/in/wallaceespindola/
 Speaker Deck: https://speakerdeck.com/wallacese
 ```
 
+Dev.to and LinkedIn take the compact footer (one paragraph, byline, `- ` link list; see `article-cross-writing`):
+Dev.to renders `<br>` plus newline as a double break. After saving any draft, check the footer in the preview DOM
+(`<br><br>` or one `<p>` per line means gaps) and fix both the draft and the local file.
+
 Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles that show the author's email also end the footer with `Email: wallace.espindola@gmail.com` (see `article-cross-writing`).
 
 ## Checklist per platform
