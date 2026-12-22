@@ -36,7 +36,7 @@ Every profile should carry all of these (skip the profile's own URL):
 When a new platform appears, add it here first, then to every profile.
 
 Headline: `Solution Architect | Java & Python | Banking modernization, payments & AppSec | Tech writer & speaker`
-(shorten per field limit). Bio facts: building software since 2004, Brussels region, Java and Python backend,
+(shorten per field limit). Bio facts: more than 20 years of experience (never write "since 2004"), Brussels region, Java and Python backend,
 APIs, cloud, databases, financial services, talks with runnable repos; personal line "photographer, biker, father
 and dreamer". No invented numbers; never name an employer (W-Tech is the author's own company).
 
