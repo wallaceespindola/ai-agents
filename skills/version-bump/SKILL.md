@@ -52,3 +52,6 @@ explicitly; no repo is paired with another. Not inside a git repo → ask which 
   (line under `name = "househunter-backend"`), `frontend-next/package.json` + `package-lock.json`
   (`npm version`). Other changes go through PRs (`docs/MERGE_DISCIPLINE.md`); the bump goes straight to
   `main`, then the tag. Deploy via `deploy.py` only on request.
+- **PythonRuns** (`~/git/PythonRuns`), 3 files: `pyproject.toml`, `pythonruns/__init__.py` (`__version__`),
+  `uv.lock` (line under `name = "pythonruns"`). Tags have **no `v` prefix** (`1.0.1`). Ignore the `0.1.0` strings
+  in `scripts/` (other projects). Checks: `make test`, `make pre-commit`. No deploy.
