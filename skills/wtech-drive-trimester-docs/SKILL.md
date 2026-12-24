@@ -1,5 +1,5 @@
 ---
-name: drive-trimester-docs
+name: wtech-drive-trimester-docs
 description: Organize a quarterly (trimester) accounting folder in Google Drive - rename documents to the pattern of previous trimesters, trash duplicates, sort into adm / carte credit / depenses / ventes, and report which monthly documents are missing and where to find them. Use when asked to "organize my trimester folder", "organize docs trim", "rename the invoices in my Drive", "what is missing for the accountant this quarter", or when given a "Docs Trim NN-YYYY" Drive link.
 ---
 
