@@ -198,7 +198,8 @@ Only after the author says a post is live. Open the public URL and confirm it is
 
 For a repo link, new banner or tag fix on posts that are already live. Needs the author's explicit go-ahead. Do it only
 where an edit goes live without a new review: Dev.to, Medium, Hashnode, Substack, LinkedIn, AI Lounge. Leave DZone,
-InfoQ, JavaPro and HackerNoon alone unless asked: their edits go back to an editor.
+InfoQ, JavaPro and HackerNoon alone unless asked: an editor reviews them. A HackerNoon story still in review can be
+changed with **Save** and keeps its Submitted status (checked 2026-12-29).
 
 - **Check tags and hashtags on every live edit**, not only the text, and copy the final set to the local metadata comment.
 - **Dev.to:** max 4 tags; look for off-topic ones.

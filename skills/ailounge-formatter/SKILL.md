@@ -34,7 +34,9 @@ one-off, with a metadata comment on top (type, title, spaces, tags, cover).
 - **The first image uploaded is the cover.** Upload the banner first, then the diagram. Max 4 images (JPEG, PNG,
   WebP, GIF).
 - Uploaded images are attachments, not placed inside the text. Leave the diagram's Markdown image line out of the
-  posted body and make the sentence before it stand alone ("The diagram in this post shows both flows").
+  posted body (it becomes a plain link; checked 2026-12-29). The second image shows after
+  the footer, far from its section, so put a small text version of the flow in a code block there and add "the full
+  diagram is at the end of the post".
 
 ## Editor steps (verified 2026-12-28, up to the unposted draft)
 
@@ -64,6 +66,12 @@ The address starts as `/p/<uuid>` and redirects to `/p/<title-slug>-<date>`: rec
 Edits go live at once, with no review. Open `/p/<slug>/edit`, click **Markdown**, change the text, check the
 comma-separated tags field, click **Save changes**. The edit form had no image controls, so get the cover right before
 posting. Then check every link target on the page: a hand-edited line once showed one repo and linked to another.
+
+## Profile
+
+`/settings/profile`: photos have their own **Save photos** (cover 1600x400), everything else **Save profile**. About
+(max 2000 characters), Status line and Ask me about (max 200) show on the public page. Facts come from the GitHub
+profile README. Comments, upvotes, invites, WhatsApp groups and Pro trials are the author's to do.
 
 ## Related skills
 
