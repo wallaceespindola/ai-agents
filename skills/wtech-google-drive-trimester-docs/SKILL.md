@@ -1,6 +1,6 @@
 ---
 name: wtech-google-drive-trimester-docs
-description: Organize a quarterly (trimester) accounting folder in Google Drive - rename documents to the pattern of previous trimesters, trash duplicates, sort into adm / carte credit / depenses / ventes, and report which monthly documents are missing and where to find them. Use when asked to "organize my trimester folder", "organize docs trim", "rename the invoices in my Drive", "what is missing for the accountant this quarter", or when given a "Docs Trim NN-YYYY" Drive link.
+description: Organize a quarterly (trimester) accounting folder in Google Drive - rename documents to the pattern of previous trimesters, trash duplicates, sort into adm / carte credit / depenses / ventes, report which monthly documents are missing (3 per vendor, one per month), and upload the invoices of non-Belgian suppliers to the Falco desktop app. Use when asked to "organize my trimester folder", "organize docs trim", "rename the invoices in my Drive", "what is missing for the accountant this quarter", "upload the foreign invoices to Falco", or when given a "Docs Trim NN-YYYY" Drive link.
 ---
 
 # Trimester accounting documents (Google Drive)
@@ -50,15 +50,44 @@ Subfolders: `ventes` = sales invoices; `carte credit` = card statements; `adm` =
 
 ## 5. Missing documents
 
-Expect 3 of each monthly document. Build the recurring list from the previous trimesters, then compare by the month each document **covers** (health insurance is billed a month ahead, usage invoices a month behind). Separate:
+A trimester folder covers three months by **document date**: `01` = Jan-Mar, `02` = Apr-Jun, `03` = Jul-Sep, `04` = Oct-Dec (ends 31/12). **Every recurring invoice must exist 3 times, once per month.** Always do this check, also on an "update" run:
+
+1. List the recurring vendors: every vendor in the previous trimester's folder plus every vendor in this one.
+2. Build a vendor x month table from the file names, across `depenses`, `adm`, `carte credit`, `ventes` **and the folder root** (files dropped there later still count, and still need filing).
+3. Every empty cell needs an explanation, not a guess. Search Gmail for the vendor in that month, under its legal name too (a brand often invoices as another company). Pay-per-use vendors (top-ups, parking apps, CI minutes) can really have no invoice for a month: confirm from the mails before dropping the cell.
+4. Two documents in one month do not fill the gap of another month.
+
+Compare by the month each document **covers** when the vendor bills ahead (health insurance) or behind (usage invoices). Separate:
 
 - **Missing**: should exist by now. Search Gmail and the rest of Drive and give a link when found.
 - **Not issued yet**: for example the last month's sales invoice, usage invoice or card statement.
 - **Quarterly, once**: the VAT return and its accountant invoice, for the previous quarter.
 - Invoices mentioned inside other documents (a reminder lists the invoices it is about).
 
-Do not download or upload the missing files unless the user asks.
+Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in old mails expire (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
 
-## 6. Verify and report
+## 6. Falco: non-Belgian suppliers
+
+Belgian suppliers reach Falco by themselves through Peppol. **Foreign ones (cloud, AI, app stores, marketplaces) do not**, so upload them when the user asks to update Falco. macOS desktop app, `scripts/falco.swift`:
+
+```bash
+swiftc -O scripts/falco.swift -o "$SCRATCH/falco"   # needs Accessibility permission
+falco list            # all rows: date | type | number | supplier | file | amount | status
+falco check FILE      # stage one file, verify, cancel: nothing uploaded
+falco import FILE...  # upload, one at a time
+```
+
+1. Restart Falco first (quit, `open -a Falco`), then open "Documents ajoutés". A session left open for days shows an old list and refuses every upload with "Une erreur est survenue lors de la mise en ligne du fichier".
+2. `falco list`, then compare **supplier + date + amount** with the foreign invoices of the trimester, not the file name: the same invoice is often there under another name. Upload only what is absent.
+3. Ask the user to keep hands off the keyboard: the file dialog needs two keystrokes and the script stops if Falco loses focus.
+4. `falco import` the missing files, then `falco list` again. "En traitement" is normal for a minute; "Duplicata" means it was already there; "À confirmer" is the end state for this skill.
+
+Only upload. Never confirm, delete or book a document in Falco, and do not retry after an unclear result without reading the list.
+
+## 7. Verify and report
 
 Re-list the folders and check the counts: files before = files after + trashed. Report renames and duplicates briefly, then the missing table. Point out unpaid reminders with amount and due date; never pay anything.
+
+## 8. Keep this skill current
+
+Every trimester-docs run ends with an update of this skill: new user rules, new failure modes and their fix, corrected steps. General lessons go here; vendors, IDs and amounts go to the user's private memory. Commit and push following the repo's rules.
