@@ -96,6 +96,7 @@ Check only the gates for the target platform(s):
 | JavaPro | 15,000-25,000 characters including code (JavaPro counts characters, not words); full code listings with explanation; not republished from elsewhere |
 | Hashnode | Original: 1,500-3,000 words, deep dive or build log, no canonical URL; adapted republish: new title, opening and closing plus canonical URL. 5 tags; subheading and SEO description up to 150 characters each; cover 1600x840; no "Originally published" line |
 | HackerNoon | Original: 1,000-2,500 words, story-driven opinion, marked original; adapted republish: source URL set. TL;DR of 1-2 sentences in story settings; meta description up to 160 characters; up to 8 tags; featured image 1400x600 (max 5 MB); AI question in the settings is the author's call |
+| AI Lounge | AI topics only; 800-1,200 words; post type Article; own title and text; no tables; text-free cover 1600x900 uploaded first, max 4 images; up to 4 spaces; no pitch |
 | Speaker Deck | PDF only; title identical to the title slide; description in separate prose paragraphs ending with the repo URL; repo link on the closing slide; same facts as the articles; no AI-assistance statement |
 | Blog | Flexible 1500-4000 words; practitioner voice |
 
@@ -168,6 +169,6 @@ Rules for the verdict:
 
 - seo-optimizer — run before this review so metadata issues surface here, not after publishing
 - markdown-formatter — clean, portable Markdown for the final draft
-- Platform formatters: devto-formatter, medium-optimizer, dzone-article, infoq-article, javapro-magazine, substack-newsletter, linkedin-pulse-formatter, hashnode-formatter, hackernoon-formatter, sr-tech-blog; slides-creator for the deck
+- Platform formatters: devto-formatter, medium-optimizer, dzone-article, infoq-article, javapro-magazine, substack-newsletter, linkedin-pulse-formatter, hashnode-formatter, hackernoon-formatter, ailounge-formatter, sr-tech-blog; slides-creator for the deck
 - article-writer agent — drafts the article; its workflow calls this skill as step 4 self-review
 - article-cross-review — runs this skill on every draft of a series, plus series-level checks and local vs posted alignment

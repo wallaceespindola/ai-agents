@@ -985,10 +985,11 @@ After 4 weeks exclusivity:
 
 ---
 
-## 🔹 Hashnode, HackerNoon and Speaker Deck
+## 🔹 Hashnode, HackerNoon, AI Lounge and Speaker Deck
 
 - **Hashnode**: deep dive or build log, first person, 1,500-3,000 words, cover 1600x840. Rules: `skills/hashnode-formatter`.
 - **HackerNoon**: story-driven opinion, 1,000-2,500 words, TL;DR in settings, featured image 1400x600, editorial review. Rules: `skills/hackernoon-formatter`.
+- **AI Lounge** (on request, AI topics only): 800-1,200 words, builder to builder, text-free cover 1600x900. Rules: `skills/ailounge-formatter`.
 - **Speaker Deck**: the series talk as PDF, title identical to the title slide, prose description with the repo link. Rules: `skills/slides-creator` and `skills/article-cross-posting`.
 
 ---

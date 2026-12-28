@@ -160,6 +160,7 @@ Choose your platform and use the relevant formatter skill to optimize for that p
 | **InfoQ** | Research-informed | 2000-3000 | Flexible |
 | **Hashnode** | Deep dives, build logs | 1500-3000 | Per series |
 | **HackerNoon** | Story-driven opinion | 1000-2500 | Per series |
+| **AI Lounge** | AI builders community | 800-1200 | On request |
 | **Speaker Deck** | Talk PDF (slides-creator) | One deck | Per series |
 | **Blog** | Full control | 2000-10k+ | Your pace |
 
@@ -175,7 +176,7 @@ Each has expertise skills with best practices and patterns.
 
 ---
 
-## 21 Skills Available
+## 22 Skills Available
 
 ### Language Skills (3)
 
@@ -183,7 +184,7 @@ Each has expertise skills with best practices and patterns.
 - python-content
 - javascript-content
 
-### Platform Skills (10)
+### Platform Skills (11)
 
 - linkedin-pulse-formatter
 - medium-optimizer
@@ -194,6 +195,7 @@ Each has expertise skills with best practices and patterns.
 - infoq-article
 - hashnode-formatter
 - hackernoon-formatter
+- ailounge-formatter
 - sr-tech-blog
 
 ### Coder Skills (3)

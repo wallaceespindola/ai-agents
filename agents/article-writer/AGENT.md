@@ -45,6 +45,7 @@ For a series (one idea or repo, several platforms, plus slides), follow the thre
 7. **DZone** - Java, cloud, and DevOps topics for developer community
 8. **Hashnode** - Original deep dive or build log on wallaceespindola.hashnode.dev (own angle and text; republish mode with canonical only for back-catalog pieces)
 9. **HackerNoon** - Original story-driven opinion piece with TL;DR, marked original, editor-reviewed (hackernoon.com/u/wallace-espindola)
+10. **AI Lounge** - On request, AI topics only: short builder-to-builder article for ai.lounge.ai (@wallaceespindola)
 
 ## Content Strategy
 
@@ -285,6 +286,7 @@ This agent leverages specialized skills:
 - `devto-formatter` - Dev.to community guidelines
 - `hashnode-formatter` - Hashnode original post, or back-catalog republish with canonical
 - `hackernoon-formatter` - HackerNoon original story (marked original), or back-catalog republish with canonical
+- `ailounge-formatter` - AI Lounge article for AI founders and builders (on request)
 - `substack-newsletter` - Newsletter structure and engagement
 - `javapro-magazine` - JavaPro Magazine editorial standards
 - `dzone-article` - DZone community and platform guidelines

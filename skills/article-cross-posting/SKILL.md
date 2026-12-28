@@ -105,6 +105,12 @@ steps for both modes live in `hashnode-formatter` and `hackernoon-formatter`.
 - Verify each live page: title, cover, image and code-block counts, canonical (republish only), tags, and no Markdown
   leftovers (`article-cross-review/scripts/md_leftovers.py <url>`, or its `--js` snippet where the site blocks scripts).
 
+## AI Lounge (on request, AI topics only)
+
+Not part of the default platform list. When the author asks for it, write an adapted 800-1,200 word version and fill the
+editor as described in `ailounge-formatter`. It stops at the filled form: there is no server-side draft, so leave the tab
+open for the author to review and click **Post article**.
+
 ## Speaker Deck (talk PDF)
 
 On command only. Sign in is the author's. Open `https://speakerdeck.com/new`, upload the deck PDF from `docs/presentations/` (Speaker Deck takes PDF only, exported by `make slides`), set the title (same as the deck's title slide), description and category (all ready in the Speaker Deck section of `docs/presentations/GOOGLE_SLIDES.md`), and leave it unpublished for the author to review and publish.

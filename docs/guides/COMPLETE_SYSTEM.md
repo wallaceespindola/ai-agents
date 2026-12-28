@@ -315,6 +315,7 @@ LANGUAGE SKILLS   PLATFORM   ARCHITECTURE   VISUAL CONTENT SUPPORTING
 | InfoQ | infoq-article |
 | Hashnode | hashnode-formatter |
 | HackerNoon | hackernoon-formatter |
+| AI Lounge | ailounge-formatter |
 | Speaker Deck | slides-creator |
 | Personal Blog | sr-tech-blog |
 | GitHub Docs | markdown-formatter |

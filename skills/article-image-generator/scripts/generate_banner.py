@@ -36,6 +36,7 @@ PLATFORMS = {
     # Appended last: pick_palette() steps by list index, so older series keep their palettes.
     "hashnode": (1600, 840),
     "hackernoon": (1400, 600),
+    "ailounge": (1600, 900),
 }
 
 # Vivid palettes for the aurora style: (deep background, mid background, (light 1, light 2, light 3)).
