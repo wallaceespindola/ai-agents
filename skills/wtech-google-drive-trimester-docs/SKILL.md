@@ -57,6 +57,8 @@ Subfolders: `ventes` = sales invoices; `carte credit` = card statements; `adm` =
 2. Build a vendor x month table from the file names, across `depenses`, `adm`, `carte credit`, `ventes` **and the folder root** (files dropped there later still count, and still need filing).
 3. Every empty cell needs an explanation, not a guess. Search Gmail for the vendor in that month, under its legal name too (a brand often invoices as another company). Pay-per-use vendors (top-ups, parking apps, CI minutes) can really have no invoice for a month: confirm from the mails before dropping the cell.
 4. Two documents in one month do not fill the gap of another month.
+5. Compare Drive with Falco in **both directions** by date and amount. Receipts photographed straight into Falco are often absent from Drive, and Belgian invoices sent only by email (removals, water, web shops) can be absent from Falco. Invoices that only exist in Peppol are not a Drive gap unless the previous trimester filed that vendor.
+6. Sweep every Gmail PDF attachment of the trimester, all result pages, not only the known vendors: one-off purchases have no pattern to miss.
 
 Compare by the month each document **covers** when the vendor bills ahead (health insurance) or behind (usage invoices). Separate:
 
@@ -66,6 +68,8 @@ Compare by the month each document **covers** when the vendor bills ahead (healt
 - Invoices mentioned inside other documents (a reminder lists the invoices it is about).
 
 **Company purchases only.** Shared accounts (marketplaces, shops, tickets) mix private and company orders, and a private one can still be billed to the company account. Check what was bought, the billed name and the PO note. If it looks private or names someone else, list it and ask before filing it; an order the user excludes is not a gap, so record it in private memory and stop reporting it.
+
+macOS can block the terminal from `~/Downloads` ("Operation not permitted"). Do not work around it: ask the user to copy the files to a folder in their home directory. For split marketplace orders, the invoice amounts must add up to the order total.
 
 Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in old mails expire (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
 
