@@ -11,6 +11,7 @@ Folder IDs, recurring vendors and account details are private: read them from th
 
 ## 1. Inventory
 
+- Read the trimester from the folder name (`Docs Trim NN-YYYY`) and state its three months before anything else.
 - List the target folder and the previous trimesters with the Drive connector (`parentId = '<id>'`, or `'<id>' in ancestors` for whole trees). Set `excludeContentSnippets`.
 - The first page often returns only 5 files. Always follow `nextPageToken`; an empty listing is never assumed.
 - Reduce each file to id, name, size and parent with `jq`.
@@ -50,7 +51,7 @@ Subfolders: `ventes` = sales invoices; `carte credit` = card statements; `adm` =
 
 ## 5. Missing documents
 
-A trimester folder covers three months by **document date**: `01` = Jan-Mar, `02` = Apr-Jun, `03` = Jul-Sep, `04` = Oct-Dec (ends 31/12). **Every recurring invoice must exist 3 times, once per month.** Always do this check, also on an "update" run:
+**The folder name says which trimester it is**: `Docs Trim NN-YYYY` = trimester NN of year YYYY. Read it from there, never from today's date, and do not ask. It covers three months by **document date**: `01` = Jan-Mar, `02` = Apr-Jun, `03` = Jul-Sep, `04` = Oct-Dec (ends 31/12). **Every recurring invoice must exist 3 times, once per month.** Always do this check, also on an "update" run:
 
 1. List the recurring vendors: every vendor in the previous trimester's folder plus every vendor in this one.
 2. Build a vendor x month table from the file names, across `depenses`, `adm`, `carte credit`, `ventes` **and the folder root** (files dropped there later still count, and still need filing).
