@@ -512,7 +512,7 @@ markdown-formatter (archive issues)
 | InfoQ | infoq-article | 2000-3000 | Research-informed patterns |
 | Hashnode | hashnode-formatter | 1500-3000 | Deep dives, build logs |
 | HackerNoon | hackernoon-formatter | 1000-2500 | Story-driven opinion |
-| AI Lounge | ailounge-formatter | 800-1200 | AI founders and builders, on request |
+| AI Lounge | ailounge-formatter | 800-1200 | AI founders and builders, AI topics |
 | Speaker Deck | slides-creator | One deck (PDF) | Talk for the series |
 | Blog | sr-tech-blog | 2000-10k+ | Full creative control |
 
