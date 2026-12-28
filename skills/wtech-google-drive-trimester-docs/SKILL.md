@@ -65,6 +65,8 @@ Compare by the month each document **covers** when the vendor bills ahead (healt
 - **Quarterly, once**: the VAT return and its accountant invoice, for the previous quarter.
 - Invoices mentioned inside other documents (a reminder lists the invoices it is about).
 
+**Company purchases only.** Shared accounts (marketplaces, shops, tickets) mix private and company orders, and a private one can still be billed to the company account. Check what was bought, the billed name and the PO note. If it looks private or names someone else, list it and ask before filing it; an order the user excludes is not a gap, so record it in private memory and stop reporting it.
+
 Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in old mails expire (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
 
 ## 6. Falco: non-Belgian suppliers
