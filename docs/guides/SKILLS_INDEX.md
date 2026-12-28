@@ -789,7 +789,7 @@ The primary agent for this system. Orchestrates multiple skills to create profes
 - **InfoQ**: infoq-article
 - **Hashnode**: hashnode-formatter
 - **HackerNoon**: hackernoon-formatter
-- **AI Lounge** (on request, AI topics): ailounge-formatter
+- **AI Lounge** (AI topics): ailounge-formatter
 - **Speaker Deck**: slides-creator
 - **Personal/Company Blog**: sr-tech-blog
 - **All platforms**: markdown-formatter, seo-optimizer, code-examples-generator, article-review

@@ -1,6 +1,6 @@
 ---
 name: article-cross-writing
-description: Turn one idea or repo into a technical content series around ONE GitHub repo that holds everything (code, examples, docs, diagrams, every platform article and the slides) - nine original platform articles (Dev.to, DZone, Medium, LinkedIn Pulse, Substack, InfoQ, JavaPro, Hashnode, HackerNoon), each with its own angle, title, length and tone, plus every banner, diagram (source + PNG), the Marp talk deck and its PPTX and PDF exports for Google Slides, Keynote and Speaker Deck, all in one run. Use when asked to "write all cross articles", "write the cross-platform articles", "write/create an article series", "write articles for dev.to/medium/dzone/linkedin/substack/infoq/javapro/hashnode/hackernoon about X", "turn this repo/idea into articles plus a talk", or "create the slides for this series" (a single deck from one finished article is slides-creator). Writes local drafts only, never posts; hands off to article-cross-review.
+description: Turn one idea or repo into a technical content series around ONE GitHub repo that holds everything (code, examples, docs, diagrams, every platform article and the slides) - nine original platform articles (Dev.to, DZone, Medium, LinkedIn Pulse, Substack, InfoQ, JavaPro, Hashnode, HackerNoon), plus AI Lounge when the topic is AI, each with its own angle, title, length and tone, plus every banner, diagram (source + PNG), the Marp talk deck and its PPTX and PDF exports for Google Slides, Keynote and Speaker Deck, all in one run. Use when asked to "write all cross articles", "write the cross-platform articles", "write/create an article series", "write articles for dev.to/medium/dzone/linkedin/substack/infoq/javapro/hashnode/hackernoon/ai lounge about X", "turn this repo/idea into articles plus a talk", or "create the slides for this series" (a single deck from one finished article is slides-creator). Writes local drafts only, never posts; hands off to article-cross-review.
 ---
 
 # Tech content series (write phase)
@@ -29,6 +29,7 @@ Everything in a series lives in **one GitHub repo**: all code and runnable examp
 | Glossary of every acronym in the repo docs | `docs/glossary.md` | one table row (acronym, expansion, how the project uses it) per acronym found in any Markdown file, articles and slides included; `check_series.py` reports none undefined |
 | 7 platform articles (Dev.to, DZone, Medium, LinkedIn, Substack, InfoQ, JavaPro) | `docs/articles/<platform>/article.md` | each meets its matrix row below, matches `references/AUTHOR_STYLE.md`, and has a recorded humanizer and `ai-check` pass |
 | 2 original platform articles (Hashnode, HackerNoon) | `docs/articles/hashnode/article.md`, `docs/articles/hackernoon/article.md` | written fresh like the other seven: own angle, title and text, no paragraph shared with any other platform, no canonical URL (they are first-published there); HackerNoon has a TL;DR and is marked original (see `hashnode-formatter`, `hackernoon-formatter`) |
+| AI Lounge article, only when the topic is AI, agents or spec-driven development | `docs/articles/ailounge/article.md` | short original with its own angle, 800-1,200 words, no tables, banner without text as cover (`--platform ailounge`), one diagram (see `ailounge-formatter`) |
 | 9 banners (InfoQ also JPEG; Hashnode 1600x840 cover, HackerNoon 1400x600 featured image) | `docs/articles/<platform>/banner.png` / `banner.jpg` | one per platform, own text |
 | Diagrams, source next to rendered PNG (InfoQ also JPEG) | `docs/articles/<platform>/diagrams/`, `docs/presentations/diagrams/` | `make diagrams` renders all, every article embeds at least one |
 | One credited Unsplash photo per article, mid-article | `docs/articles/<platform>/images/<name>.jpg` | each article embeds one with alt text and its "Photo by ... on Unsplash" credit line (Phase 4b) |
@@ -71,7 +72,7 @@ For code-heavy topics, generate the examples with `java-coder`, `python-coder` o
 
 ## Phase 2: outline the series
 
-Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all nine plus the Speaker Deck talk. Adding Hashnode or HackerNoon to an existing series is the same job at smaller scale: outline the two new angles against the seven existing articles, then draft, banner, diagram, photo, glossary and review only those two.
+Write one line per platform: angle, working title, which snippets and diagrams it uses. Titles and angles must all differ; no paragraph is shared between platforms. Confirm the platform list with the user if it isn't all nine plus the Speaker Deck talk (and AI Lounge for an AI topic). Adding Hashnode or HackerNoon to an existing series is the same job at smaller scale: outline the two new angles against the seven existing articles, then draft, banner, diagram, photo, glossary and review only those two.
 
 ## Phase 3: per-platform drafts
 
@@ -90,6 +91,7 @@ Each platform skill owns its format and its "Verified platform rules" block; rea
 | JavaPro | Code walkthrough: from the spec to tested Java | 15,000-25,000 characters incl. code | Technical, enterprise | Concrete outcome, sentence case | Abstract; full listings with explanation; references; author bio; original, not republished; own original diagrams | `javapro-magazine` |
 | Hashnode | Deep dive or build log: how it works under the hood, the dead ends and the fix | 1,500-3,000 words | Developer-to-developer, first person | Concrete, sentence case, "How X really works" / "What I learned building X" | Own banner as cover 1600x840; subheading; 5 tags; SEO description; no canonical (original); no "Originally published" line | `hashnode-formatter` |
 | HackerNoon | Story-driven opinion: a scene or incident first, then the lesson and a contrarian take | 1,000-2,500 words | Younger and looser than the other platforms: conversational, opinionated, first person, light jokes, a visual every 300-400 words (see "Voice and visuals" in `hackernoon-formatter`) | Hook title with attitude, different from every other platform | Own banner as featured image 1400x600; TL;DR in settings; up to 8 tags; "original on HackerNoon: Yes" (no canonical, so no Republished badges); editorial review | `hackernoon-formatter` |
+| AI Lounge (AI topics only) | One idea for people who build with AI, as you'd explain it to a friend | 800-1,200 words | Peer to peer, first person, concrete, no pitch | Sentence case, about 60 chars | Post type Article; text-free banner 1600x900 as cover; diagram as second image; no tables; up to 4 spaces; tags; closing question for the comments | `ailounge-formatter` |
 
 Every article:
 
@@ -187,6 +189,7 @@ Commit the drafts to the series repo (ask before pushing if the repo is new), th
 - [ ] **Research:** sources linked, drifting facts verified once for the whole series, no invented numbers
 - [ ] **Outline:** nine different titles and angles (seven plus Hashnode and HackerNoon), snippet and diagram subset per platform
 - [ ] **Voice:** `references/AUTHOR_STYLE.md` read before drafting; each draft matches it, including after the humanizer pass
+- [ ] **AI Lounge:** written when the topic is AI, skipped (and said so) when it isn't
 - [ ] **Drafts:** matrix requirements met, identical snippets, "Examples repository" line and footer
 - [ ] **Humanizer:** `humanizer` agent (or `humanizer`, `avoid-ai-writing`, `ai-check`) run on every draft, facts/code/links/headings/footer unchanged, final `ai-check` score recorded
 - [ ] **Images:** banner per platform at verified size, at least one diagram each with alt text, sources next to PNGs, one credited Unsplash photo mid-article (free license, not Unsplash+)

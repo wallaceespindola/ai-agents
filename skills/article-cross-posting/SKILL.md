@@ -1,6 +1,6 @@
 ---
 name: article-cross-posting
-description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode and HackerNoon, upload the talk PDF to Speaker Deck, the editable PPTX to the author's Google Slides and the talk as a Sessionize session, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon, speaker deck, google slides or sessionize", or to fill a platform draft from a local Markdown article.
+description: Post or cross-post finished, reviewed articles from a series repo to Dev.to, Medium, DZone, Substack, LinkedIn, InfoQ, JavaPro, Hashnode, HackerNoon and AI Lounge, upload the talk PDF to Speaker Deck, the editable PPTX to the author's Google Slides and the talk as a Sessionize session, through browser automation, only on the user's explicit per-platform command. Every platform stops at a saved draft for the author to review; the author clicks publish/submit himself. If not signed in, asks the author to log in himself (never types credentials). After the author confirms a post is live, aligns local and posted versions and syncs it to the GitHub profile and site. Use when asked to "post/cross-post/publish my article(s) on dev.to, medium, dzone, substack, linkedin, infoq, javapro, hashnode, hackernoon, ai lounge, speaker deck, google slides or sessionize", or to fill a platform draft from a local Markdown article.
 ---
 
 # Article Cross-Posting (browser editors)
@@ -9,7 +9,7 @@ description: Post or cross-post finished, reviewed articles from a series repo t
 
 Every post comes from the series repo, the one repo that holds everything (code, examples, docs, diagrams, every platform article, slides): the local `docs/articles/<platform>/article.md` with its banner and diagrams, all linking that same repo. Push that repo before the first post so its links resolve, and run `article-cross-review` first.
 
-Workflow verified 2026-10-20 posting one series to all seven platforms; updated 2026-11-11 after a second series (Dev.to, Medium, LinkedIn, Substack, DZone, Speaker Deck). Editor quirks per platform live in each platform skill under "Posting via the browser editor (verified 2026-10-20)": `article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`.
+Workflow verified 2026-10-20 posting one series to all seven platforms; updated 2026-11-11 after a second series (Dev.to, Medium, LinkedIn, Substack, DZone, Speaker Deck). Editor quirks per platform live in each platform skill under "Posting via the browser editor (verified 2026-10-20)": `article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `ailounge-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`.
 
 ## Post only on command
 
@@ -105,10 +105,10 @@ steps for both modes live in `hashnode-formatter` and `hackernoon-formatter`.
 - Verify each live page: title, cover, image and code-block counts, canonical (republish only), tags, and no Markdown
   leftovers (`article-cross-review/scripts/md_leftovers.py <url>`, or its `--js` snippet where the site blocks scripts).
 
-## AI Lounge (on request, AI topics only)
+## AI Lounge (AI topics only)
 
-Not part of the default platform list. When the author asks for it, write an adapted 800-1,200 word version and fill the
-editor as described in `ailounge-formatter`. It stops at the filled form: there is no server-side draft, so leave the tab
+Part of every AI, agents or spec-driven development series; skip it for other topics. Take
+`docs/articles/ailounge/article.md` and fill the editor as described in `ailounge-formatter`. It stops at the filled form: there is no server-side draft, so leave the tab
 open for the author to review and click **Post article**.
 
 ## Speaker Deck (talk PDF)
@@ -194,6 +194,27 @@ Only after the author says a post is live. Open the public URL and confirm it is
 - `profile-links-sync` (when a new platform or profile appears): add its link to Linktree, solo.to, Gravatar, Sessionize and the GitHub profile.
 - `site-articles-sync` (optional): import into the W-Tech blog. Its deploy step runs only if the user asks for a deploy.
 
+## Editing live posts (verified 2026-12-28)
+
+For a repo link, new banner or tag fix on posts that are already live. Needs the author's explicit go-ahead. Do it only
+where an edit goes live without a new review: Dev.to, Medium, Hashnode, Substack, LinkedIn, AI Lounge. Leave DZone,
+InfoQ, JavaPro and HackerNoon alone unless asked: their edits go back to an editor.
+
+- **Check tags and hashtags on every live edit**, not only the text, and copy the final set to the local metadata comment.
+- **Dev.to:** max 4 tags; look for off-topic ones.
+- **Hashnode:** there is no clean `programming` tag. Picking it can attach a garbled slug (`programming-ciov...`); use
+  `programming-blogs`.
+- **Medium:** click the topic field before typing, and take a screenshot before publishing: without focus the text lands
+  in the story title.
+- **LinkedIn:** remove the cover, click "Upload from computer", then set the file on the dialog's file input (a real
+  click on the input opens the native picker). Put the caret with a click plus `cmd+Right`, `Return`, then paste.
+  Hashtags go in a last paragraph. "Update" publishes at once.
+- **Substack:** pasting an image over a selected image only deletes it. Paste again in an empty paragraph. The social
+  preview keeps the old image until it is changed in Settings, "Social preview", Edit. Click "Update", check that the
+  panel has no email option, then "Update now". If the tab freezes, load the editor in another tab.
+- **AI Lounge:** `/p/<slug>/edit`, see `ailounge-formatter`.
+- Reload the public page and check repo link target, cover, tags and block count (original plus what you added).
+
 ## Footer convention
 
 In the local `article.md` the footer uses `<br>` line breaks (see `article-cross-writing`; Dev.to prints a trailing backslash literally); in the editor each line must show on its own line:
@@ -232,4 +253,4 @@ Speaker Deck is `wallacese`; `speakerdeck.com/wallaceespindola` 404s. Articles t
 
 ## Related Skills
 
-`article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`, `article-review`, `article-image-generator`, `diagram-mermaid`.
+`article-cross-writing`, `article-cross-review`, `profile-articles-sync`, `site-articles-sync`, `hashnode-formatter`, `hackernoon-formatter`, `ailounge-formatter`, `devto-formatter`, `medium-optimizer`, `dzone-article`, `linkedin-pulse-formatter`, `substack-newsletter`, `infoq-article`, `javapro-magazine`, `article-review`, `article-image-generator`, `diagram-mermaid`.

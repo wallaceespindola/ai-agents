@@ -1,12 +1,12 @@
 ---
 name: profile-articles-sync
-description: Pull Wallace's latest posts from Dev.to, Medium, Substack, DZone, LinkedIn Pulse, Hashnode, HackerNoon and Speaker Deck and add any missing ones to the "Latest Articles, Publications and Tech-Talks" list in the GitHub profile README (~/git/wallaceespindola/README.md), then commit and push. Use when asked to "update my GitHub profile with latest articles", "sync my articles to my git page", "add my new posts/talks to my profile README".
+description: Pull Wallace's latest posts from Dev.to, Medium, Substack, DZone, LinkedIn Pulse, Hashnode, HackerNoon, AI Lounge and Speaker Deck and add any missing ones to the "Latest Articles, Publications and Tech-Talks" list in the GitHub profile README (~/git/wallaceespindola/README.md), then commit and push. Use when asked to "update my GitHub profile with latest articles", "sync my articles to my git page", "add my new posts/talks to my profile README".
 ---
 
 # Profile Articles Sync
 
 Target: `~/git/wallaceespindola/README.md`, section `## 📝 Latest Articles, Publications and Tech-Talks`.
-Goal: every published post/deck on the eight platforms appears once in that list. Never remove or rewrite existing entries.
+Goal: every published post/deck on the nine platforms appears once in that list. Never remove or rewrite existing entries.
 
 ## 1. Fetch latest from each platform
 
@@ -38,6 +38,7 @@ DZone (Cloudflare 403 on curl) and LinkedIn (login wall) need the browser (claud
 - DZone: `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a[href*="/articles/"]` (skip "How to Post to DZone" / "Submission Guidelines"). The profile also lists other authors' articles he liked or bookmarked (e.g. Hibernate 5 / Spring Boot 2 by Anghel Leonard, Top 5 Spring Boot Features by Javin Paul): check the author name in each card and keep only his own.
 - LinkedIn: `https://www.linkedin.com/in/wallaceespindola/recent-activity/articles/`, wait ~4s, collect `a[href*="/pulse/"]`.
 - HackerNoon: `https://hackernoon.com/u/wallace-espindola`, wait ~3s, collect the story links (only stories that passed review are listed). The page also has nav, trending and sponsor links: keep only story cards with his byline (each story link appears twice, image + title).
+- AI Lounge: `https://ai.lounge.ai/@wallaceespindola`, wait ~3s, collect `a[href*="/p/"]`. Keep his own Article posts; skip discussions and replies.
 
 ```js
 await new Promise(r=>setTimeout(r,4000));
@@ -49,7 +50,7 @@ Close the tab when done.
 
 ## 2. Diff against the README
 
-A post is missing if its URL (strip query string) is not in the README. `grep -F` each URL. Skip non-articles and anything on the exclusion list. Hashnode and HackerNoon are always in scope, same as the other six platforms.
+A post is missing if its URL (strip query string) is not in the README. `grep -F` each URL. Skip non-articles and anything on the exclusion list. Hashnode, HackerNoon and AI Lounge are always in scope, same as the other six platforms.
 
 No duplicates: no article title appears twice in the list (compare case-insensitive, ignoring punctuation and the `[Label]`). Speaker Deck entries are slides, not articles: a deck may share its article's title and always keeps its own line. Platforms with distinct titles get their own entries; if a new article reuses the exact title of an article already listed, ask before adding it. After editing, this must print nothing:
 
@@ -77,12 +78,12 @@ Entry format, one line, matching existing entries exactly:
 - **[[<Label>] <Title>](<url>)** - <one-sentence summary>
 ```
 
-Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Hashnode`, `HackerNoon`, `Speaker Deck`.
+Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Hashnode`, `HackerNoon`, `AI Lounge`, `Speaker Deck`.
 
 Hashnode and HackerNoon originals from a series are their own entries in that series' topic group. Adapted republishes of an older Dev.to article go right after that Dev.to entry.
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
-- Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group. Order inside a group: LinkedIn Pulse, Substack, Dev Community, Medium, DZone, Hashnode, HackerNoon, then Speaker Deck last.
+- Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group. Order inside a group: LinkedIn Pulse, Substack, Dev Community, Medium, DZone, Hashnode, HackerNoon, AI Lounge, then Speaker Deck last.
 - Keep the closing `- More available on ...` line listing every platform.
 
 ## 4. Commit and push

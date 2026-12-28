@@ -25,6 +25,7 @@ Every profile should carry all of these (skip the profile's own URL):
 | Substack (Code & Coffee) | <https://wallaceespindola.substack.com> |
 | Hashnode | <https://wallaceespindola.hashnode.dev> |
 | HackerNoon | <https://hackernoon.com/u/wallace-espindola> |
+| AI Lounge | <https://ai.lounge.ai/@wallaceespindola> |
 | Speaker Deck | <https://speakerdeck.com/wallacese> |
 | Sessionize | <https://sessionize.com/wallace-espindola/> |
 | Buy Me a Coffee | <https://www.buymeacoffee.com/wallace.espindola> |

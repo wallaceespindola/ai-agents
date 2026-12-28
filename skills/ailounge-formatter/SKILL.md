@@ -5,9 +5,8 @@ description: Write or adapt Wallace's articles for AI Lounge (ai.lounge.ai, "The
 
 # AI Lounge (ai.lounge.ai)
 
-Community of AI founders and builders. Profile: <https://ai.lounge.ai/@wallaceespindola>. Not part of the default
-nine-platform series: use it on request, for AI topics only (agents, AI engineering, spec-driven development, AI
-adoption). A pure Java or database piece doesn't fit.
+Community of AI founders and builders. Profile: <https://ai.lounge.ai/@wallaceespindola>. Part of a
+series whenever its topic is AI (agents, AI engineering, spec-driven development, AI adoption). A pure Java or database piece doesn't fit.
 
 ## Article rules
 
@@ -57,8 +56,14 @@ one-off, with a metadata comment on top (type, title, spaces, tags, cover).
    (`lg-draft:post:<user>`), and whether it restores images is not verified, so leave the tab open. The author reviews
    and clicks **Post article**, unless he has said to post it.
 
-After it is live: check title, cover, code block, links and tags on the page, and record the URL (`/p/<slug>`) in the
-metadata comment.
+After it is live: check title, cover, code block, links and tags on the page, and record the URL in the metadata comment.
+The address starts as `/p/<uuid>` and redirects to `/p/<title-slug>-<date>`: record the slug form.
+
+## Editing a live post (verified 2026-12-28)
+
+Edits go live at once, with no review. Open `/p/<slug>/edit`, click **Markdown**, change the text, check the
+comma-separated tags field, click **Save changes**. The edit form had no image controls, so get the cover right before
+posting. Then check every link target on the page: a hand-edited line once showed one repo and linked to another.
 
 ## Related skills
 

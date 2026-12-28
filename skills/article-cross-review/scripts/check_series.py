@@ -24,7 +24,12 @@ LIMITS = {
     "javapro": ("chars", 15000, 25000),
     "hashnode": ("words", 1500, 3200),
     "hackernoon": ("words", 1000, 2700),
+    "ailounge": ("words", 800, 1300),
 }
+OPTIONAL = {"ailounge"}  # AI topics only: a missing article is not reported
+# The banner is uploaded as the cover, not placed in the text: a banner file next to article.md is enough.
+COVER_ONLY = {"ailounge", "hackernoon"}
+NO_TABLES = {"linkedin", "ailounge"}
 EDITORIAL = {"infoq", "javapro"}
 # The author doesn't want AI-assistance statements in article bodies (platform settings and forms cover it).
 AI_NOTE = re.compile(
@@ -96,7 +101,8 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
         if re.search(rf"\b{re.escape(word)}\b", md, re.IGNORECASE):
             fails.append(f"forbidden word '{word}'")
     imgs = IMG.findall(body)
-    if not any(Path(src).name.startswith("banner.") for _, src in imgs):
+    has_banner = any(Path(src).name.startswith("banner.") for _, src in imgs)
+    if not has_banner and not (platform in COVER_ONLY and any(path.parent.glob("banner.*"))):
         fails.append("no banner image")
     diagrams = [(alt, src) for alt, src in imgs if "diagrams/" in src]
     if not diagrams:
@@ -135,8 +141,8 @@ def check(platform: str, path: Path, md: str, args, corpus: str) -> tuple[list[s
         fails.append("footer lines without hard breaks (end each line but the last with <br>)")
     if platform == "dzone":
         warns.append("DZone: author must write or fully rewrite the text before submitting")
-    if platform == "linkedin" and re.search(r"^\s*\|.*\|\s*$", prose, re.MULTILINE):
-        fails.append("table present (LinkedIn can't render tables)")
+    if platform in NO_TABLES and re.search(r"^\s*\|.*\|\s*$", prose, re.MULTILINE):
+        fails.append(f"table present ({platform} can't render tables)")
     if platform == "infoq":
         kt = re.search(r"Key Takeaways\**\s*\n+((?:\s*- .+\n?)+)", body)
         n = len(re.findall(r"^\s*- ", kt.group(1), re.MULTILINE)) if kt else 0
@@ -330,7 +336,7 @@ def main() -> int:
             print(f"{'':25}FAIL {item}")
         for item in warns:
             print(f"{'':25}WARN {item}")
-    for platform in sorted(LIMITS.keys() - {p.parent.name for p in articles}):
+    for platform in sorted(LIMITS.keys() - OPTIONAL - {p.parent.name for p in articles}):
         print(f"{platform:10} {'-':>12}  MISSING")
         print(f"{'':25}WARN no docs/articles/{platform}/article.md")
     dfails, dwarns, dsize = deck_check(args.root, args)
