@@ -57,8 +57,9 @@ Subfolders: `ventes` = sales invoices; `carte credit` = card statements; `adm` =
 2. Build a vendor x month table from the file names, across `depenses`, `adm`, `carte credit`, `ventes` **and the folder root** (files dropped there later still count, and still need filing).
 3. Every empty cell needs an explanation, not a guess. Search Gmail for the vendor in that month, under its legal name too (a brand often invoices as another company). Pay-per-use vendors (top-ups, parking apps, CI minutes) can really have no invoice for a month: confirm from the mails before dropping the cell.
 4. Two documents in one month do not fill the gap of another month.
-5. Compare Drive with Falco in **both directions** by date and amount. Receipts photographed straight into Falco are often absent from Drive, and Belgian invoices sent only by email (removals, water, web shops) can be absent from Falco. Invoices that only exist in Peppol are not a Drive gap unless the previous trimester filed that vendor.
-6. Sweep every Gmail PDF attachment of the trimester, all result pages, not only the known vendors: one-off purchases have no pattern to miss.
+5. Compare Drive with Falco in **both directions** by date and amount. Receipts photographed straight into Falco are often absent from Drive, and Belgian invoices sent only by email (removals, water, web shops) can be absent from Falco. Invoices that only exist in Falco through Peppol **are** a Drive gap, even if earlier trimesters never filed that vendor: download them from Falco (section 6) and file them in `depenses`.
+6. Check the card statement line by line (the user may send screenshots): every charge needs an invoice in **both** Drive and Falco. It exposes subscriptions that never send mail, whose invoices sit only in the vendor's billing page. Card amounts are converted to euro, so match by date and vendor.
+7. Sweep every Gmail PDF attachment of the trimester, all result pages, not only the known vendors: one-off purchases have no pattern to miss.
 
 Compare by the month each document **covers** when the vendor bills ahead (health insurance) or behind (usage invoices). Separate:
 
@@ -82,6 +83,7 @@ swiftc -O scripts/falco.swift -o "$SCRATCH/falco"   # needs Accessibility permis
 falco list            # all rows: date | type | number | supplier | file | amount | status
 falco check FILE      # stage one file, verify, cancel: nothing uploaded
 falco import FILE...  # upload, one at a time
+falco download DIR NAME  # save one listed document; Peppol gives a zip
 ```
 
 1. Restart Falco first (quit, `open -a Falco`), then open "Documents ajoutés". A session left open for days shows an old list and refuses every upload with "Une erreur est survenue lors de la mise en ligne du fichier".
@@ -89,7 +91,11 @@ falco import FILE...  # upload, one at a time
 3. Ask the user to keep hands off the keyboard: the file dialog needs two keystrokes and the script stops if Falco loses focus.
 4. `falco import` the missing files, then `falco list` again. "En traitement" is normal for a minute; "Duplicata" means it was already there; "À confirmer" is the end state for this skill.
 
-Only upload. Never confirm, delete or book a document in Falco, and do not retry after an unclear result without reading the list.
+**Falco to Drive.** `falco download` one document at a time. A Peppol zip holds the XML, a preview PDF made by Falco and often the supplier's own PDF: file the supplier's PDF, use the preview only when there is none. Take vendor, number and issue date from the XML, and check that the amount equals the Falco list and that the company is billed. Falco ignores button presses while it is not frontmost, so the script activates it first; stop after three failures in a row.
+
+**Many files into Drive.** In the signed-in Chrome, on the open folder: add an `<input type="file" multiple>` to the page, fill it with `file_upload` (under 10 MB per call), then dispatch `dragenter`, `dragover` and `drop` with a `DataTransfer` holding its files on the file list. Wait for the upload toast, remove the input, and re-list: the count must match and no name may appear twice.
+
+Only upload and download. Never confirm, delete or book a document in Falco, and do not retry after an unclear result without reading the list.
 
 ## 7. Verify and report
 

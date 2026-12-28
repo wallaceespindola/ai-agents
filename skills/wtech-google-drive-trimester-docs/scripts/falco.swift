@@ -4,6 +4,7 @@
 //   falco list            every row of "Documents ajoutés" (scrolls the virtual list)
 //   falco check FILE      stage one file, verify it, cancel (nothing is uploaded)
 //   falco import FILE...  upload files, verify the staged names, confirm, report
+//   falco download DIR NAME  save one listed document (its file name in the list) into DIR
 import Cocoa
 
 func attr(_ e: AXUIElement, _ k: String) -> AnyObject? {
@@ -128,9 +129,19 @@ func upload(_ path: String, dryRun: Bool = false) {
         print("DRY RUN OK \(name): staged, verified, cancelled")
         return
     }
-    press(confirm)
-    let done = waitFor(30) { () -> String? in
+    // Falco ignores the press when it is not frontmost: activate, and press again while still staged.
+    var presses = 0, last = Date.distantPast
+    let done = waitFor(40) { () -> String? in
         if hasUploadError() { return "error" }
+        if presses < 3, Date().timeIntervalSince(last) > 6,
+           let b = presses == 0 ? confirm : find("AXButton", "AXTitle", "Confirmer l'import"),
+           attr(b, "AXEnabled") as? Bool ?? true {
+            app.activate(options: [])
+            usleep(600_000)
+            press(b)
+            presses += 1
+            last = Date()
+        }
         return find("AXButton", "AXTitle", "Confirmer l'import") == nil && texts().contains(name) ? "ok" : nil
     }
     switch done {
@@ -140,10 +151,148 @@ func upload(_ path: String, dryRun: Bool = false) {
     }
 }
 
+// Download: "Salvar" / "Save" / "Enregistrer" is the button of the macOS save dialog, not Falco's own form.
+let SAVE = ["Salvar","Save","Enregistrer"]
+func panelBox() -> AXUIElement? {
+    all { ["AXSheet","AXWindow","AXDialog"].contains(str($0,"AXRole")) && kids($0).contains { str($0,"AXRole") == "AXButton" && SAVE.contains(str($0,"AXTitle")) } && kids($0).contains { str($0,"AXRole") == "AXPopUpButton" } && kids($0).contains { str($0,"AXRole") == "AXTextField" } }.first
+}
+func place(_ s: AXUIElement) -> String { kids(s).first { str($0,"AXRole") == "AXPopUpButton" }.map { str($0,"AXValue") } ?? "" }
+func gotoFolder(_ dir: String) {
+    let script = """
+    on run argv
+      tell application "System Events" to tell process "Falco"
+        set frontmost to true
+        delay 0.5
+        if not frontmost then error "Falco lost focus"
+        keystroke "g" using {command down, shift down}
+        set f to missing value
+        repeat 20 times
+          delay 0.3
+          if exists sheet 1 of sheet 1 of window 1 then
+            set f to text field 1 of sheet 1 of sheet 1 of window 1
+          else if exists sheet 1 of window 1 then
+            if not (exists button "Salvar" of sheet 1 of window 1) then set f to text field 1 of sheet 1 of window 1
+          end if
+          if f is not missing value then exit repeat
+        end repeat
+        if f is missing value then error "no go-to field"
+        set value of f to (item 1 of argv)
+        delay 0.7
+        if (value of f) is not (item 1 of argv) then error "path changed"
+        if not frontmost then error "Falco lost focus"
+        key code 36
+        delay 0.8
+      end tell
+    end run
+    """
+    let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript"); p.arguments = ["-e", script, dir]
+    guard (try? p.run()) != nil else { fail("osascript") }
+    p.waitUntilExit(); if p.terminationStatus != 0 { fail("could not set the folder, keep hands off the keyboard") }
+}
+func save(_ dir: String, _ stem: String) -> String {
+    guard let s = waitFor(20, { panelBox() }) else { fail("no save dialog") }
+    let folder = (dir as NSString).lastPathComponent
+    app.activate(options: []); usleep(600_000)
+    if place(s) != folder { gotoFolder(dir) }
+    guard let s2 = waitFor(6, { () -> AXUIElement? in guard let x = panelBox(), place(x) == folder else { return nil }; return x }) else { fail("folder not set") }
+    let f = kids(s2).first { str($0,"AXRole") == "AXTextField" }!
+    let orig = str(f,"AXValue"), ext = (orig as NSString).pathExtension
+    let name = stem + "." + (ext.isEmpty ? "pdf" : ext)
+    AXUIElementSetAttributeValue(f, "AXValue" as CFString, name as CFString); usleep(250_000)
+    guard str(f,"AXValue") == name else { fail("name not set") }
+    press(kids(s2).first { str($0,"AXRole") == "AXButton" && SAVE.contains(str($0,"AXTitle")) }!)
+    if waitFor(3, { FileManager.default.fileExists(atPath: dir + "/" + name) ? true : nil }) == nil, let x = panelBox() {
+        app.activate(options: []); usleep(500_000)
+        press(kids(x).first { str($0,"AXRole") == "AXButton" && SAVE.contains(str($0,"AXTitle")) }!)
+    }
+    guard waitFor(8, { FileManager.default.fileExists(atPath: dir + "/" + name) ? true : nil }) != nil else { fail("file not written") }
+    _ = waitFor(6, { panelBox() == nil ? true : nil })
+    return name
+}
+func tip(_ e: AXUIElement) -> [String] {
+    guard let d = attr(e, "AXCustomContent") as? Data, let p = try? PropertyListSerialization.propertyList(from: d, format: nil) as? [String: Any], let o = p["$objects"] as? [Any] else { return [] }
+    return o.compactMap { $0 as? String }
+}
+func tipButton(_ t: String) -> AXUIElement? { all { str($0,"AXRole") == "AXButton" && tip($0).contains(t) }.first }
+func rowMenu(_ name: String) -> AXUIElement? {
+    for up in [false, true, false] {
+        var last = "", idle = 0
+        while idle < 5 {
+            var inRow = false, hit: AXUIElement? = nil, menus: [AXUIElement] = [], sig = ""
+            walk(root) { e in
+                switch str(e, "AXRole") {
+                case "AXCheckBox": inRow = false
+                case "AXStaticText": let v = str(e, "AXValue"); sig += v; if v == name { inRow = true }
+                case "AXPopUpButton": menus.append(e); if inRow && hit == nil { hit = e }
+                default: break
+                }
+            }
+            if let h = hit { return h }
+            idle = sig == last ? idle + 1 : 0; last = sig
+            if let m = up ? menus.first : menus.last { AXUIElementPerformAction(m, "AXScrollToVisible" as CFString) }
+            usleep(300_000)
+        }
+    }
+    return nil
+}
+func closeDialog() {
+    if find("AXHeading", "AXTitle", "Fichiers à télécharger") != nil, let b = find("AXButton", "AXTitle", "Annuler") { press(b); usleep(900_000) }
+}
+func openDialog(_ name: String) -> [String] {
+    closeDialog()
+    if let c = tipButton("Fermer") { press(c); usleep(900_000) }
+    guard let m = rowMenu(name) else { fail("row not found: \(name)") }
+    AXUIElementPerformAction(m, "AXScrollToVisible" as CFString); usleep(300_000); press(m)
+    guard let i = waitFor(5, { find("AXMenuItem", "AXTitle", "Ouvrir document") }) else { fail("no open item: \(name)") }
+    press(i)
+    guard waitFor(12, { all { str($0,"AXRole") == "AXHeading" && str($0,"AXTitle").contains(name) }.first }) != nil else { fail("panel is not \(name)") }
+    guard let d = waitFor(8, { tipButton("Télécharger") }) else { fail("no download button") }
+    usleep(800_000); press(d)
+    guard waitFor(10, { find("AXHeading", "AXTitle", "Fichiers à télécharger") }) != nil else { fail("no file dialog") }
+    usleep(500_000)
+    var on = false, t: [String] = []
+    walk(root) { e in
+        if str(e,"AXRole") == "AXHeading" { on = str(e,"AXTitle").contains("Fichiers à télécharger") }
+        if on, ["AXStaticText","AXCheckBox"].contains(str(e,"AXRole")) { t.append(str(e,"AXRole") + ":" + str(e,"AXValue") + ((attr(e,"AXValue") as? Int).map(String.init) ?? "")) }
+    }
+    return t
+}
+struct F { let box: AXUIElement; let name: String; let section: String }
+func files() -> [F] {
+    var out: [F] = [], sec = "", box: AXUIElement? = nil, on = false
+    walk(root) { e in
+        switch str(e,"AXRole") {
+        case "AXHeading": let t = str(e,"AXTitle"); if t.contains("Fichiers à télécharger") { on = true; sec = "main" } else if on { sec = t }
+        case "AXCheckBox" where on: box = e
+        case "AXStaticText" where on: if let b = box { out.append(F(box: b, name: str(e,"AXValue"), section: sec)); box = nil }
+        default: break
+        }
+    }
+    return out
+}
+func checked(_ e: AXUIElement) -> Bool { (attr(e,"AXValue") as? Int ?? 0) == 1 }
+func choose(_ want: [String]) {
+    for f in files() where checked(f.box) != want.contains(f.name) { press(f.box); usleep(350_000) }
+    let got = files().filter { checked($0.box) }.map { $0.name }
+    guard Set(got) == Set(want) else { fail("selected \(got), wanted \(want)") }
+}
+func download() { guard let b = all({ str($0,"AXRole") == "AXButton" && str($0,"AXTitle") == "Télécharger" }).last else { fail("no confirm button") }; press(b) }
+// Read-only: opens the document panel and saves its files (several files = one zip).
+func download(_ dir: String, _ name: String) {
+    guard dir.hasPrefix("/"), FileManager.default.fileExists(atPath: dir) else { fail("need an existing absolute folder: \(dir)") }
+    _ = openDialog(name)
+    if find("AXButton", "AXTitle", "Tout sélectionner") != nil { choose(files().map { $0.name }) }
+    let n = files().count
+    download()
+    print("OK \(save(dir, (name as NSString).deletingPathExtension)) (\(n) files)")
+    closeDialog()
+}
+
 let args = Array(CommandLine.arguments.dropFirst())
 switch args.first {
 case "list": list()
 case "import" where args.count > 1: args.dropFirst().forEach { upload($0) }
 case "check" where args.count == 2: upload(args[1], dryRun: true)
-default: print("usage: falco list | falco check FILE | falco import FILE...")
+case "download" where args.count == 3: download(args[1], args[2])
+default: print("usage: falco list | falco check FILE | falco import FILE... | falco download DIR NAME")
 }
