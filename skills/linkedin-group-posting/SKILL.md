@@ -16,6 +16,10 @@ Shares one live article to N of the author's LinkedIn groups through Claude-in-C
 - **Never post to IT jobs groups** (job boards, recruiting, "IT jobs in ..."), whatever the article.
 - **Never post to JUG groups** (Java User Groups, for example BeJUG) or to any group the author excludes.
 - **Brazilian groups get the text in Portuguese** ("Artigo (em inglês): <url>"). All other groups get English.
+- **Only join groups with 10,000+ members.** Never suggest or request to join a smaller one. This applies to
+  joining, not to posting in groups the author already belongs to. LinkedIn also caps pending join requests
+  (verified 2026-12-27: blocked with 2 pending), so request the largest relevant group first, and withdraw a
+  pending request only when the author says so.
 - **Vary the text for each group.** Mix openers, middle paragraphs, link labels and closing questions so no
   two posts are identical. Mention the facts the author asks for (stack versions, for example "Java 25").
   Use no em dashes and no AI disclosure. Each post is 3 or 4 short paragraphs with the URL on its own line
