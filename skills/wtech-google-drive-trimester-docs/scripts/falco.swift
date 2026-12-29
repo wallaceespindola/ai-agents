@@ -286,6 +286,8 @@ func download(_ dir: String, _ name: String) {
     download()
     print("OK \(save(dir, (name as NSString).deletingPathExtension)) (\(n) files)")
     closeDialog()
+    // An open panel shows its file name, which would break the staged-file check of the next import.
+    if let b = tipButton("Fermer") { app.activate(options: []); usleep(500_000); press(b); usleep(900_000) }
 }
 
 let args = Array(CommandLine.arguments.dropFirst())
