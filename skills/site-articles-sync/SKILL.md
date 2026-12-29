@@ -1,6 +1,6 @@
 ---
 name: site-articles-sync
-description: Import Wallace's latest articles and talks from Dev.to, Medium, Substack, Speaker Deck, DZone, LinkedIn Pulse, Hashnode and HackerNoon into the W-Tech website blog (~/git/wtech-website), verify, commit, push and deploy. Use when asked to "update my site blog with my latest articles", "sync my articles to wtechitsolutions.com", "import my new posts/talks into the W-Tech blog".
+description: Import Wallace's latest articles and talks from Dev.to, Medium, Substack, Speaker Deck, DZone, LinkedIn Pulse, Hashnode, HackerNoon and AI Lounge into the W-Tech website blog (~/git/wtech-website), verify, commit, push and deploy. Use when asked to "update my site blog with my latest articles", "sync my articles to wtechitsolutions.com", "import my new posts/talks into the W-Tech blog".
 ---
 
 # Site Articles Sync (W-Tech blog)
@@ -47,6 +47,14 @@ imported; the series repos' `docs/articles/SERIES_OUTLINE.md` says which pieces 
   `{ author: "wallace", platform: "HackerNoon", type: "static" }` source once, and a `STATIC_ARTICLES` entry.
   As of 2026-12-06 both live HackerNoon posts (COBOL modernising, Copilot capacity) are republishes.
 
+## 1c. AI Lounge
+
+`https://ai.lounge.ai/@wallaceespindola`. Curl gets a Vercel bot check, so take the body from the series repo
+(`docs/articles/ailounge/article.md`; its metadata comment has the live URL), compare it with the live page in the
+browser, render it to `content/imports/ailounge-<short>.html` with `marked`, and add a `STATIC_ARTICLES` entry. Use
+`raw.githubusercontent.com` URLs (allow-listed) for the banner and diagram. Place the diagram inline and drop the
+"full diagram is at the end of the post" remark.
+
 ## 2. DZone and LinkedIn (manual, browser)
 
 No public feed (DZone: Cloudflare 403 to curl; LinkedIn: login wall on the list). Use claude-in-chrome,
@@ -73,6 +81,10 @@ Close the browser tab when done.
 
 ## 3. Review
 
+- **Replaced images:** the script never re-downloads an image that already exists locally. If an updated post changed
+  its cover or an image's alt text, delete that post's files in `public/images/articles/` and re-run.
+- **Speaker Deck with 0 items:** the decks are probably not public (2026-12-28: "16 Decks (0 Public)", all URLs 404
+  for visitors). Existing deck posts are kept, but their links are dead: tell the author.
 - `git status`: new posts + images; modified posts only where content really changed.
 - Spot-check a new post: front matter, no leftover bylines ("by Wallace Espindola") in the description,
   images localized (no remote image URLs in the body), no tracking/redirect links.
