@@ -28,6 +28,7 @@ Read every file whose name does not state vendor and date. Take the vendor, numb
 | Accountant invoice | `ACCOUNTANT number - COMPANY - SUBJECT PERIOD.pdf` |
 | Receipt | `Parking/Lunch/Restaurant/Utilites DD-MM-YY.pdf` |
 | Reminder | `Vendor Rappel subject DD-MM-YY.pdf` |
+| Card statement | `Mastercard Releve DD-MM-YY.pdf` (statement date) |
 | Sales invoice | unchanged (`INV-YYYYMM.pdf`) |
 
 Names already in the pattern stay as they are.
@@ -70,7 +71,7 @@ Compare by the month each document **covers** when the vendor bills ahead (healt
 
 **Company purchases only.** Shared accounts (marketplaces, shops, tickets) mix private and company orders, and a private one can still be billed to the company account. Check what was bought, the billed name and the PO note. If it looks private or names someone else, list it and ask before filing it; an order the user excludes is not a gap, so record it in private memory and stop reporting it.
 
-macOS can block the terminal from `~/Downloads` ("Operation not permitted"). Do not work around it: ask the user to copy the files to a folder in their home directory. For split marketplace orders, the invoice amounts must add up to the order total.
+macOS can block the terminal from `~/Downloads` ("Operation not permitted"). Do not work around it: ask the user to drag the files into the prompt (files given by full path are readable) or to copy them to a folder in their home directory. For split marketplace orders, the invoice amounts must add up to the order total.
 
 Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in old mails expire (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
 
