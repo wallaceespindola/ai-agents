@@ -33,7 +33,7 @@ for e in E.fromstring(sys.stdin.read()).findall('a:entry',ns):
     print(e.findtext('a:published',namespaces=ns)[:10],e.findtext('a:title',namespaces=ns),e.find('a:link',ns).get('href'),sep=' | ')"
 ```
 
-An empty Speaker Deck feed means no deck is public, not that nothing is new. Check the listed deck URLs with curl: if they return 404, keep the entries, report it, and don't add decks that aren't public.
+An empty Speaker Deck feed means no deck is public, not that nothing is new. Check the listed deck URLs with curl: if they return 404, keep the entries, report it, and don't add decks that aren't public. Check signed out (curl, no cookies): the owner's signed-in browser opens private decks normally, and his profile header shows the real count as "N Decks (M Public)".
 
 DZone (Cloudflare 403 on curl), LinkedIn (login wall), HackerNoon and AI Lounge (Vercel check, 429 on curl) need the browser (claude-in-chrome). Open a new tab and wait with a separate `wait` action after navigating (JS run straight after navigation can fail). Tool output is cut at about 1000 characters, so print paths only:
 
@@ -86,7 +86,7 @@ Hashnode and HackerNoon originals from a series are their own entries in that se
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
 - Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group. Order inside a group: LinkedIn Pulse, Substack, Dev Community, Medium, DZone, Hashnode, HackerNoon, AI Lounge, then Speaker Deck last.
-- Keep the closing `- More available on ...` line listing every platform.
+- Keep the closing `- More available on ...` line listing every platform, and the `## 🔗 Connect with Me` section linking each platform's profile. When a platform is new, add it to both (Connect order: after HackerNoon, before DZone).
 
 ## 4. Commit and push
 
