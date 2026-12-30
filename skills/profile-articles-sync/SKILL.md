@@ -33,12 +33,14 @@ for e in E.fromstring(sys.stdin.read()).findall('a:entry',ns):
     print(e.findtext('a:published',namespaces=ns)[:10],e.findtext('a:title',namespaces=ns),e.find('a:link',ns).get('href'),sep=' | ')"
 ```
 
-DZone (Cloudflare 403 on curl) and LinkedIn (login wall) need the browser (claude-in-chrome). Open a new tab, then run JS:
+An empty Speaker Deck feed means no deck is public, not that nothing is new. Check the listed deck URLs with curl: if they return 404, keep the entries, report it, and don't add decks that aren't public.
+
+DZone (Cloudflare 403 on curl), LinkedIn (login wall), HackerNoon and AI Lounge (Vercel check, 429 on curl) need the browser (claude-in-chrome). Open a new tab and wait with a separate `wait` action after navigating (JS run straight after navigation can fail). Tool output is cut at about 1000 characters, so print paths only:
 
 - DZone: `https://dzone.com/users/1254611/wallacese.html`, wait ~3s, collect `a[href*="/articles/"]` (skip "How to Post to DZone" / "Submission Guidelines"). The profile also lists other authors' articles he liked or bookmarked (e.g. Hibernate 5 / Spring Boot 2 by Anghel Leonard, Top 5 Spring Boot Features by Javin Paul): check the author name in each card and keep only his own.
 - LinkedIn: `https://www.linkedin.com/in/wallaceespindola/recent-activity/articles/`, wait ~4s, collect `a[href*="/pulse/"]`.
 - HackerNoon: `https://hackernoon.com/u/wallace-espindola`, wait ~3s, collect the story links (only stories that passed review are listed). The page also has nav, trending and sponsor links: keep only story cards with his byline (each story link appears twice, image + title).
-- AI Lounge: `https://ai.lounge.ai/@wallaceespindola`, wait ~3s, collect `a[href*="/p/"]`. Keep his own Article posts; skip discussions and replies.
+- AI Lounge: `https://ai.lounge.ai/@wallaceespindola`, wait ~3s, collect `a[href*="/p/"]`. Keep his own Article posts; skip discussions and replies. Ignore `/p/<uuid>` and `/p/<uuid>/edit`: they are the Edit/Delete links of the same posts. The count must match the "Articles" tab. For title and summary, `fetch()` each `/p/<slug>` from that tab and read the `h1` and the text after "TL;DR".
 
 ```js
 await new Promise(r=>setTimeout(r,4000));
@@ -80,7 +82,7 @@ Entry format, one line, matching existing entries exactly:
 
 Labels: `LinkedIn Pulse`, `Code & Coffee - Substack`, `Dev Community` (dev.to), `Medium`, `DZone`, `Hashnode`, `HackerNoon`, `AI Lounge`, `Speaker Deck`.
 
-Hashnode and HackerNoon originals from a series are their own entries in that series' topic group. Adapted republishes of an older Dev.to article go right after that Dev.to entry.
+Hashnode and HackerNoon originals from a series are their own entries in that series' topic group. Adapted republishes of an older Dev.to article go right after that Dev.to entry. AI Lounge articles usually retell an older topic: put them in that topic's group (after HackerNoon, or last if the group has none), at the top only when the topic is new.
 
 - Summary: one sentence from the post's feed description/subtitle, in your own words, no em dashes (use hyphen or comma).
 - Placement: list is newest first. A brand-new post goes at the top of the list. Cross-posts of the same topic stay grouped together; a deck goes right after its matching article group. Order inside a group: LinkedIn Pulse, Substack, Dev Community, Medium, DZone, Hashnode, HackerNoon, AI Lounge, then Speaker Deck last.
