@@ -35,7 +35,7 @@ Names already in the pattern stay as they are.
 
 ## 3. Duplicates
 
-Same document number and same byte size, confirmed by content. A similar name is not enough: two invoices from one vendor on one day can both be real, and a reminder is not a copy of its invoice. Keep the better-named copy and move the other to trash (recoverable for 30 days). Never delete permanently.
+Same document number and same byte size, confirmed by content. A similar name is not enough: two invoices from one vendor on one day can both be real, and a reminder is not a copy of its invoice. Files in the root are often originals of invoices already filed under a better name, so compare number and size with the subfolders before filing them. Keep the better-named copy and move the other to trash (recoverable for 30 days). Never delete permanently.
 
 ## 4. Apply
 
@@ -44,7 +44,7 @@ The Drive connector can create folders but usually cannot rename, move or trash 
 1. Open the folder in list view, sort by **name**, and load `scripts/drive-ui.js` into the page.
 2. Rename with `renameById(id, oldName, newName)`, about 10 per call. Every result must be `OK`.
 3. Trash: `selectIds([...])`, check that `selectedIds()` is exactly the intended set, then click the trash icon.
-4. Move: `loadAll()`, `selectIds`, check, `cmd+x`, open the subfolder by double click (a page reload loses the clipboard), `cmd+v`, wait for the toast.
+4. Move: `loadAll()`, `selectIds`, check, `cmd+x`, open the subfolder by double click (a page reload loses the clipboard), `cmd+v`, wait for the toast. If the files are still in the root after a reload, the paste was ignored: drag each row onto the folder row instead (`left_click_drag`), one at a time from the bottom up, and wait for the "moved" toast.
 
 Never click rows by coordinates taken from an earlier screenshot: the list re-sorts after a rename.
 
@@ -73,7 +73,7 @@ Compare by the month each document **covers** when the vendor bills ahead (healt
 
 macOS can block the terminal from `~/Downloads` ("Operation not permitted"). Do not work around it: ask the user to drag the files into the prompt (files given by full path are readable) or to copy them to a folder in their home directory. For split marketplace orders, the invoice amounts must add up to the order total.
 
-Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in old mails expire (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
+Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in mails die after about 30 days, so fetch them monthly (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
 
 ## 6. Falco: non-Belgian suppliers
 
@@ -87,7 +87,7 @@ falco import FILE...  # upload, one at a time
 falco download DIR NAME  # save one listed document; Peppol gives a zip
 ```
 
-1. Restart Falco first (quit, `open -a Falco`), then open "Documents ajoutés". A session left open for days shows an old list and refuses every upload with "Une erreur est survenue lors de la mise en ligne du fichier".
+1. Restart Falco first (quit, `open -a Falco`), then open "Documents ajoutés". An empty or partial list (compare the row count with the last run) means Falco was not ready: run `falco list` again, or restart it once more. A session left open for days shows an old list and refuses every upload with "Une erreur est survenue lors de la mise en ligne du fichier".
 2. `falco list`, then compare **supplier + date + amount** with the foreign invoices of the trimester, not the file name: the same invoice is often there under another name. Upload only what is absent.
 3. Ask the user to keep hands off the keyboard: the file dialog needs two keystrokes and the script stops if Falco loses focus.
 4. `falco import` the missing files, then `falco list` again. "En traitement" is normal for a minute; "Duplicata" means it was already there; "À confirmer" is the end state for this skill.
