@@ -37,6 +37,8 @@ Names already in the pattern stay as they are.
 
 Same document number and same byte size, confirmed by content. A similar name is not enough: two invoices from one vendor on one day can both be real, and a reminder is not a copy of its invoice. Files in the root are often originals of invoices already filed under a better name, so compare number and size with the subfolders before filing them. Keep the better-named copy and move the other to trash (recoverable for 30 days). Never delete permanently.
 
+Run the check three ways: SHA-256 for local files (browsers save repeats as `name (1).pdf`), equal byte size plus document number across the whole Drive tree, and equal date plus amount in the Falco list (one invoice can be booked twice, from a PDF and from Peppol). Equal size alone is common for generated PDFs of one vendor: read both before calling it a duplicate. A marketplace receipt and the seller's VAT invoice for the same order line are one purchase: file the VAT invoice only.
+
 ## 4. Apply
 
 The Drive connector can create folders but usually cannot rename, move or trash files it did not create (`canEdit: false`). Create missing subfolders with it, then make the other changes in the user's signed-in Chrome.
