@@ -65,6 +65,9 @@ style: |
   .hljs-type, .hljs-class { color: #7dd3fc; }
   .hljs-literal, .hljs-number { color: #fda4af; }
   .hljs-variable, .hljs-params { color: #bae6fd; }
+  .hljs-section { color: #5eead4; font-weight: 700; }
+  .hljs-strong { color: #fcd34d; }
+  .hljs-code, .hljs-bullet { color: #bae6fd; }
   table {
     display: table; border-collapse: separate; border-spacing: 0; width: 100%; font-size: 19px;
     border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.45);
