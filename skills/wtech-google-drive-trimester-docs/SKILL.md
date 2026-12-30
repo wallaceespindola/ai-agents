@@ -75,7 +75,7 @@ Compare by the month each document **covers** when the vendor bills ahead (healt
 
 macOS can block the terminal from `~/Downloads` ("Operation not permitted"). Do not work around it: ask the user to drag the files into the prompt (files given by full path are readable) or to copy them to a folder in their home directory. For split marketplace orders, the invoice amounts must add up to the order total. One marketplace download can bundle several invoices: read the invoice number on **every page**, split the PDF into one file per invoice before filing or uploading, and check the sum again. Falco shows a bundle as one invoice, or as "À découper".
 
-Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in mails die after about 30 days, so fetch them monthly (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials.
+Upload found files only when the user asks. With the connector's `create_file`, always set `disableConversionToGoogleType: true`, otherwise a PDF silently becomes a Google Doc; check that the result says `application/pdf`. Hosted invoice links in mails die after about 30 days, so fetch them monthly (HTTP 410 or "This URL has expired"): then the user must sign in to the vendor's portal. Never enter credentials. In cloud consoles, check every billing tab: prepaid and postpaid services have separate invoices. File zero-amount invoices in Drive only. When Peppol delivers the official invoice for a purchase, do not also upload its till receipt to the accounting app.
 
 ## 6. Falco: non-Belgian suppliers
 
