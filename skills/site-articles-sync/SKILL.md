@@ -47,13 +47,33 @@ imported; the series repos' `docs/articles/SERIES_OUTLINE.md` says which pieces 
   `{ author: "wallace", platform: "HackerNoon", type: "static" }` source once, and a `STATIC_ARTICLES` entry.
   As of 2026-12-06 both live HackerNoon posts (COBOL modernising, Copilot capacity) are republishes.
 
-## 1c. AI Lounge
+## 1c. AI Lounge (manual list, local bodies)
 
-`https://ai.lounge.ai/@wallaceespindola`. Curl gets a Vercel bot check, so take the body from the series repo
-(`docs/articles/ailounge/article.md`; its metadata comment has the live URL), compare it with the live page in the
-browser, render it to `content/imports/ailounge-<short>.html` with `marked`, and add a `STATIC_ARTICLES` entry. Use
-`raw.githubusercontent.com` URLs (allow-listed) for the banner and diagram. Place the diagram inline and drop the
-"full diagram is at the end of the post" remark.
+Always check it: new posts don't show up in any feed. Curl gets a Vercel bot check, so list in the browser and take
+the text from the series repos. Every AI Lounge article gets its own post, even on a topic already on the blog.
+
+1. **List:** open `https://ai.lounge.ai/@wallaceespindola`, wait ~5s, collect `a` whose `pathname` starts with `/p/`
+   and ends in a date slug (`-dec-30-2026`; the `/p/<uuid>` ones are Edit/Delete buttons, never click them). Compare
+   with the `AI Lounge` entries in `STATIC_ARTICLES`.
+2. **Find the source:** match the title against `Title:` in `~/git/*/docs/articles/ailounge*/article.md` (one repo can
+   have several, e.g. `ailounge-adr`). `git pull` that repo first. The metadata may still say "draft, not posted"
+   when the post is live; the profile page decides.
+3. **Import:** `node scripts/import-ailounge.mjs <article.md> <short>` writes `content/imports/ailounge-<short>.html`
+   and prints the banner URL and a text fingerprint. It moves the diagram inline and rewords "at the end of the post".
+   The banner and diagram must be pushed to the repo's `main` (they load from `raw.githubusercontent.com`).
+4. **Compare with the live page:** run this on the article page; it must print the same fingerprint. If not, the
+   article was edited after posting: find the difference before importing.
+
+   ```js
+   const b = document.body.innerText.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+   const a = b.slice(b.lastIndexOf("tldr"), b.lastIndexOf("happycoding"));
+   let h = 7; for (const c of a) h = (h * 31 + c.charCodeAt(0)) % 1000003;
+   a.length + " " + h
+   ```
+5. **Entry:** add it at the top of `STATIC_ARTICLES` (platform `AI Lounge`, live URL, date from the slug, description
+   of at most 160 characters from the TL;DR, `ai` as first tag) and re-run `sync-articles.mjs`.
+
+No local source: read the live page in the browser and tell the author before retyping anything.
 
 ## 2. DZone and LinkedIn (manual, browser)
 
