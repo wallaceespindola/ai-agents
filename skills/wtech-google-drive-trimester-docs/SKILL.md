@@ -91,6 +91,9 @@ falco download DIR NAME  # save one listed document; Peppol gives a zip
 2. `falco list`, then compare **supplier + date + amount** with the foreign invoices of the trimester, not the file name: the same invoice is often there under another name. Upload only what is absent.
 3. Ask the user to keep hands off the keyboard: the file dialog needs two keystrokes and the script stops if Falco loses focus.
 4. `falco import` the missing files, then `falco list` again. "En traitement" is normal for a minute; "Duplicata" means it was already there; "À confirmer" is the end state for this skill.
+5. If an import fails, first close a file dialog left open (Escape). "no result" can mean the upload was silently lost: restart Falco, list again, and retry only if the file is absent.
+6. Sales invoices belong in Falco too: check that all three months are there, not only the foreign purchases.
+7. Files over 10-12 MB exceed the Drive and Gmail connector limits. If the supplier's mail links to a public invoice viewer, open it and fetch the PDF the page itself loads; compare its size with the Drive copy.
 
 **Falco to Drive.** `falco download` one document at a time. A Peppol zip holds the XML, a preview PDF made by Falco and often the supplier's own PDF: file the supplier's PDF, use the preview only when there is none. Take vendor, number and issue date from the XML, and check that the amount equals the Falco list and that the company is billed. Falco ignores button presses while it is not frontmost, so the script activates it first; stop after three failures in a row.
 
